@@ -1,0 +1,11 @@
+bc-python-hcl2==0.4.5
+boto3==1.35.49
+checkov==3.4.15
+fastapi==0.168.1
+httpx==0.29.0
+matplotlib==3.11.2
+psutil==7.2.2
+pydantic==2.14.4
+pytest==9.1.1
+pytest-cov==7.1.0
+uvicorn==0.57.0

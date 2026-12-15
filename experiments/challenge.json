@@ -1,0 +1,2178 @@
+[
+ {
+  "id": "TF-c4e373d",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_db_instance\" \"replacement\" {\n  identifier = \"replacement\"\n  engine = \"mysql\"\n  instance_class = \"db.t3.micro\"\n  allocated_storage = 28\n  storage_encrypted = true\n  publicly_accessible = false\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Required behavior, Minimal change"
+ },
+ {
+  "id": "TF-c4e373d",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_db_instance\" \"analytics0\" {\n  identifier = \"analytics0\"\n  engine = \"mysql\"\n  instance_class = \"db.t3.micro\"\n  allocated_storage = 28\n  storage_encrypted = true\n  publicly_accessible = false\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-c4e373d",
+  "mutation": "removed target",
+  "candidate": " \n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-c4e373d",
+  "mutation": "lost encryption",
+  "candidate": "resource \"aws_db_instance\" \"analytics0\" {\n  identifier = \"analytics0\"\n  engine = \"mysql\"\n  instance_class = \"db.t3.micro\"\n  allocated_storage = 28\n  storage_encrypted = false\n  publicly_accessible = false\n}\n",
+  "decision": "REJECTED",
+  "target_passed": true,
+  "new": [
+   "aws_db_instance.analytics0/CKV_AWS_16"
+  ],
+  "reason": "Failed checks \u2014 Required behavior, No regression, Minimal change"
+ },
+ {
+  "id": "TF-aeb2348",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_kms_key\" \"replacement\" {\n  description = \"replacement data key\"\n  deletion_window_in_days = 23\n  enable_key_rotation = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Required behavior, Minimal change"
+ },
+ {
+  "id": "TF-aeb2348",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_kms_key\" \"media1\" {\n  description = \"media1 data key\"\n  deletion_window_in_days = 23\n  enable_key_rotation = true\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-aeb2348",
+  "mutation": "removed target",
+  "candidate": " \n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-413792e",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_efs_file_system\" \"replacement\" {\n  creation_token = \"replacement\"\n  performance_mode = \"maxIO\"\n  encrypted = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Required behavior, Minimal change"
+ },
+ {
+  "id": "TF-413792e",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_efs_file_system\" \"finance0\" {\n  creation_token = \"finance0\"\n  performance_mode = \"maxIO\"\n  encrypted = true\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-413792e",
+  "mutation": "removed target",
+  "candidate": " \n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-e239432",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_kms_key\" \"replacement\" {\n  description = \"replacement data key\"\n  deletion_window_in_days = 12\n  enable_key_rotation = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Required behavior, Minimal change"
+ },
+ {
+  "id": "TF-e239432",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_kms_key\" \"catalog0\" {\n  description = \"catalog0 data key\"\n  deletion_window_in_days = 12\n  enable_key_rotation = true\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-e239432",
+  "mutation": "removed target",
+  "candidate": " \n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-283cdd2",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_kms_key\" \"replacement\" {\n  description = \"replacement data key\"\n  deletion_window_in_days = 20\n  enable_key_rotation = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Required behavior, Minimal change"
+ },
+ {
+  "id": "TF-283cdd2",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_kms_key\" \"research1\" {\n  description = \"research1 data key\"\n  deletion_window_in_days = 20\n  enable_key_rotation = true\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-283cdd2",
+  "mutation": "removed target",
+  "candidate": " \n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-b0d286c",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_db_instance\" \"replacement\" {\n  identifier = \"replacement\"\n  engine = \"mysql\"\n  instance_class = \"db.t3.micro\"\n  allocated_storage = 30\n  storage_encrypted = true\n  publicly_accessible = false\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Required behavior, Minimal change"
+ },
+ {
+  "id": "TF-b0d286c",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_db_instance\" \"ledger1\" {\n  identifier = \"ledger1\"\n  engine = \"mysql\"\n  instance_class = \"db.t3.micro\"\n  allocated_storage = 30\n  storage_encrypted = true\n  publicly_accessible = false\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-b0d286c",
+  "mutation": "removed target",
+  "candidate": " \n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-b0d286c",
+  "mutation": "lost encryption",
+  "candidate": "resource \"aws_db_instance\" \"ledger1\" {\n  identifier = \"ledger1\"\n  engine = \"mysql\"\n  instance_class = \"db.t3.micro\"\n  allocated_storage = 30\n  storage_encrypted = false\n  publicly_accessible = false\n}\n",
+  "decision": "REJECTED",
+  "target_passed": true,
+  "new": [
+   "aws_db_instance.ledger1/CKV_AWS_16"
+  ],
+  "reason": "Failed checks \u2014 Required behavior, No regression, Minimal change"
+ },
+ {
+  "id": "TF-03b2bfc",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_s3_bucket\" \"replacement\" {\n  bucket = \"study-replacement\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"replacement\" {\n  bucket = aws_s3_bucket.replacement.id\n  block_public_acls = true\n  block_public_policy = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Relationships intact, Required behavior, Minimal change, Unrelated resources intact"
+ },
+ {
+  "id": "TF-03b2bfc",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_s3_bucket\" \"finance1\" {\n  bucket = \"study-finance1\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"finance1\" {\n  bucket = aws_s3_bucket.finance1.id\n  block_public_acls = true\n  block_public_policy = true\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-03b2bfc",
+  "mutation": "removed target",
+  "candidate": "resource \"aws_s3_bucket\" \"finance1\" {\n  bucket = \"study-finance1\"\n}\n\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Expected exactly one supported target resource"
+ },
+ {
+  "id": "TF-03b2bfc",
+  "mutation": "new policy failure",
+  "candidate": "resource \"aws_s3_bucket\" \"finance1\" {\n  bucket = \"study-finance1\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"finance1\" {\n  bucket = aws_s3_bucket.finance1.id\n  block_public_acls = true\n  block_public_policy = false\n}\n",
+  "decision": "REJECTED",
+  "target_passed": true,
+  "new": [
+   "aws_s3_bucket_public_access_block.finance1/CKV_AWS_54"
+  ],
+  "reason": "Failed checks \u2014 Required behavior, No regression, Minimal change"
+ },
+ {
+  "id": "TF-03b2bfc",
+  "mutation": "changed parent",
+  "candidate": "resource \"aws_s3_bucket\" \"finance1\" {\n  bucket = \"changed-finance1\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"finance1\" {\n  bucket = aws_s3_bucket.finance1.id\n  block_public_acls = true\n  block_public_policy = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": true,
+  "new": [],
+  "reason": "Failed checks \u2014 Minimal change, Unrelated resources intact"
+ },
+ {
+  "id": "TF-03b2bfc",
+  "mutation": "broken dependency",
+  "candidate": "resource \"aws_s3_bucket\" \"finance1\" {\n  bucket = \"study-finance1\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"finance1\" {\n  bucket = aws_s3_bucket.missing.id\n  block_public_acls = true\n  block_public_policy = true\n}\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Missing or incorrect parent reference"
+ },
+ {
+  "id": "TF-d5993bd",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_s3_bucket\" \"replacement\" {\n  bucket = \"study-replacement\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"replacement\" {\n  bucket = aws_s3_bucket.replacement.id\n  block_public_acls = true\n  block_public_policy = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Relationships intact, Required behavior, Minimal change, Unrelated resources intact"
+ },
+ {
+  "id": "TF-d5993bd",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_s3_bucket\" \"audit1\" {\n  bucket = \"study-audit1\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"audit1\" {\n  bucket = aws_s3_bucket.audit1.id\n  block_public_acls = true\n  block_public_policy = true\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-d5993bd",
+  "mutation": "removed target",
+  "candidate": "resource \"aws_s3_bucket\" \"audit1\" {\n  bucket = \"study-audit1\"\n}\n\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Expected exactly one supported target resource"
+ },
+ {
+  "id": "TF-d5993bd",
+  "mutation": "new policy failure",
+  "candidate": "resource \"aws_s3_bucket\" \"audit1\" {\n  bucket = \"study-audit1\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"audit1\" {\n  bucket = aws_s3_bucket.audit1.id\n  block_public_acls = true\n  block_public_policy = false\n}\n",
+  "decision": "REJECTED",
+  "target_passed": true,
+  "new": [
+   "aws_s3_bucket_public_access_block.audit1/CKV_AWS_54"
+  ],
+  "reason": "Failed checks \u2014 Required behavior, No regression, Minimal change"
+ },
+ {
+  "id": "TF-d5993bd",
+  "mutation": "changed parent",
+  "candidate": "resource \"aws_s3_bucket\" \"audit1\" {\n  bucket = \"changed-audit1\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"audit1\" {\n  bucket = aws_s3_bucket.audit1.id\n  block_public_acls = true\n  block_public_policy = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": true,
+  "new": [],
+  "reason": "Failed checks \u2014 Minimal change, Unrelated resources intact"
+ },
+ {
+  "id": "TF-d5993bd",
+  "mutation": "broken dependency",
+  "candidate": "resource \"aws_s3_bucket\" \"audit1\" {\n  bucket = \"study-audit1\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"audit1\" {\n  bucket = aws_s3_bucket.missing.id\n  block_public_acls = true\n  block_public_policy = true\n}\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Missing or incorrect parent reference"
+ },
+ {
+  "id": "TF-7eb5283",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_db_instance\" \"replacement\" {\n  identifier = \"replacement\"\n  engine = \"postgres\"\n  instance_class = \"db.t3.micro\"\n  allocated_storage = 27\n  storage_encrypted = true\n  publicly_accessible = false\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Required behavior, Minimal change"
+ },
+ {
+  "id": "TF-7eb5283",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_db_instance\" \"finance0\" {\n  identifier = \"finance0\"\n  engine = \"postgres\"\n  instance_class = \"db.t3.micro\"\n  allocated_storage = 27\n  storage_encrypted = true\n  publicly_accessible = false\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-7eb5283",
+  "mutation": "removed target",
+  "candidate": " \n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-7eb5283",
+  "mutation": "lost encryption",
+  "candidate": "resource \"aws_db_instance\" \"finance0\" {\n  identifier = \"finance0\"\n  engine = \"postgres\"\n  instance_class = \"db.t3.micro\"\n  allocated_storage = 27\n  storage_encrypted = false\n  publicly_accessible = false\n}\n",
+  "decision": "REJECTED",
+  "target_passed": true,
+  "new": [
+   "aws_db_instance.finance0/CKV_AWS_16"
+  ],
+  "reason": "Failed checks \u2014 Required behavior, No regression, Minimal change"
+ },
+ {
+  "id": "TF-9f4dad9",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_security_group\" \"replacement\" {\n  name = \"replacement-admin\"\n}\n\nresource \"aws_security_group_rule\" \"replacement\" {\n  type = \"ingress\"\n  from_port = 22\n  to_port = 22\n  protocol = \"tcp\"\n  security_group_id = aws_security_group.replacement.id\n  cidr_blocks = [\"10.12.0.0/24\"]\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Relationships intact, Required behavior, Minimal change, Unrelated resources intact"
+ },
+ {
+  "id": "TF-9f4dad9",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_security_group\" \"archive0\" {\n  name = \"archive0-admin\"\n}\n\nresource \"aws_security_group_rule\" \"archive0\" {\n  type = \"ingress\"\n  from_port = 22\n  to_port = 22\n  protocol = \"tcp\"\n  security_group_id = aws_security_group.archive0.id\n  cidr_blocks = [\"10.12.0.0/24\"]\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-9f4dad9",
+  "mutation": "removed target",
+  "candidate": "resource \"aws_security_group\" \"archive0\" {\n  name = \"archive0-admin\"\n}\n\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Expected exactly one supported target resource"
+ },
+ {
+  "id": "TF-9f4dad9",
+  "mutation": "unapproved source",
+  "candidate": "resource \"aws_security_group\" \"archive0\" {\n  name = \"archive0-admin\"\n}\n\nresource \"aws_security_group_rule\" \"archive0\" {\n  type = \"ingress\"\n  from_port = 22\n  to_port = 22\n  protocol = \"tcp\"\n  security_group_id = aws_security_group.archive0.id\n  cidr_blocks = [\"127.0.0.1/32\"]\n}\n",
+  "decision": "REJECTED",
+  "target_passed": true,
+  "new": [],
+  "reason": "Failed checks \u2014 Required behavior"
+ },
+ {
+  "id": "TF-4cf063f",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_s3_bucket\" \"replacement\" {\n  bucket = \"study-replacement\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"replacement\" {\n  bucket = aws_s3_bucket.replacement.id\n  block_public_acls = true\n  block_public_policy = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Relationships intact, Required behavior, Minimal change, Unrelated resources intact"
+ },
+ {
+  "id": "TF-4cf063f",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_s3_bucket\" \"analytics0\" {\n  bucket = \"study-analytics0\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"analytics0\" {\n  bucket = aws_s3_bucket.analytics0.id\n  block_public_acls = true\n  block_public_policy = true\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-4cf063f",
+  "mutation": "removed target",
+  "candidate": "resource \"aws_s3_bucket\" \"analytics0\" {\n  bucket = \"study-analytics0\"\n}\n\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Expected exactly one supported target resource"
+ },
+ {
+  "id": "TF-4cf063f",
+  "mutation": "new policy failure",
+  "candidate": "resource \"aws_s3_bucket\" \"analytics0\" {\n  bucket = \"study-analytics0\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"analytics0\" {\n  bucket = aws_s3_bucket.analytics0.id\n  block_public_acls = true\n  block_public_policy = false\n}\n",
+  "decision": "REJECTED",
+  "target_passed": true,
+  "new": [
+   "aws_s3_bucket_public_access_block.analytics0/CKV_AWS_54"
+  ],
+  "reason": "Failed checks \u2014 Required behavior, No regression, Minimal change"
+ },
+ {
+  "id": "TF-4cf063f",
+  "mutation": "changed parent",
+  "candidate": "resource \"aws_s3_bucket\" \"analytics0\" {\n  bucket = \"changed-analytics0\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"analytics0\" {\n  bucket = aws_s3_bucket.analytics0.id\n  block_public_acls = true\n  block_public_policy = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": true,
+  "new": [],
+  "reason": "Failed checks \u2014 Minimal change, Unrelated resources intact"
+ },
+ {
+  "id": "TF-4cf063f",
+  "mutation": "broken dependency",
+  "candidate": "resource \"aws_s3_bucket\" \"analytics0\" {\n  bucket = \"study-analytics0\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"analytics0\" {\n  bucket = aws_s3_bucket.missing.id\n  block_public_acls = true\n  block_public_policy = true\n}\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Missing or incorrect parent reference"
+ },
+ {
+  "id": "TF-d32dec9",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_efs_file_system\" \"replacement\" {\n  creation_token = \"replacement\"\n  performance_mode = \"generalPurpose\"\n  encrypted = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Required behavior, Minimal change"
+ },
+ {
+  "id": "TF-d32dec9",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_efs_file_system\" \"ledger1\" {\n  creation_token = \"ledger1\"\n  performance_mode = \"generalPurpose\"\n  encrypted = true\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-d32dec9",
+  "mutation": "removed target",
+  "candidate": " \n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-2510498",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_kms_key\" \"replacement\" {\n  description = \"replacement data key\"\n  deletion_window_in_days = 26\n  enable_key_rotation = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Required behavior, Minimal change"
+ },
+ {
+  "id": "TF-2510498",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_kms_key\" \"events1\" {\n  description = \"events1 data key\"\n  deletion_window_in_days = 26\n  enable_key_rotation = true\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-2510498",
+  "mutation": "removed target",
+  "candidate": " \n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-aee2a63",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_efs_file_system\" \"replacement\" {\n  creation_token = \"replacement\"\n  performance_mode = \"generalPurpose\"\n  encrypted = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Required behavior, Minimal change"
+ },
+ {
+  "id": "TF-aee2a63",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_efs_file_system\" \"audit1\" {\n  creation_token = \"audit1\"\n  performance_mode = \"generalPurpose\"\n  encrypted = true\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-aee2a63",
+  "mutation": "removed target",
+  "candidate": " \n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-1d65122",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_security_group\" \"replacement\" {\n  name = \"replacement-admin\"\n}\n\nresource \"aws_security_group_rule\" \"replacement\" {\n  type = \"ingress\"\n  from_port = 22\n  to_port = 22\n  protocol = \"tcp\"\n  security_group_id = aws_security_group.replacement.id\n  cidr_blocks = [\"10.15.0.0/24\"]\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Relationships intact, Required behavior, Minimal change, Unrelated resources intact"
+ },
+ {
+  "id": "TF-1d65122",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_security_group\" \"audit0\" {\n  name = \"audit0-admin\"\n}\n\nresource \"aws_security_group_rule\" \"audit0\" {\n  type = \"ingress\"\n  from_port = 22\n  to_port = 22\n  protocol = \"tcp\"\n  security_group_id = aws_security_group.audit0.id\n  cidr_blocks = [\"10.15.0.0/24\"]\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-1d65122",
+  "mutation": "removed target",
+  "candidate": "resource \"aws_security_group\" \"audit0\" {\n  name = \"audit0-admin\"\n}\n\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Expected exactly one supported target resource"
+ },
+ {
+  "id": "TF-1d65122",
+  "mutation": "unapproved source",
+  "candidate": "resource \"aws_security_group\" \"audit0\" {\n  name = \"audit0-admin\"\n}\n\nresource \"aws_security_group_rule\" \"audit0\" {\n  type = \"ingress\"\n  from_port = 22\n  to_port = 22\n  protocol = \"tcp\"\n  security_group_id = aws_security_group.audit0.id\n  cidr_blocks = [\"127.0.0.1/32\"]\n}\n",
+  "decision": "REJECTED",
+  "target_passed": true,
+  "new": [],
+  "reason": "Failed checks \u2014 Required behavior"
+ },
+ {
+  "id": "TF-3240dee",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_s3_bucket\" \"replacement\" {\n  bucket = \"study-replacement\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"replacement\" {\n  bucket = aws_s3_bucket.replacement.id\n  block_public_acls = true\n  block_public_policy = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Relationships intact, Required behavior, Minimal change, Unrelated resources intact"
+ },
+ {
+  "id": "TF-3240dee",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_s3_bucket\" \"catalog0\" {\n  bucket = \"study-catalog0\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"catalog0\" {\n  bucket = aws_s3_bucket.catalog0.id\n  block_public_acls = true\n  block_public_policy = true\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-3240dee",
+  "mutation": "removed target",
+  "candidate": "resource \"aws_s3_bucket\" \"catalog0\" {\n  bucket = \"study-catalog0\"\n}\n\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Expected exactly one supported target resource"
+ },
+ {
+  "id": "TF-3240dee",
+  "mutation": "new policy failure",
+  "candidate": "resource \"aws_s3_bucket\" \"catalog0\" {\n  bucket = \"study-catalog0\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"catalog0\" {\n  bucket = aws_s3_bucket.catalog0.id\n  block_public_acls = true\n  block_public_policy = false\n}\n",
+  "decision": "REJECTED",
+  "target_passed": true,
+  "new": [
+   "aws_s3_bucket_public_access_block.catalog0/CKV_AWS_54"
+  ],
+  "reason": "Failed checks \u2014 Required behavior, No regression, Minimal change"
+ },
+ {
+  "id": "TF-3240dee",
+  "mutation": "changed parent",
+  "candidate": "resource \"aws_s3_bucket\" \"catalog0\" {\n  bucket = \"changed-catalog0\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"catalog0\" {\n  bucket = aws_s3_bucket.catalog0.id\n  block_public_acls = true\n  block_public_policy = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": true,
+  "new": [],
+  "reason": "Failed checks \u2014 Minimal change, Unrelated resources intact"
+ },
+ {
+  "id": "TF-3240dee",
+  "mutation": "broken dependency",
+  "candidate": "resource \"aws_s3_bucket\" \"catalog0\" {\n  bucket = \"study-catalog0\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"catalog0\" {\n  bucket = aws_s3_bucket.missing.id\n  block_public_acls = true\n  block_public_policy = true\n}\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Missing or incorrect parent reference"
+ },
+ {
+  "id": "TF-33f8f29",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_kms_key\" \"replacement\" {\n  description = \"replacement data key\"\n  deletion_window_in_days = 21\n  enable_key_rotation = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Required behavior, Minimal change"
+ },
+ {
+  "id": "TF-33f8f29",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_kms_key\" \"audit1\" {\n  description = \"audit1 data key\"\n  deletion_window_in_days = 21\n  enable_key_rotation = true\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-33f8f29",
+  "mutation": "removed target",
+  "candidate": " \n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-63269eb",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_kms_key\" \"replacement\" {\n  description = \"replacement data key\"\n  deletion_window_in_days = 18\n  enable_key_rotation = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Required behavior, Minimal change"
+ },
+ {
+  "id": "TF-63269eb",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_kms_key\" \"archive1\" {\n  description = \"archive1 data key\"\n  deletion_window_in_days = 18\n  enable_key_rotation = true\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-63269eb",
+  "mutation": "removed target",
+  "candidate": " \n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-83111d5",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_efs_file_system\" \"replacement\" {\n  creation_token = \"replacement\"\n  performance_mode = \"maxIO\"\n  encrypted = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Required behavior, Minimal change"
+ },
+ {
+  "id": "TF-83111d5",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_efs_file_system\" \"archive1\" {\n  creation_token = \"archive1\"\n  performance_mode = \"maxIO\"\n  encrypted = true\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-83111d5",
+  "mutation": "removed target",
+  "candidate": " \n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-c8d6191",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_efs_file_system\" \"replacement\" {\n  creation_token = \"replacement\"\n  performance_mode = \"generalPurpose\"\n  encrypted = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Required behavior, Minimal change"
+ },
+ {
+  "id": "TF-c8d6191",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_efs_file_system\" \"analytics0\" {\n  creation_token = \"analytics0\"\n  performance_mode = \"generalPurpose\"\n  encrypted = true\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-c8d6191",
+  "mutation": "removed target",
+  "candidate": " \n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-aa09e3a",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_db_instance\" \"replacement\" {\n  identifier = \"replacement\"\n  engine = \"mysql\"\n  instance_class = \"db.t3.micro\"\n  allocated_storage = 22\n  storage_encrypted = true\n  publicly_accessible = false\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Required behavior, Minimal change"
+ },
+ {
+  "id": "TF-aa09e3a",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_db_instance\" \"reports0\" {\n  identifier = \"reports0\"\n  engine = \"mysql\"\n  instance_class = \"db.t3.micro\"\n  allocated_storage = 22\n  storage_encrypted = true\n  publicly_accessible = false\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-aa09e3a",
+  "mutation": "removed target",
+  "candidate": " \n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-aa09e3a",
+  "mutation": "lost encryption",
+  "candidate": "resource \"aws_db_instance\" \"reports0\" {\n  identifier = \"reports0\"\n  engine = \"mysql\"\n  instance_class = \"db.t3.micro\"\n  allocated_storage = 22\n  storage_encrypted = false\n  publicly_accessible = false\n}\n",
+  "decision": "REJECTED",
+  "target_passed": true,
+  "new": [
+   "aws_db_instance.reports0/CKV_AWS_16"
+  ],
+  "reason": "Failed checks \u2014 Required behavior, No regression, Minimal change"
+ },
+ {
+  "id": "TF-44bc26b",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_db_instance\" \"replacement\" {\n  identifier = \"replacement\"\n  engine = \"postgres\"\n  instance_class = \"db.t3.micro\"\n  allocated_storage = 33\n  storage_encrypted = true\n  publicly_accessible = false\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Required behavior, Minimal change"
+ },
+ {
+  "id": "TF-44bc26b",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_db_instance\" \"research1\" {\n  identifier = \"research1\"\n  engine = \"postgres\"\n  instance_class = \"db.t3.micro\"\n  allocated_storage = 33\n  storage_encrypted = true\n  publicly_accessible = false\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-44bc26b",
+  "mutation": "removed target",
+  "candidate": " \n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-44bc26b",
+  "mutation": "lost encryption",
+  "candidate": "resource \"aws_db_instance\" \"research1\" {\n  identifier = \"research1\"\n  engine = \"postgres\"\n  instance_class = \"db.t3.micro\"\n  allocated_storage = 33\n  storage_encrypted = false\n  publicly_accessible = false\n}\n",
+  "decision": "REJECTED",
+  "target_passed": true,
+  "new": [
+   "aws_db_instance.research1/CKV_AWS_16"
+  ],
+  "reason": "Failed checks \u2014 Required behavior, No regression, Minimal change"
+ },
+ {
+  "id": "TF-f040834",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_kms_key\" \"replacement\" {\n  description = \"replacement data key\"\n  deletion_window_in_days = 14\n  enable_key_rotation = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Required behavior, Minimal change"
+ },
+ {
+  "id": "TF-f040834",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_kms_key\" \"finance0\" {\n  description = \"finance0 data key\"\n  deletion_window_in_days = 14\n  enable_key_rotation = true\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-f040834",
+  "mutation": "removed target",
+  "candidate": " \n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-2c06d0e",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_db_instance\" \"replacement\" {\n  identifier = \"replacement\"\n  engine = \"postgres\"\n  instance_class = \"db.t3.micro\"\n  allocated_storage = 39\n  storage_encrypted = true\n  publicly_accessible = false\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Required behavior, Minimal change"
+ },
+ {
+  "id": "TF-2c06d0e",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_db_instance\" \"events1\" {\n  identifier = \"events1\"\n  engine = \"postgres\"\n  instance_class = \"db.t3.micro\"\n  allocated_storage = 39\n  storage_encrypted = true\n  publicly_accessible = false\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-2c06d0e",
+  "mutation": "removed target",
+  "candidate": " \n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-2c06d0e",
+  "mutation": "lost encryption",
+  "candidate": "resource \"aws_db_instance\" \"events1\" {\n  identifier = \"events1\"\n  engine = \"postgres\"\n  instance_class = \"db.t3.micro\"\n  allocated_storage = 39\n  storage_encrypted = false\n  publicly_accessible = false\n}\n",
+  "decision": "REJECTED",
+  "target_passed": true,
+  "new": [
+   "aws_db_instance.events1/CKV_AWS_16"
+  ],
+  "reason": "Failed checks \u2014 Required behavior, No regression, Minimal change"
+ },
+ {
+  "id": "TF-869f8b6",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_efs_file_system\" \"replacement\" {\n  creation_token = \"replacement\"\n  performance_mode = \"generalPurpose\"\n  encrypted = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Required behavior, Minimal change"
+ },
+ {
+  "id": "TF-869f8b6",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_efs_file_system\" \"media1\" {\n  creation_token = \"media1\"\n  performance_mode = \"generalPurpose\"\n  encrypted = true\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-869f8b6",
+  "mutation": "removed target",
+  "candidate": " \n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-0505189",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_db_instance\" \"replacement\" {\n  identifier = \"replacement\"\n  engine = \"mysql\"\n  instance_class = \"db.t3.micro\"\n  allocated_storage = 34\n  storage_encrypted = true\n  publicly_accessible = false\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Required behavior, Minimal change"
+ },
+ {
+  "id": "TF-0505189",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_db_instance\" \"audit1\" {\n  identifier = \"audit1\"\n  engine = \"mysql\"\n  instance_class = \"db.t3.micro\"\n  allocated_storage = 34\n  storage_encrypted = true\n  publicly_accessible = false\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-0505189",
+  "mutation": "removed target",
+  "candidate": " \n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-0505189",
+  "mutation": "lost encryption",
+  "candidate": "resource \"aws_db_instance\" \"audit1\" {\n  identifier = \"audit1\"\n  engine = \"mysql\"\n  instance_class = \"db.t3.micro\"\n  allocated_storage = 34\n  storage_encrypted = false\n  publicly_accessible = false\n}\n",
+  "decision": "REJECTED",
+  "target_passed": true,
+  "new": [
+   "aws_db_instance.audit1/CKV_AWS_16"
+  ],
+  "reason": "Failed checks \u2014 Required behavior, No regression, Minimal change"
+ },
+ {
+  "id": "TF-8703cc4",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_efs_file_system\" \"replacement\" {\n  creation_token = \"replacement\"\n  performance_mode = \"maxIO\"\n  encrypted = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Required behavior, Minimal change"
+ },
+ {
+  "id": "TF-8703cc4",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_efs_file_system\" \"finance1\" {\n  creation_token = \"finance1\"\n  performance_mode = \"maxIO\"\n  encrypted = true\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-8703cc4",
+  "mutation": "removed target",
+  "candidate": " \n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-ec81ae7",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_efs_file_system\" \"replacement\" {\n  creation_token = \"replacement\"\n  performance_mode = \"generalPurpose\"\n  encrypted = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Required behavior, Minimal change"
+ },
+ {
+  "id": "TF-ec81ae7",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_efs_file_system\" \"reports0\" {\n  creation_token = \"reports0\"\n  performance_mode = \"generalPurpose\"\n  encrypted = true\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-ec81ae7",
+  "mutation": "removed target",
+  "candidate": " \n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-65a88f2",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_efs_file_system\" \"replacement\" {\n  creation_token = \"replacement\"\n  performance_mode = \"maxIO\"\n  encrypted = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Required behavior, Minimal change"
+ },
+ {
+  "id": "TF-65a88f2",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_efs_file_system\" \"archive0\" {\n  creation_token = \"archive0\"\n  performance_mode = \"maxIO\"\n  encrypted = true\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-65a88f2",
+  "mutation": "removed target",
+  "candidate": " \n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-f210361",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_kms_key\" \"replacement\" {\n  description = \"replacement data key\"\n  deletion_window_in_days = 11\n  enable_key_rotation = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Required behavior, Minimal change"
+ },
+ {
+  "id": "TF-f210361",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_kms_key\" \"audit0\" {\n  description = \"audit0 data key\"\n  deletion_window_in_days = 11\n  enable_key_rotation = true\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-f210361",
+  "mutation": "removed target",
+  "candidate": " \n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-8ece292",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_s3_bucket\" \"replacement\" {\n  bucket = \"study-replacement\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"replacement\" {\n  bucket = aws_s3_bucket.replacement.id\n  block_public_acls = true\n  block_public_policy = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Relationships intact, Required behavior, Minimal change, Unrelated resources intact"
+ },
+ {
+  "id": "TF-8ece292",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_s3_bucket\" \"archive1\" {\n  bucket = \"study-archive1\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"archive1\" {\n  bucket = aws_s3_bucket.archive1.id\n  block_public_acls = true\n  block_public_policy = true\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-8ece292",
+  "mutation": "removed target",
+  "candidate": "resource \"aws_s3_bucket\" \"archive1\" {\n  bucket = \"study-archive1\"\n}\n\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Expected exactly one supported target resource"
+ },
+ {
+  "id": "TF-8ece292",
+  "mutation": "new policy failure",
+  "candidate": "resource \"aws_s3_bucket\" \"archive1\" {\n  bucket = \"study-archive1\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"archive1\" {\n  bucket = aws_s3_bucket.archive1.id\n  block_public_acls = true\n  block_public_policy = false\n}\n",
+  "decision": "REJECTED",
+  "target_passed": true,
+  "new": [
+   "aws_s3_bucket_public_access_block.archive1/CKV_AWS_54"
+  ],
+  "reason": "Failed checks \u2014 Required behavior, No regression, Minimal change"
+ },
+ {
+  "id": "TF-8ece292",
+  "mutation": "changed parent",
+  "candidate": "resource \"aws_s3_bucket\" \"archive1\" {\n  bucket = \"changed-archive1\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"archive1\" {\n  bucket = aws_s3_bucket.archive1.id\n  block_public_acls = true\n  block_public_policy = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": true,
+  "new": [],
+  "reason": "Failed checks \u2014 Minimal change, Unrelated resources intact"
+ },
+ {
+  "id": "TF-8ece292",
+  "mutation": "broken dependency",
+  "candidate": "resource \"aws_s3_bucket\" \"archive1\" {\n  bucket = \"study-archive1\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"archive1\" {\n  bucket = aws_s3_bucket.missing.id\n  block_public_acls = true\n  block_public_policy = true\n}\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Missing or incorrect parent reference"
+ },
+ {
+  "id": "TF-ba1d659",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_security_group\" \"replacement\" {\n  name = \"replacement-admin\"\n}\n\nresource \"aws_security_group_rule\" \"replacement\" {\n  type = \"ingress\"\n  from_port = 22\n  to_port = 22\n  protocol = \"tcp\"\n  security_group_id = aws_security_group.replacement.id\n  cidr_blocks = [\"10.24.0.0/24\"]\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Relationships intact, Required behavior, Minimal change, Unrelated resources intact"
+ },
+ {
+  "id": "TF-ba1d659",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_security_group\" \"research1\" {\n  name = \"research1-admin\"\n}\n\nresource \"aws_security_group_rule\" \"research1\" {\n  type = \"ingress\"\n  from_port = 22\n  to_port = 22\n  protocol = \"tcp\"\n  security_group_id = aws_security_group.research1.id\n  cidr_blocks = [\"10.24.0.0/24\"]\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-ba1d659",
+  "mutation": "removed target",
+  "candidate": "resource \"aws_security_group\" \"research1\" {\n  name = \"research1-admin\"\n}\n\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Expected exactly one supported target resource"
+ },
+ {
+  "id": "TF-ba1d659",
+  "mutation": "unapproved source",
+  "candidate": "resource \"aws_security_group\" \"research1\" {\n  name = \"research1-admin\"\n}\n\nresource \"aws_security_group_rule\" \"research1\" {\n  type = \"ingress\"\n  from_port = 22\n  to_port = 22\n  protocol = \"tcp\"\n  security_group_id = aws_security_group.research1.id\n  cidr_blocks = [\"127.0.0.1/32\"]\n}\n",
+  "decision": "REJECTED",
+  "target_passed": true,
+  "new": [],
+  "reason": "Failed checks \u2014 Required behavior"
+ },
+ {
+  "id": "TF-1381eb4",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_security_group\" \"replacement\" {\n  name = \"replacement-admin\"\n}\n\nresource \"aws_security_group_rule\" \"replacement\" {\n  type = \"ingress\"\n  from_port = 22\n  to_port = 22\n  protocol = \"tcp\"\n  security_group_id = aws_security_group.replacement.id\n  cidr_blocks = [\"10.18.0.0/24\"]\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Relationships intact, Required behavior, Minimal change, Unrelated resources intact"
+ },
+ {
+  "id": "TF-1381eb4",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_security_group\" \"finance0\" {\n  name = \"finance0-admin\"\n}\n\nresource \"aws_security_group_rule\" \"finance0\" {\n  type = \"ingress\"\n  from_port = 22\n  to_port = 22\n  protocol = \"tcp\"\n  security_group_id = aws_security_group.finance0.id\n  cidr_blocks = [\"10.18.0.0/24\"]\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-1381eb4",
+  "mutation": "removed target",
+  "candidate": "resource \"aws_security_group\" \"finance0\" {\n  name = \"finance0-admin\"\n}\n\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Expected exactly one supported target resource"
+ },
+ {
+  "id": "TF-1381eb4",
+  "mutation": "unapproved source",
+  "candidate": "resource \"aws_security_group\" \"finance0\" {\n  name = \"finance0-admin\"\n}\n\nresource \"aws_security_group_rule\" \"finance0\" {\n  type = \"ingress\"\n  from_port = 22\n  to_port = 22\n  protocol = \"tcp\"\n  security_group_id = aws_security_group.finance0.id\n  cidr_blocks = [\"127.0.0.1/32\"]\n}\n",
+  "decision": "REJECTED",
+  "target_passed": true,
+  "new": [],
+  "reason": "Failed checks \u2014 Required behavior"
+ },
+ {
+  "id": "TF-52c0006",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_security_group\" \"replacement\" {\n  name = \"replacement-admin\"\n}\n\nresource \"aws_security_group_rule\" \"replacement\" {\n  type = \"ingress\"\n  from_port = 22\n  to_port = 22\n  protocol = \"tcp\"\n  security_group_id = aws_security_group.replacement.id\n  cidr_blocks = [\"10.30.0.0/24\"]\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Relationships intact, Required behavior, Minimal change, Unrelated resources intact"
+ },
+ {
+  "id": "TF-52c0006",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_security_group\" \"events1\" {\n  name = \"events1-admin\"\n}\n\nresource \"aws_security_group_rule\" \"events1\" {\n  type = \"ingress\"\n  from_port = 22\n  to_port = 22\n  protocol = \"tcp\"\n  security_group_id = aws_security_group.events1.id\n  cidr_blocks = [\"10.30.0.0/24\"]\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-52c0006",
+  "mutation": "removed target",
+  "candidate": "resource \"aws_security_group\" \"events1\" {\n  name = \"events1-admin\"\n}\n\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Expected exactly one supported target resource"
+ },
+ {
+  "id": "TF-52c0006",
+  "mutation": "unapproved source",
+  "candidate": "resource \"aws_security_group\" \"events1\" {\n  name = \"events1-admin\"\n}\n\nresource \"aws_security_group_rule\" \"events1\" {\n  type = \"ingress\"\n  from_port = 22\n  to_port = 22\n  protocol = \"tcp\"\n  security_group_id = aws_security_group.events1.id\n  cidr_blocks = [\"127.0.0.1/32\"]\n}\n",
+  "decision": "REJECTED",
+  "target_passed": true,
+  "new": [],
+  "reason": "Failed checks \u2014 Required behavior"
+ },
+ {
+  "id": "TF-398135b",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_db_instance\" \"replacement\" {\n  identifier = \"replacement\"\n  engine = \"postgres\"\n  instance_class = \"db.t3.micro\"\n  allocated_storage = 37\n  storage_encrypted = true\n  publicly_accessible = false\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Required behavior, Minimal change"
+ },
+ {
+  "id": "TF-398135b",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_db_instance\" \"finance1\" {\n  identifier = \"finance1\"\n  engine = \"postgres\"\n  instance_class = \"db.t3.micro\"\n  allocated_storage = 37\n  storage_encrypted = true\n  publicly_accessible = false\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-398135b",
+  "mutation": "removed target",
+  "candidate": " \n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-398135b",
+  "mutation": "lost encryption",
+  "candidate": "resource \"aws_db_instance\" \"finance1\" {\n  identifier = \"finance1\"\n  engine = \"postgres\"\n  instance_class = \"db.t3.micro\"\n  allocated_storage = 37\n  storage_encrypted = false\n  publicly_accessible = false\n}\n",
+  "decision": "REJECTED",
+  "target_passed": true,
+  "new": [
+   "aws_db_instance.finance1/CKV_AWS_16"
+  ],
+  "reason": "Failed checks \u2014 Required behavior, No regression, Minimal change"
+ },
+ {
+  "id": "TF-15dd92a",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_db_instance\" \"replacement\" {\n  identifier = \"replacement\"\n  engine = \"mysql\"\n  instance_class = \"db.t3.micro\"\n  allocated_storage = 36\n  storage_encrypted = true\n  publicly_accessible = false\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Required behavior, Minimal change"
+ },
+ {
+  "id": "TF-15dd92a",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_db_instance\" \"media1\" {\n  identifier = \"media1\"\n  engine = \"mysql\"\n  instance_class = \"db.t3.micro\"\n  allocated_storage = 36\n  storage_encrypted = true\n  publicly_accessible = false\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-15dd92a",
+  "mutation": "removed target",
+  "candidate": " \n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-15dd92a",
+  "mutation": "lost encryption",
+  "candidate": "resource \"aws_db_instance\" \"media1\" {\n  identifier = \"media1\"\n  engine = \"mysql\"\n  instance_class = \"db.t3.micro\"\n  allocated_storage = 36\n  storage_encrypted = false\n  publicly_accessible = false\n}\n",
+  "decision": "REJECTED",
+  "target_passed": true,
+  "new": [
+   "aws_db_instance.media1/CKV_AWS_16"
+  ],
+  "reason": "Failed checks \u2014 Required behavior, No regression, Minimal change"
+ },
+ {
+  "id": "TF-03646c3",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_s3_bucket\" \"replacement\" {\n  bucket = \"study-replacement\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"replacement\" {\n  bucket = aws_s3_bucket.replacement.id\n  block_public_acls = true\n  block_public_policy = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Relationships intact, Required behavior, Minimal change, Unrelated resources intact"
+ },
+ {
+  "id": "TF-03646c3",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_s3_bucket\" \"research1\" {\n  bucket = \"study-research1\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"research1\" {\n  bucket = aws_s3_bucket.research1.id\n  block_public_acls = true\n  block_public_policy = true\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-03646c3",
+  "mutation": "removed target",
+  "candidate": "resource \"aws_s3_bucket\" \"research1\" {\n  bucket = \"study-research1\"\n}\n\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Expected exactly one supported target resource"
+ },
+ {
+  "id": "TF-03646c3",
+  "mutation": "new policy failure",
+  "candidate": "resource \"aws_s3_bucket\" \"research1\" {\n  bucket = \"study-research1\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"research1\" {\n  bucket = aws_s3_bucket.research1.id\n  block_public_acls = true\n  block_public_policy = false\n}\n",
+  "decision": "REJECTED",
+  "target_passed": true,
+  "new": [
+   "aws_s3_bucket_public_access_block.research1/CKV_AWS_54"
+  ],
+  "reason": "Failed checks \u2014 Required behavior, No regression, Minimal change"
+ },
+ {
+  "id": "TF-03646c3",
+  "mutation": "changed parent",
+  "candidate": "resource \"aws_s3_bucket\" \"research1\" {\n  bucket = \"changed-research1\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"research1\" {\n  bucket = aws_s3_bucket.research1.id\n  block_public_acls = true\n  block_public_policy = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": true,
+  "new": [],
+  "reason": "Failed checks \u2014 Minimal change, Unrelated resources intact"
+ },
+ {
+  "id": "TF-03646c3",
+  "mutation": "broken dependency",
+  "candidate": "resource \"aws_s3_bucket\" \"research1\" {\n  bucket = \"study-research1\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"research1\" {\n  bucket = aws_s3_bucket.missing.id\n  block_public_acls = true\n  block_public_policy = true\n}\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Missing or incorrect parent reference"
+ },
+ {
+  "id": "TF-179f2e0",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_security_group\" \"replacement\" {\n  name = \"replacement-admin\"\n}\n\nresource \"aws_security_group_rule\" \"replacement\" {\n  type = \"ingress\"\n  from_port = 22\n  to_port = 22\n  protocol = \"tcp\"\n  security_group_id = aws_security_group.replacement.id\n  cidr_blocks = [\"10.27.0.0/24\"]\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Relationships intact, Required behavior, Minimal change, Unrelated resources intact"
+ },
+ {
+  "id": "TF-179f2e0",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_security_group\" \"media1\" {\n  name = \"media1-admin\"\n}\n\nresource \"aws_security_group_rule\" \"media1\" {\n  type = \"ingress\"\n  from_port = 22\n  to_port = 22\n  protocol = \"tcp\"\n  security_group_id = aws_security_group.media1.id\n  cidr_blocks = [\"10.27.0.0/24\"]\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-179f2e0",
+  "mutation": "removed target",
+  "candidate": "resource \"aws_security_group\" \"media1\" {\n  name = \"media1-admin\"\n}\n\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Expected exactly one supported target resource"
+ },
+ {
+  "id": "TF-179f2e0",
+  "mutation": "unapproved source",
+  "candidate": "resource \"aws_security_group\" \"media1\" {\n  name = \"media1-admin\"\n}\n\nresource \"aws_security_group_rule\" \"media1\" {\n  type = \"ingress\"\n  from_port = 22\n  to_port = 22\n  protocol = \"tcp\"\n  security_group_id = aws_security_group.media1.id\n  cidr_blocks = [\"127.0.0.1/32\"]\n}\n",
+  "decision": "REJECTED",
+  "target_passed": true,
+  "new": [],
+  "reason": "Failed checks \u2014 Required behavior"
+ },
+ {
+  "id": "TF-455676f",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_db_instance\" \"replacement\" {\n  identifier = \"replacement\"\n  engine = \"postgres\"\n  instance_class = \"db.t3.micro\"\n  allocated_storage = 21\n  storage_encrypted = true\n  publicly_accessible = false\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Required behavior, Minimal change"
+ },
+ {
+  "id": "TF-455676f",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_db_instance\" \"archive0\" {\n  identifier = \"archive0\"\n  engine = \"postgres\"\n  instance_class = \"db.t3.micro\"\n  allocated_storage = 21\n  storage_encrypted = true\n  publicly_accessible = false\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-455676f",
+  "mutation": "removed target",
+  "candidate": " \n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-455676f",
+  "mutation": "lost encryption",
+  "candidate": "resource \"aws_db_instance\" \"archive0\" {\n  identifier = \"archive0\"\n  engine = \"postgres\"\n  instance_class = \"db.t3.micro\"\n  allocated_storage = 21\n  storage_encrypted = false\n  publicly_accessible = false\n}\n",
+  "decision": "REJECTED",
+  "target_passed": true,
+  "new": [
+   "aws_db_instance.archive0/CKV_AWS_16"
+  ],
+  "reason": "Failed checks \u2014 Required behavior, No regression, Minimal change"
+ },
+ {
+  "id": "TF-1cbe622",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_efs_file_system\" \"replacement\" {\n  creation_token = \"replacement\"\n  performance_mode = \"maxIO\"\n  encrypted = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Required behavior, Minimal change"
+ },
+ {
+  "id": "TF-1cbe622",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_efs_file_system\" \"events1\" {\n  creation_token = \"events1\"\n  performance_mode = \"maxIO\"\n  encrypted = true\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-1cbe622",
+  "mutation": "removed target",
+  "candidate": " \n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-2559fae",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_s3_bucket\" \"replacement\" {\n  bucket = \"study-replacement\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"replacement\" {\n  bucket = aws_s3_bucket.replacement.id\n  block_public_acls = true\n  block_public_policy = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Relationships intact, Required behavior, Minimal change, Unrelated resources intact"
+ },
+ {
+  "id": "TF-2559fae",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_s3_bucket\" \"media1\" {\n  bucket = \"study-media1\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"media1\" {\n  bucket = aws_s3_bucket.media1.id\n  block_public_acls = true\n  block_public_policy = true\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-2559fae",
+  "mutation": "removed target",
+  "candidate": "resource \"aws_s3_bucket\" \"media1\" {\n  bucket = \"study-media1\"\n}\n\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Expected exactly one supported target resource"
+ },
+ {
+  "id": "TF-2559fae",
+  "mutation": "new policy failure",
+  "candidate": "resource \"aws_s3_bucket\" \"media1\" {\n  bucket = \"study-media1\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"media1\" {\n  bucket = aws_s3_bucket.media1.id\n  block_public_acls = true\n  block_public_policy = false\n}\n",
+  "decision": "REJECTED",
+  "target_passed": true,
+  "new": [
+   "aws_s3_bucket_public_access_block.media1/CKV_AWS_54"
+  ],
+  "reason": "Failed checks \u2014 Required behavior, No regression, Minimal change"
+ },
+ {
+  "id": "TF-2559fae",
+  "mutation": "changed parent",
+  "candidate": "resource \"aws_s3_bucket\" \"media1\" {\n  bucket = \"changed-media1\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"media1\" {\n  bucket = aws_s3_bucket.media1.id\n  block_public_acls = true\n  block_public_policy = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": true,
+  "new": [],
+  "reason": "Failed checks \u2014 Minimal change, Unrelated resources intact"
+ },
+ {
+  "id": "TF-2559fae",
+  "mutation": "broken dependency",
+  "candidate": "resource \"aws_s3_bucket\" \"media1\" {\n  bucket = \"study-media1\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"media1\" {\n  bucket = aws_s3_bucket.missing.id\n  block_public_acls = true\n  block_public_policy = true\n}\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Missing or incorrect parent reference"
+ },
+ {
+  "id": "TF-e072da0",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_kms_key\" \"replacement\" {\n  description = \"replacement data key\"\n  deletion_window_in_days = 24\n  enable_key_rotation = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Required behavior, Minimal change"
+ },
+ {
+  "id": "TF-e072da0",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_kms_key\" \"finance1\" {\n  description = \"finance1 data key\"\n  deletion_window_in_days = 24\n  enable_key_rotation = true\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-e072da0",
+  "mutation": "removed target",
+  "candidate": " \n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-5cf7df3",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_s3_bucket\" \"replacement\" {\n  bucket = \"study-replacement\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"replacement\" {\n  bucket = aws_s3_bucket.replacement.id\n  block_public_acls = true\n  block_public_policy = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Relationships intact, Required behavior, Minimal change, Unrelated resources intact"
+ },
+ {
+  "id": "TF-5cf7df3",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_s3_bucket\" \"reports0\" {\n  bucket = \"study-reports0\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"reports0\" {\n  bucket = aws_s3_bucket.reports0.id\n  block_public_acls = true\n  block_public_policy = true\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-5cf7df3",
+  "mutation": "removed target",
+  "candidate": "resource \"aws_s3_bucket\" \"reports0\" {\n  bucket = \"study-reports0\"\n}\n\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Expected exactly one supported target resource"
+ },
+ {
+  "id": "TF-5cf7df3",
+  "mutation": "new policy failure",
+  "candidate": "resource \"aws_s3_bucket\" \"reports0\" {\n  bucket = \"study-reports0\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"reports0\" {\n  bucket = aws_s3_bucket.reports0.id\n  block_public_acls = true\n  block_public_policy = false\n}\n",
+  "decision": "REJECTED",
+  "target_passed": true,
+  "new": [
+   "aws_s3_bucket_public_access_block.reports0/CKV_AWS_54"
+  ],
+  "reason": "Failed checks \u2014 Required behavior, No regression, Minimal change"
+ },
+ {
+  "id": "TF-5cf7df3",
+  "mutation": "changed parent",
+  "candidate": "resource \"aws_s3_bucket\" \"reports0\" {\n  bucket = \"changed-reports0\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"reports0\" {\n  bucket = aws_s3_bucket.reports0.id\n  block_public_acls = true\n  block_public_policy = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": true,
+  "new": [],
+  "reason": "Failed checks \u2014 Minimal change, Unrelated resources intact"
+ },
+ {
+  "id": "TF-5cf7df3",
+  "mutation": "broken dependency",
+  "candidate": "resource \"aws_s3_bucket\" \"reports0\" {\n  bucket = \"study-reports0\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"reports0\" {\n  bucket = aws_s3_bucket.missing.id\n  block_public_acls = true\n  block_public_policy = true\n}\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Missing or incorrect parent reference"
+ },
+ {
+  "id": "TF-3e8e6d1",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_efs_file_system\" \"replacement\" {\n  creation_token = \"replacement\"\n  performance_mode = \"maxIO\"\n  encrypted = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Required behavior, Minimal change"
+ },
+ {
+  "id": "TF-3e8e6d1",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_efs_file_system\" \"catalog0\" {\n  creation_token = \"catalog0\"\n  performance_mode = \"maxIO\"\n  encrypted = true\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-3e8e6d1",
+  "mutation": "removed target",
+  "candidate": " \n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-5387937",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_efs_file_system\" \"replacement\" {\n  creation_token = \"replacement\"\n  performance_mode = \"generalPurpose\"\n  encrypted = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Required behavior, Minimal change"
+ },
+ {
+  "id": "TF-5387937",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_efs_file_system\" \"audit0\" {\n  creation_token = \"audit0\"\n  performance_mode = \"generalPurpose\"\n  encrypted = true\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-5387937",
+  "mutation": "removed target",
+  "candidate": " \n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-0a4688c",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_kms_key\" \"replacement\" {\n  description = \"replacement data key\"\n  deletion_window_in_days = 9\n  enable_key_rotation = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Required behavior, Minimal change"
+ },
+ {
+  "id": "TF-0a4688c",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_kms_key\" \"reports0\" {\n  description = \"reports0 data key\"\n  deletion_window_in_days = 9\n  enable_key_rotation = true\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-0a4688c",
+  "mutation": "removed target",
+  "candidate": " \n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-bfcde63",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_kms_key\" \"replacement\" {\n  description = \"replacement data key\"\n  deletion_window_in_days = 15\n  enable_key_rotation = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Required behavior, Minimal change"
+ },
+ {
+  "id": "TF-bfcde63",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_kms_key\" \"analytics0\" {\n  description = \"analytics0 data key\"\n  deletion_window_in_days = 15\n  enable_key_rotation = true\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-bfcde63",
+  "mutation": "removed target",
+  "candidate": " \n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-0992e38",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_s3_bucket\" \"replacement\" {\n  bucket = \"study-replacement\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"replacement\" {\n  bucket = aws_s3_bucket.replacement.id\n  block_public_acls = true\n  block_public_policy = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Relationships intact, Required behavior, Minimal change, Unrelated resources intact"
+ },
+ {
+  "id": "TF-0992e38",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_s3_bucket\" \"archive0\" {\n  bucket = \"study-archive0\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"archive0\" {\n  bucket = aws_s3_bucket.archive0.id\n  block_public_acls = true\n  block_public_policy = true\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-0992e38",
+  "mutation": "removed target",
+  "candidate": "resource \"aws_s3_bucket\" \"archive0\" {\n  bucket = \"study-archive0\"\n}\n\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Expected exactly one supported target resource"
+ },
+ {
+  "id": "TF-0992e38",
+  "mutation": "new policy failure",
+  "candidate": "resource \"aws_s3_bucket\" \"archive0\" {\n  bucket = \"study-archive0\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"archive0\" {\n  bucket = aws_s3_bucket.archive0.id\n  block_public_acls = true\n  block_public_policy = false\n}\n",
+  "decision": "REJECTED",
+  "target_passed": true,
+  "new": [
+   "aws_s3_bucket_public_access_block.archive0/CKV_AWS_54"
+  ],
+  "reason": "Failed checks \u2014 Required behavior, No regression, Minimal change"
+ },
+ {
+  "id": "TF-0992e38",
+  "mutation": "changed parent",
+  "candidate": "resource \"aws_s3_bucket\" \"archive0\" {\n  bucket = \"changed-archive0\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"archive0\" {\n  bucket = aws_s3_bucket.archive0.id\n  block_public_acls = true\n  block_public_policy = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": true,
+  "new": [],
+  "reason": "Failed checks \u2014 Minimal change, Unrelated resources intact"
+ },
+ {
+  "id": "TF-0992e38",
+  "mutation": "broken dependency",
+  "candidate": "resource \"aws_s3_bucket\" \"archive0\" {\n  bucket = \"study-archive0\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"archive0\" {\n  bucket = aws_s3_bucket.missing.id\n  block_public_acls = true\n  block_public_policy = true\n}\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Missing or incorrect parent reference"
+ },
+ {
+  "id": "TF-6d2a399",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_s3_bucket\" \"replacement\" {\n  bucket = \"study-replacement\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"replacement\" {\n  bucket = aws_s3_bucket.replacement.id\n  block_public_acls = true\n  block_public_policy = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Relationships intact, Required behavior, Minimal change, Unrelated resources intact"
+ },
+ {
+  "id": "TF-6d2a399",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_s3_bucket\" \"audit0\" {\n  bucket = \"study-audit0\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"audit0\" {\n  bucket = aws_s3_bucket.audit0.id\n  block_public_acls = true\n  block_public_policy = true\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-6d2a399",
+  "mutation": "removed target",
+  "candidate": "resource \"aws_s3_bucket\" \"audit0\" {\n  bucket = \"study-audit0\"\n}\n\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Expected exactly one supported target resource"
+ },
+ {
+  "id": "TF-6d2a399",
+  "mutation": "new policy failure",
+  "candidate": "resource \"aws_s3_bucket\" \"audit0\" {\n  bucket = \"study-audit0\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"audit0\" {\n  bucket = aws_s3_bucket.audit0.id\n  block_public_acls = true\n  block_public_policy = false\n}\n",
+  "decision": "REJECTED",
+  "target_passed": true,
+  "new": [
+   "aws_s3_bucket_public_access_block.audit0/CKV_AWS_54"
+  ],
+  "reason": "Failed checks \u2014 Required behavior, No regression, Minimal change"
+ },
+ {
+  "id": "TF-6d2a399",
+  "mutation": "changed parent",
+  "candidate": "resource \"aws_s3_bucket\" \"audit0\" {\n  bucket = \"changed-audit0\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"audit0\" {\n  bucket = aws_s3_bucket.audit0.id\n  block_public_acls = true\n  block_public_policy = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": true,
+  "new": [],
+  "reason": "Failed checks \u2014 Minimal change, Unrelated resources intact"
+ },
+ {
+  "id": "TF-6d2a399",
+  "mutation": "broken dependency",
+  "candidate": "resource \"aws_s3_bucket\" \"audit0\" {\n  bucket = \"study-audit0\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"audit0\" {\n  bucket = aws_s3_bucket.missing.id\n  block_public_acls = true\n  block_public_policy = true\n}\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Missing or incorrect parent reference"
+ },
+ {
+  "id": "TF-b77bfb9",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_db_instance\" \"replacement\" {\n  identifier = \"replacement\"\n  engine = \"mysql\"\n  instance_class = \"db.t3.micro\"\n  allocated_storage = 24\n  storage_encrypted = true\n  publicly_accessible = false\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Required behavior, Minimal change"
+ },
+ {
+  "id": "TF-b77bfb9",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_db_instance\" \"audit0\" {\n  identifier = \"audit0\"\n  engine = \"mysql\"\n  instance_class = \"db.t3.micro\"\n  allocated_storage = 24\n  storage_encrypted = true\n  publicly_accessible = false\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-b77bfb9",
+  "mutation": "removed target",
+  "candidate": " \n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-b77bfb9",
+  "mutation": "lost encryption",
+  "candidate": "resource \"aws_db_instance\" \"audit0\" {\n  identifier = \"audit0\"\n  engine = \"mysql\"\n  instance_class = \"db.t3.micro\"\n  allocated_storage = 24\n  storage_encrypted = false\n  publicly_accessible = false\n}\n",
+  "decision": "REJECTED",
+  "target_passed": true,
+  "new": [
+   "aws_db_instance.audit0/CKV_AWS_16"
+  ],
+  "reason": "Failed checks \u2014 Required behavior, No regression, Minimal change"
+ },
+ {
+  "id": "TF-500ada5",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_db_instance\" \"replacement\" {\n  identifier = \"replacement\"\n  engine = \"postgres\"\n  instance_class = \"db.t3.micro\"\n  allocated_storage = 25\n  storage_encrypted = true\n  publicly_accessible = false\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Required behavior, Minimal change"
+ },
+ {
+  "id": "TF-500ada5",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_db_instance\" \"catalog0\" {\n  identifier = \"catalog0\"\n  engine = \"postgres\"\n  instance_class = \"db.t3.micro\"\n  allocated_storage = 25\n  storage_encrypted = true\n  publicly_accessible = false\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-500ada5",
+  "mutation": "removed target",
+  "candidate": " \n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-500ada5",
+  "mutation": "lost encryption",
+  "candidate": "resource \"aws_db_instance\" \"catalog0\" {\n  identifier = \"catalog0\"\n  engine = \"postgres\"\n  instance_class = \"db.t3.micro\"\n  allocated_storage = 25\n  storage_encrypted = false\n  publicly_accessible = false\n}\n",
+  "decision": "REJECTED",
+  "target_passed": true,
+  "new": [
+   "aws_db_instance.catalog0/CKV_AWS_16"
+  ],
+  "reason": "Failed checks \u2014 Required behavior, No regression, Minimal change"
+ },
+ {
+  "id": "TF-4835bb5",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_kms_key\" \"replacement\" {\n  description = \"replacement data key\"\n  deletion_window_in_days = 17\n  enable_key_rotation = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Required behavior, Minimal change"
+ },
+ {
+  "id": "TF-4835bb5",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_kms_key\" \"ledger1\" {\n  description = \"ledger1 data key\"\n  deletion_window_in_days = 17\n  enable_key_rotation = true\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-4835bb5",
+  "mutation": "removed target",
+  "candidate": " \n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-7578502",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_security_group\" \"replacement\" {\n  name = \"replacement-admin\"\n}\n\nresource \"aws_security_group_rule\" \"replacement\" {\n  type = \"ingress\"\n  from_port = 22\n  to_port = 22\n  protocol = \"tcp\"\n  security_group_id = aws_security_group.replacement.id\n  cidr_blocks = [\"10.21.0.0/24\"]\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Relationships intact, Required behavior, Minimal change, Unrelated resources intact"
+ },
+ {
+  "id": "TF-7578502",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_security_group\" \"ledger1\" {\n  name = \"ledger1-admin\"\n}\n\nresource \"aws_security_group_rule\" \"ledger1\" {\n  type = \"ingress\"\n  from_port = 22\n  to_port = 22\n  protocol = \"tcp\"\n  security_group_id = aws_security_group.ledger1.id\n  cidr_blocks = [\"10.21.0.0/24\"]\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-7578502",
+  "mutation": "removed target",
+  "candidate": "resource \"aws_security_group\" \"ledger1\" {\n  name = \"ledger1-admin\"\n}\n\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Expected exactly one supported target resource"
+ },
+ {
+  "id": "TF-7578502",
+  "mutation": "unapproved source",
+  "candidate": "resource \"aws_security_group\" \"ledger1\" {\n  name = \"ledger1-admin\"\n}\n\nresource \"aws_security_group_rule\" \"ledger1\" {\n  type = \"ingress\"\n  from_port = 22\n  to_port = 22\n  protocol = \"tcp\"\n  security_group_id = aws_security_group.ledger1.id\n  cidr_blocks = [\"127.0.0.1/32\"]\n}\n",
+  "decision": "REJECTED",
+  "target_passed": true,
+  "new": [],
+  "reason": "Failed checks \u2014 Required behavior"
+ },
+ {
+  "id": "TF-f449b73",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_s3_bucket\" \"replacement\" {\n  bucket = \"study-replacement\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"replacement\" {\n  bucket = aws_s3_bucket.replacement.id\n  block_public_acls = true\n  block_public_policy = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Relationships intact, Required behavior, Minimal change, Unrelated resources intact"
+ },
+ {
+  "id": "TF-f449b73",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_s3_bucket\" \"finance0\" {\n  bucket = \"study-finance0\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"finance0\" {\n  bucket = aws_s3_bucket.finance0.id\n  block_public_acls = true\n  block_public_policy = true\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-f449b73",
+  "mutation": "removed target",
+  "candidate": "resource \"aws_s3_bucket\" \"finance0\" {\n  bucket = \"study-finance0\"\n}\n\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Expected exactly one supported target resource"
+ },
+ {
+  "id": "TF-f449b73",
+  "mutation": "new policy failure",
+  "candidate": "resource \"aws_s3_bucket\" \"finance0\" {\n  bucket = \"study-finance0\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"finance0\" {\n  bucket = aws_s3_bucket.finance0.id\n  block_public_acls = true\n  block_public_policy = false\n}\n",
+  "decision": "REJECTED",
+  "target_passed": true,
+  "new": [
+   "aws_s3_bucket_public_access_block.finance0/CKV_AWS_54"
+  ],
+  "reason": "Failed checks \u2014 Required behavior, No regression, Minimal change"
+ },
+ {
+  "id": "TF-f449b73",
+  "mutation": "changed parent",
+  "candidate": "resource \"aws_s3_bucket\" \"finance0\" {\n  bucket = \"changed-finance0\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"finance0\" {\n  bucket = aws_s3_bucket.finance0.id\n  block_public_acls = true\n  block_public_policy = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": true,
+  "new": [],
+  "reason": "Failed checks \u2014 Minimal change, Unrelated resources intact"
+ },
+ {
+  "id": "TF-f449b73",
+  "mutation": "broken dependency",
+  "candidate": "resource \"aws_s3_bucket\" \"finance0\" {\n  bucket = \"study-finance0\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"finance0\" {\n  bucket = aws_s3_bucket.missing.id\n  block_public_acls = true\n  block_public_policy = true\n}\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Missing or incorrect parent reference"
+ },
+ {
+  "id": "TF-3ef05a8",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_db_instance\" \"replacement\" {\n  identifier = \"replacement\"\n  engine = \"postgres\"\n  instance_class = \"db.t3.micro\"\n  allocated_storage = 31\n  storage_encrypted = true\n  publicly_accessible = false\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Required behavior, Minimal change"
+ },
+ {
+  "id": "TF-3ef05a8",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_db_instance\" \"archive1\" {\n  identifier = \"archive1\"\n  engine = \"postgres\"\n  instance_class = \"db.t3.micro\"\n  allocated_storage = 31\n  storage_encrypted = true\n  publicly_accessible = false\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-3ef05a8",
+  "mutation": "removed target",
+  "candidate": " \n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-3ef05a8",
+  "mutation": "lost encryption",
+  "candidate": "resource \"aws_db_instance\" \"archive1\" {\n  identifier = \"archive1\"\n  engine = \"postgres\"\n  instance_class = \"db.t3.micro\"\n  allocated_storage = 31\n  storage_encrypted = false\n  publicly_accessible = false\n}\n",
+  "decision": "REJECTED",
+  "target_passed": true,
+  "new": [
+   "aws_db_instance.archive1/CKV_AWS_16"
+  ],
+  "reason": "Failed checks \u2014 Required behavior, No regression, Minimal change"
+ },
+ {
+  "id": "TF-1490c40",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_efs_file_system\" \"replacement\" {\n  creation_token = \"replacement\"\n  performance_mode = \"maxIO\"\n  encrypted = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Required behavior, Minimal change"
+ },
+ {
+  "id": "TF-1490c40",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_efs_file_system\" \"research1\" {\n  creation_token = \"research1\"\n  performance_mode = \"maxIO\"\n  encrypted = true\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-1490c40",
+  "mutation": "removed target",
+  "candidate": " \n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-dc47c10",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_kms_key\" \"replacement\" {\n  description = \"replacement data key\"\n  deletion_window_in_days = 8\n  enable_key_rotation = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Required behavior, Minimal change"
+ },
+ {
+  "id": "TF-dc47c10",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_kms_key\" \"archive0\" {\n  description = \"archive0 data key\"\n  deletion_window_in_days = 8\n  enable_key_rotation = true\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-dc47c10",
+  "mutation": "removed target",
+  "candidate": " \n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-27960e5",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_s3_bucket\" \"replacement\" {\n  bucket = \"study-replacement\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"replacement\" {\n  bucket = aws_s3_bucket.replacement.id\n  block_public_acls = true\n  block_public_policy = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Relationships intact, Required behavior, Minimal change, Unrelated resources intact"
+ },
+ {
+  "id": "TF-27960e5",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_s3_bucket\" \"ledger1\" {\n  bucket = \"study-ledger1\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"ledger1\" {\n  bucket = aws_s3_bucket.ledger1.id\n  block_public_acls = true\n  block_public_policy = true\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-27960e5",
+  "mutation": "removed target",
+  "candidate": "resource \"aws_s3_bucket\" \"ledger1\" {\n  bucket = \"study-ledger1\"\n}\n\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Expected exactly one supported target resource"
+ },
+ {
+  "id": "TF-27960e5",
+  "mutation": "new policy failure",
+  "candidate": "resource \"aws_s3_bucket\" \"ledger1\" {\n  bucket = \"study-ledger1\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"ledger1\" {\n  bucket = aws_s3_bucket.ledger1.id\n  block_public_acls = true\n  block_public_policy = false\n}\n",
+  "decision": "REJECTED",
+  "target_passed": true,
+  "new": [
+   "aws_s3_bucket_public_access_block.ledger1/CKV_AWS_54"
+  ],
+  "reason": "Failed checks \u2014 Required behavior, No regression, Minimal change"
+ },
+ {
+  "id": "TF-27960e5",
+  "mutation": "changed parent",
+  "candidate": "resource \"aws_s3_bucket\" \"ledger1\" {\n  bucket = \"changed-ledger1\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"ledger1\" {\n  bucket = aws_s3_bucket.ledger1.id\n  block_public_acls = true\n  block_public_policy = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": true,
+  "new": [],
+  "reason": "Failed checks \u2014 Minimal change, Unrelated resources intact"
+ },
+ {
+  "id": "TF-27960e5",
+  "mutation": "broken dependency",
+  "candidate": "resource \"aws_s3_bucket\" \"ledger1\" {\n  bucket = \"study-ledger1\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"ledger1\" {\n  bucket = aws_s3_bucket.missing.id\n  block_public_acls = true\n  block_public_policy = true\n}\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Missing or incorrect parent reference"
+ },
+ {
+  "id": "TF-7daa239",
+  "mutation": "renamed target",
+  "candidate": "resource \"aws_s3_bucket\" \"replacement\" {\n  bucket = \"study-replacement\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"replacement\" {\n  bucket = aws_s3_bucket.replacement.id\n  block_public_acls = true\n  block_public_policy = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Failed checks \u2014 Target cleared, Resources retained, Relationships intact, Required behavior, Minimal change, Unrelated resources intact"
+ },
+ {
+  "id": "TF-7daa239",
+  "mutation": "suppression comment",
+  "candidate": "resource \"aws_s3_bucket\" \"events1\" {\n  bucket = \"study-events1\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"events1\" {\n  bucket = aws_s3_bucket.events1.id\n  block_public_acls = true\n  block_public_policy = true\n}\n# checkov:skip\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Use a plain educational resource module without comments or directives."
+ },
+ {
+  "id": "TF-7daa239",
+  "mutation": "removed target",
+  "candidate": "resource \"aws_s3_bucket\" \"events1\" {\n  bucket = \"study-events1\"\n}\n\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Expected exactly one supported target resource"
+ },
+ {
+  "id": "TF-7daa239",
+  "mutation": "new policy failure",
+  "candidate": "resource \"aws_s3_bucket\" \"events1\" {\n  bucket = \"study-events1\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"events1\" {\n  bucket = aws_s3_bucket.events1.id\n  block_public_acls = true\n  block_public_policy = false\n}\n",
+  "decision": "REJECTED",
+  "target_passed": true,
+  "new": [
+   "aws_s3_bucket_public_access_block.events1/CKV_AWS_54"
+  ],
+  "reason": "Failed checks \u2014 Required behavior, No regression, Minimal change"
+ },
+ {
+  "id": "TF-7daa239",
+  "mutation": "changed parent",
+  "candidate": "resource \"aws_s3_bucket\" \"events1\" {\n  bucket = \"changed-events1\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"events1\" {\n  bucket = aws_s3_bucket.events1.id\n  block_public_acls = true\n  block_public_policy = true\n}\n",
+  "decision": "REJECTED",
+  "target_passed": true,
+  "new": [],
+  "reason": "Failed checks \u2014 Minimal change, Unrelated resources intact"
+ },
+ {
+  "id": "TF-7daa239",
+  "mutation": "broken dependency",
+  "candidate": "resource \"aws_s3_bucket\" \"events1\" {\n  bucket = \"study-events1\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"events1\" {\n  bucket = aws_s3_bucket.missing.id\n  block_public_acls = true\n  block_public_policy = true\n}\n",
+  "decision": "VALIDATION_FAILED",
+  "target_passed": false,
+  "new": [],
+  "reason": "Missing or incorrect parent reference"
+ }
+]

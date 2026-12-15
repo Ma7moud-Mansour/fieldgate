@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="496.8pt" height="318.996pt" viewBox="0 0 496.8 318.996" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-16T01:25:02.520452</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 318.996 
+L 496.8 318.996 
+L 496.8 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 7.7904 88.34868 
+L 140.3712 88.34868 
+Q 144.79056 88.34868 144.79056 84.32136 
+L 144.79056 34.65108 
+Q 144.79056 30.62376 140.3712 30.62376 
+L 7.7904 30.62376 
+Q 3.37104 30.62376 3.37104 34.65108 
+L 3.37104 84.32136 
+Q 3.37104 88.34868 7.7904 88.34868 
+z
+" clip-path="url(#pc98ab66760)" style="fill: #eaf3fb"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 182.1096 88.34868 
+L 314.6904 88.34868 
+Q 319.10976 88.34868 319.10976 84.32136 
+L 319.10976 34.65108 
+Q 319.10976 30.62376 314.6904 30.62376 
+L 182.1096 30.62376 
+Q 177.69024 30.62376 177.69024 34.65108 
+L 177.69024 84.32136 
+Q 177.69024 88.34868 182.1096 88.34868 
+z
+" clip-path="url(#pc98ab66760)" style="fill: #12365b"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 356.4288 88.34868 
+L 489.0096 88.34868 
+Q 493.42896 88.34868 493.42896 84.32136 
+L 493.42896 34.65108 
+Q 493.42896 30.62376 489.0096 30.62376 
+L 356.4288 30.62376 
+Q 352.00944 30.62376 352.00944 34.65108 
+L 352.00944 84.32136 
+Q 352.00944 88.34868 356.4288 88.34868 
+z
+" clip-path="url(#pc98ab66760)" style="fill: #d9f4ed"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 7.7904 195.74388 
+L 140.3712 195.74388 
+Q 144.79056 195.74388 144.79056 191.71656 
+L 144.79056 142.04628 
+Q 144.79056 138.01896 140.3712 138.01896 
+L 7.7904 138.01896 
+Q 3.37104 138.01896 3.37104 142.04628 
+L 3.37104 191.71656 
+Q 3.37104 195.74388 7.7904 195.74388 
+z
+" clip-path="url(#pc98ab66760)" style="fill: #eaf3fb"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 182.1096 195.74388 
+L 314.6904 195.74388 
+Q 319.10976 195.74388 319.10976 191.71656 
+L 319.10976 142.04628 
+Q 319.10976 138.01896 314.6904 138.01896 
+L 182.1096 138.01896 
+Q 177.69024 138.01896 177.69024 142.04628 
+L 177.69024 191.71656 
+Q 177.69024 195.74388 182.1096 195.74388 
+z
+" clip-path="url(#pc98ab66760)" style="fill: #12365b"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 356.4288 195.74388 
+L 489.0096 195.74388 
+Q 493.42896 195.74388 493.42896 191.71656 
+L 493.42896 142.04628 
+Q 493.42896 138.01896 489.0096 138.01896 
+L 356.4288 138.01896 
+Q 352.00944 138.01896 352.00944 142.04628 
+L 352.00944 191.71656 
+Q 352.00944 195.74388 356.4288 195.74388 
+z
+" clip-path="url(#pc98ab66760)" style="fill: #d9f4ed"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 7.7904 303.13908 
+L 140.3712 303.13908 
+Q 144.79056 303.13908 144.79056 299.11176 
+L 144.79056 249.44148 
+Q 144.79056 245.41416 140.3712 245.41416 
+L 7.7904 245.41416 
+Q 3.37104 245.41416 3.37104 249.44148 
+L 3.37104 299.11176 
+Q 3.37104 303.13908 7.7904 303.13908 
+z
+" clip-path="url(#pc98ab66760)" style="fill: #eaf3fb"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 182.1096 303.13908 
+L 314.6904 303.13908 
+Q 319.10976 303.13908 319.10976 299.11176 
+L 319.10976 249.44148 
+Q 319.10976 245.41416 314.6904 245.41416 
+L 182.1096 245.41416 
+Q 177.69024 245.41416 177.69024 249.44148 
+L 177.69024 299.11176 
+Q 177.69024 303.13908 182.1096 303.13908 
+z
+" clip-path="url(#pc98ab66760)" style="fill: #12365b"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 356.4288 303.13908 
+L 489.0096 303.13908 
+Q 493.42896 303.13908 493.42896 299.11176 
+L 493.42896 249.44148 
+Q 493.42896 245.41416 489.0096 245.41416 
+L 356.4288 245.41416 
+Q 352.00944 245.41416 352.00944 249.44148 
+L 352.00944 299.11176 
+Q 352.00944 303.13908 356.4288 303.13908 
+z
+" clip-path="url(#pc98ab66760)" style="fill: #d9f4ed"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #09695e" x="4.35312" y="19.88424" transform="rotate(-0 4.35312 19.88424)">Local review   /   Windows</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #112e4f" x="74.0808" y="51.230214" transform="rotate(-0 74.0808 51.230214)">FastAPI</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #112e4f" x="74.0808" y="72.69583" transform="rotate(-0 74.0808 72.69583)">HCL + context</text>
+   </g>
+   <g id="patch_11">
+    <path d="M 146.297187 60.15744 
+Q 161.24091 60.15744 173.948564 60.15744 
+" style="fill: none; stroke: #435d76; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 167.148564 56.75744 
+L 173.948564 60.15744 
+L 167.148564 63.55744 
+z
+" style="fill: #435d76; stroke: #435d76; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="248.4" y="51.230214" transform="rotate(-0 248.4 51.230214)">Ollama</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="248.4" y="72.69583" transform="rotate(-0 248.4 72.69583)">Qwen3 4B / v3</text>
+   </g>
+   <g id="patch_12">
+    <path d="M 320.616387 60.15744 
+Q 335.56011 60.15744 348.267764 60.15744 
+" style="fill: none; stroke: #435d76; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 341.467764 56.75744 
+L 348.267764 60.15744 
+L 341.467764 63.55744 
+z
+" style="fill: #435d76; stroke: #435d76; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #112e4f" x="422.7192" y="51.230214" transform="rotate(-0 422.7192 51.230214)">Gate + UI</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #112e4f" x="422.7192" y="72.69583" transform="rotate(-0 422.7192 72.69583)">Diff and export</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #09695e" x="4.35312" y="127.27944" transform="rotate(-0 4.35312 127.27944)">AWS Academy   /   CloudShell live inference   /   us-east-1</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #112e4f" x="74.0808" y="158.625414" transform="rotate(-0 74.0808 158.625414)">FastAPI</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #112e4f" x="74.0808" y="180.09103" transform="rotate(-0 74.0808 180.09103)">100 cases</text>
+   </g>
+   <g id="patch_13">
+    <path d="M 146.297187 167.55264 
+Q 161.24091 167.55264 173.948564 167.55264 
+" style="fill: none; stroke: #435d76; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 167.148564 164.15264 
+L 173.948564 167.55264 
+L 167.148564 170.95264 
+z
+" style="fill: #435d76; stroke: #435d76; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="248.4" y="158.625414" transform="rotate(-0 248.4 158.625414)">Ollama CPU</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="248.4" y="180.09103" transform="rotate(-0 248.4 180.09103)">Qwen3 0.6B / v2</text>
+   </g>
+   <g id="patch_14">
+    <path d="M 320.616387 167.55264 
+Q 335.56011 167.55264 348.267764 167.55264 
+" style="fill: none; stroke: #435d76; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 341.467764 164.15264 
+L 348.267764 167.55264 
+L 341.467764 170.95264 
+z
+" style="fill: #435d76; stroke: #435d76; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #112e4f" x="422.7192" y="158.625414" transform="rotate(-0 422.7192 158.625414)">Gate + metrics</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #112e4f" x="422.7192" y="180.09103" transform="rotate(-0 422.7192 180.09103)">Download ZIP</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #09695e" x="4.35312" y="234.67464" transform="rotate(-0 4.35312 234.67464)">AWS Academy   /   S3 replay   /   us-east-1</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #112e4f" x="74.0808" y="266.020614" transform="rotate(-0 74.0808 266.020614)">Private S3</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #112e4f" x="74.0808" y="287.48623" transform="rotate(-0 74.0808 287.48623)">HCL + v1 replies</text>
+   </g>
+   <g id="patch_15">
+    <path d="M 146.297187 274.94784 
+Q 161.24091 274.94784 173.948564 274.94784 
+" style="fill: none; stroke: #435d76; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 167.148564 271.54784 
+L 173.948564 274.94784 
+L 167.148564 278.34784 
+z
+" style="fill: #435d76; stroke: #435d76; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="248.4" y="266.020614" transform="rotate(-0 248.4 266.020614)">CloudShell</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="248.4" y="287.48623" transform="rotate(-0 248.4 287.48623)">Checkov + gate</text>
+   </g>
+   <g id="patch_16">
+    <path d="M 320.616387 274.94784 
+Q 335.56011 274.94784 348.267764 274.94784 
+" style="fill: none; stroke: #435d76; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 341.467764 271.54784 
+L 348.267764 274.94784 
+L 341.467764 278.34784 
+z
+" style="fill: #435d76; stroke: #435d76; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #112e4f" x="422.7192" y="266.020614" transform="rotate(-0 422.7192 266.020614)">Private S3</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #112e4f" x="422.7192" y="287.48623" transform="rotate(-0 422.7192 287.48623)">Results + hashes</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pc98ab66760">
+   <rect x="2.88" y="2.88" width="491.04" height="313.236"/>
+  </clipPath>
+ </defs>
+</svg>

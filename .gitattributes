@@ -1,0 +1,11 @@
+* text=auto
+data/** -text
+evidence/** -text
+experiments/results/** -text
+*.sh text eol=lf
+*.py text eol=lf
+*.jsonl -text
+*.jpg binary
+*.png binary
+*.pdf binary
+*.zip binary

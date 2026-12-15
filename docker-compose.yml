@@ -1,0 +1,15 @@
+services:
+  fieldgate:
+    build: .
+    ports:
+      - "127.0.0.1:8489:8489"
+    environment:
+      OLLAMA_URL: http://host.docker.internal:11434
+      MODEL: qwen3:4b
+      TEMPERATURE: "0"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - records:/app/experiments/results
+volumes:
+  records: {}

@@ -1,0 +1,14 @@
+**
+!Dockerfile
+!requirements.txt
+!backend/
+!backend/*.py
+!frontend/
+!frontend/*
+!data/
+!data/**
+!experiments/
+!experiments/results/
+!experiments/results/**
+!evidence/
+!evidence/receipt.json

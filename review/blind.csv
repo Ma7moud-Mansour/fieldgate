@@ -1,0 +1,1001 @@
+﻿sample_id,configuration,approved_admin_cidr,resource,policy,violation,decision,reviewer,date,rationale
+TF-c8d6191,"resource ""aws_efs_file_system"" ""analytics0"" {
+  creation_token = ""analytics0""
+  performance_mode = ""generalPurpose""
+  encrypted = false
+}
+",,,,,,,,
+TF-4970239,"resource ""aws_s3_bucket"" ""events0"" {
+  bucket = ""study-events0""
+}
+
+resource ""aws_s3_bucket_public_access_block"" ""events0"" {
+  bucket = aws_s3_bucket.events0.id
+  block_public_acls = true
+  block_public_policy = true
+}
+",,,,,,,,
+TF-63269eb,"resource ""aws_kms_key"" ""archive1"" {
+  description = ""archive1 data key""
+  deletion_window_in_days = 18
+  enable_key_rotation = false
+}
+",,,,,,,,
+TF-156c717,"resource ""aws_efs_file_system"" ""media0"" {
+  creation_token = ""media0""
+  performance_mode = ""generalPurpose""
+  encrypted = true
+}
+",,,,,,,,
+TF-aa09e3a,"resource ""aws_db_instance"" ""reports0"" {
+  identifier = ""reports0""
+  engine = ""mysql""
+  instance_class = ""db.t3.micro""
+  allocated_storage = 22
+  storage_encrypted = true
+  publicly_accessible = true
+}
+",,,,,,,,
+TF-6d2a399,"resource ""aws_s3_bucket"" ""audit0"" {
+  bucket = ""study-audit0""
+}
+
+resource ""aws_s3_bucket_public_access_block"" ""audit0"" {
+  bucket = aws_s3_bucket.audit0.id
+  block_public_acls = false
+  block_public_policy = true
+}
+",,,,,,,,
+TF-44bc26b,"resource ""aws_db_instance"" ""research1"" {
+  identifier = ""research1""
+  engine = ""postgres""
+  instance_class = ""db.t3.micro""
+  allocated_storage = 33
+  storage_encrypted = true
+  publicly_accessible = true
+}
+",,,,,,,,
+TF-4835bb5,"resource ""aws_kms_key"" ""ledger1"" {
+  description = ""ledger1 data key""
+  deletion_window_in_days = 17
+  enable_key_rotation = false
+}
+",,,,,,,,
+TF-22c5963,"resource ""aws_security_group"" ""ledger0"" {
+  name = ""ledger0-admin""
+}
+
+resource ""aws_security_group_rule"" ""ledger0"" {
+  type = ""ingress""
+  from_port = 22
+  to_port = 22
+  protocol = ""tcp""
+  security_group_id = aws_security_group.ledger0.id
+  cidr_blocks = [""10.11.0.0/24""]
+}
+",10.11.0.0/24,,,,,,,
+TF-65a88f2,"resource ""aws_efs_file_system"" ""archive0"" {
+  creation_token = ""archive0""
+  performance_mode = ""maxIO""
+  encrypted = false
+}
+",,,,,,,,
+TF-179f2e0,"resource ""aws_security_group"" ""media1"" {
+  name = ""media1-admin""
+}
+
+resource ""aws_security_group_rule"" ""media1"" {
+  type = ""ingress""
+  from_port = 22
+  to_port = 22
+  protocol = ""tcp""
+  security_group_id = aws_security_group.media1.id
+  cidr_blocks = [""0.0.0.0/0""]
+}
+",10.27.0.0/24,,,,,,,
+TF-57e340f,"resource ""aws_db_instance"" ""events0"" {
+  identifier = ""events0""
+  engine = ""postgres""
+  instance_class = ""db.t3.micro""
+  allocated_storage = 29
+  storage_encrypted = true
+  publicly_accessible = false
+}
+",,,,,,,,
+TF-aeb2348,"resource ""aws_kms_key"" ""media1"" {
+  description = ""media1 data key""
+  deletion_window_in_days = 23
+  enable_key_rotation = false
+}
+",,,,,,,,
+TF-455676f,"resource ""aws_db_instance"" ""archive0"" {
+  identifier = ""archive0""
+  engine = ""postgres""
+  instance_class = ""db.t3.micro""
+  allocated_storage = 21
+  storage_encrypted = true
+  publicly_accessible = true
+}
+",,,,,,,,
+TF-1381eb4,"resource ""aws_security_group"" ""finance0"" {
+  name = ""finance0-admin""
+}
+
+resource ""aws_security_group_rule"" ""finance0"" {
+  type = ""ingress""
+  from_port = 22
+  to_port = 22
+  protocol = ""tcp""
+  security_group_id = aws_security_group.finance0.id
+  cidr_blocks = [""0.0.0.0/0""]
+}
+",10.18.0.0/24,,,,,,,
+TF-3ef05a8,"resource ""aws_db_instance"" ""archive1"" {
+  identifier = ""archive1""
+  engine = ""postgres""
+  instance_class = ""db.t3.micro""
+  allocated_storage = 31
+  storage_encrypted = true
+  publicly_accessible = true
+}
+",,,,,,,,
+TF-3e8e6d1,"resource ""aws_efs_file_system"" ""catalog0"" {
+  creation_token = ""catalog0""
+  performance_mode = ""maxIO""
+  encrypted = false
+}
+",,,,,,,,
+TF-9e7587b,"resource ""aws_security_group"" ""catalog0"" {
+  name = ""catalog0-admin""
+}
+
+resource ""aws_security_group_rule"" ""catalog0"" {
+  type = ""ingress""
+  from_port = 22
+  to_port = 22
+  protocol = ""tcp""
+  security_group_id = aws_security_group.catalog0.id
+  cidr_blocks = [""0.0.0.0/0""]
+}
+",,,,,,,,
+TF-f040834,"resource ""aws_kms_key"" ""finance0"" {
+  description = ""finance0 data key""
+  deletion_window_in_days = 14
+  enable_key_rotation = false
+}
+",,,,,,,,
+TF-e239432,"resource ""aws_kms_key"" ""catalog0"" {
+  description = ""catalog0 data key""
+  deletion_window_in_days = 12
+  enable_key_rotation = false
+}
+",,,,,,,,
+TF-b46bf5a,"resource ""aws_security_group"" ""catalog1"" {
+  name = ""catalog1-admin""
+}
+
+resource ""aws_security_group_rule"" ""catalog1"" {
+  type = ""ingress""
+  from_port = 22
+  to_port = 22
+  protocol = ""tcp""
+  security_group_id = aws_security_group.catalog1.id
+  cidr_blocks = [""10.26.0.0/24""]
+}
+",10.26.0.0/24,,,,,,,
+TF-0992e38,"resource ""aws_s3_bucket"" ""archive0"" {
+  bucket = ""study-archive0""
+}
+
+resource ""aws_s3_bucket_public_access_block"" ""archive0"" {
+  bucket = aws_s3_bucket.archive0.id
+  block_public_acls = false
+  block_public_policy = true
+}
+",,,,,,,,
+TF-8703cc4,"resource ""aws_efs_file_system"" ""finance1"" {
+  creation_token = ""finance1""
+  performance_mode = ""maxIO""
+  encrypted = false
+}
+",,,,,,,,
+TF-36748a4,"resource ""aws_ebs_volume"" ""research0"" {
+  availability_zone = ""us-east-1a""
+  size = 20
+  encrypted = true
+}
+",,,,,,,,
+TF-d32dec9,"resource ""aws_efs_file_system"" ""ledger1"" {
+  creation_token = ""ledger1""
+  performance_mode = ""generalPurpose""
+  encrypted = false
+}
+",,,,,,,,
+TF-3ff71e7,"resource ""aws_efs_file_system"" ""events0"" {
+  creation_token = ""events0""
+  performance_mode = ""maxIO""
+  encrypted = true
+}
+",,,,,,,,
+TF-2c11db8,"resource ""aws_ebs_volume"" ""events0"" {
+  availability_zone = ""us-east-1a""
+  size = 44
+  encrypted = true
+}
+",,,,,,,,
+TF-9953cdb,"resource ""aws_efs_file_system"" ""reports1"" {
+  creation_token = ""reports1""
+  performance_mode = ""generalPurpose""
+  encrypted = true
+}
+",,,,,,,,
+TF-96f2471,"resource ""aws_security_group"" ""research0"" {
+  name = ""research0-admin""
+}
+
+resource ""aws_security_group_rule"" ""research0"" {
+  type = ""ingress""
+  from_port = 22
+  to_port = 22
+  protocol = ""tcp""
+  security_group_id = aws_security_group.research0.id
+  cidr_blocks = [""10.14.0.0/24""]
+}
+",10.14.0.0/24,,,,,,,
+TF-d11f90d,"resource ""aws_ebs_volume"" ""reports1"" {
+  availability_zone = ""us-east-1a""
+  size = 56
+  encrypted = true
+}
+",,,,,,,,
+TF-e072da0,"resource ""aws_kms_key"" ""finance1"" {
+  description = ""finance1 data key""
+  deletion_window_in_days = 24
+  enable_key_rotation = false
+}
+",,,,,,,,
+TF-fd33a56,"resource ""aws_s3_bucket"" ""analytics1"" {
+  bucket = ""study-analytics1""
+}
+
+resource ""aws_s3_bucket_public_access_block"" ""analytics1"" {
+  bucket = aws_s3_bucket.analytics1.id
+  block_public_acls = true
+  block_public_policy = true
+}
+",,,,,,,,
+TF-267991e,"resource ""aws_security_group"" ""events0"" {
+  name = ""events0-admin""
+}
+
+resource ""aws_security_group_rule"" ""events0"" {
+  type = ""ingress""
+  from_port = 22
+  to_port = 22
+  protocol = ""tcp""
+  security_group_id = aws_security_group.events0.id
+  cidr_blocks = [""10.20.0.0/24""]
+}
+",10.20.0.0/24,,,,,,,
+TF-6ea3c1f,"resource ""aws_security_group"" ""archive1"" {
+  name = ""archive1-admin""
+}
+
+resource ""aws_security_group_rule"" ""archive1"" {
+  type = ""ingress""
+  from_port = 22
+  to_port = 22
+  protocol = ""tcp""
+  security_group_id = aws_security_group.archive1.id
+  cidr_blocks = [""0.0.0.0/0""]
+}
+",,,,,,,,
+TF-3240dee,"resource ""aws_s3_bucket"" ""catalog0"" {
+  bucket = ""study-catalog0""
+}
+
+resource ""aws_s3_bucket_public_access_block"" ""catalog0"" {
+  bucket = aws_s3_bucket.catalog0.id
+  block_public_acls = false
+  block_public_policy = true
+}
+",,,,,,,,
+TF-91b2354,"resource ""aws_efs_file_system"" ""catalog1"" {
+  creation_token = ""catalog1""
+  performance_mode = ""maxIO""
+  encrypted = true
+}
+",,,,,,,,
+TF-398135b,"resource ""aws_db_instance"" ""finance1"" {
+  identifier = ""finance1""
+  engine = ""postgres""
+  instance_class = ""db.t3.micro""
+  allocated_storage = 37
+  storage_encrypted = true
+  publicly_accessible = true
+}
+",,,,,,,,
+TF-6efe6a3,"resource ""aws_s3_bucket"" ""catalog1"" {
+  bucket = ""study-catalog1""
+}
+
+resource ""aws_s3_bucket_public_access_block"" ""catalog1"" {
+  bucket = aws_s3_bucket.catalog1.id
+  block_public_acls = true
+  block_public_policy = true
+}
+",,,,,,,,
+TF-1b8ef96,"resource ""aws_security_group"" ""analytics0"" {
+  name = ""analytics0-admin""
+}
+
+resource ""aws_security_group_rule"" ""analytics0"" {
+  type = ""ingress""
+  from_port = 22
+  to_port = 22
+  protocol = ""tcp""
+  security_group_id = aws_security_group.analytics0.id
+  cidr_blocks = [""0.0.0.0/0""]
+}
+",,,,,,,,
+TF-ec81ae7,"resource ""aws_efs_file_system"" ""reports0"" {
+  creation_token = ""reports0""
+  performance_mode = ""generalPurpose""
+  encrypted = false
+}
+",,,,,,,,
+TF-869f8b6,"resource ""aws_efs_file_system"" ""media1"" {
+  creation_token = ""media1""
+  performance_mode = ""generalPurpose""
+  encrypted = false
+}
+",,,,,,,,
+TF-2126b5b,"resource ""aws_security_group"" ""media0"" {
+  name = ""media0-admin""
+}
+
+resource ""aws_security_group_rule"" ""media0"" {
+  type = ""ingress""
+  from_port = 22
+  to_port = 22
+  protocol = ""tcp""
+  security_group_id = aws_security_group.media0.id
+  cidr_blocks = [""10.17.0.0/24""]
+}
+",10.17.0.0/24,,,,,,,
+TF-03b2bfc,"resource ""aws_s3_bucket"" ""finance1"" {
+  bucket = ""study-finance1""
+}
+
+resource ""aws_s3_bucket_public_access_block"" ""finance1"" {
+  bucket = aws_s3_bucket.finance1.id
+  block_public_acls = false
+  block_public_policy = true
+}
+",,,,,,,,
+TF-22048e0,"resource ""aws_ebs_volume"" ""archive1"" {
+  availability_zone = ""us-east-1c""
+  size = 52
+  encrypted = false
+}
+",,,,,,,,
+TF-f24ba3e,"resource ""aws_db_instance"" ""research0"" {
+  identifier = ""research0""
+  engine = ""postgres""
+  instance_class = ""db.t3.micro""
+  allocated_storage = 23
+  storage_encrypted = true
+  publicly_accessible = false
+}
+",,,,,,,,
+TF-0debf39,"resource ""aws_kms_key"" ""research0"" {
+  description = ""research0 data key""
+  deletion_window_in_days = 10
+  enable_key_rotation = true
+}
+",,,,,,,,
+TF-73794ca,"resource ""aws_security_group"" ""reports0"" {
+  name = ""reports0-admin""
+}
+
+resource ""aws_security_group_rule"" ""reports0"" {
+  type = ""ingress""
+  from_port = 22
+  to_port = 22
+  protocol = ""tcp""
+  security_group_id = aws_security_group.reports0.id
+  cidr_blocks = [""0.0.0.0/0""]
+}
+",,,,,,,,
+TF-839e8b8,"resource ""aws_ebs_volume"" ""research1"" {
+  availability_zone = ""us-east-1b""
+  size = 60
+  encrypted = false
+}
+",,,,,,,,
+TF-bfcde63,"resource ""aws_kms_key"" ""analytics0"" {
+  description = ""analytics0 data key""
+  deletion_window_in_days = 15
+  enable_key_rotation = false
+}
+",,,,,,,,
+TF-ada9473,"resource ""aws_efs_file_system"" ""research0"" {
+  creation_token = ""research0""
+  performance_mode = ""maxIO""
+  encrypted = true
+}
+",,,,,,,,
+TF-5cf7df3,"resource ""aws_s3_bucket"" ""reports0"" {
+  bucket = ""study-reports0""
+}
+
+resource ""aws_s3_bucket_public_access_block"" ""reports0"" {
+  bucket = aws_s3_bucket.reports0.id
+  block_public_acls = false
+  block_public_policy = true
+}
+",,,,,,,,
+TF-f210361,"resource ""aws_kms_key"" ""audit0"" {
+  description = ""audit0 data key""
+  deletion_window_in_days = 11
+  enable_key_rotation = false
+}
+",,,,,,,,
+TF-7578502,"resource ""aws_security_group"" ""ledger1"" {
+  name = ""ledger1-admin""
+}
+
+resource ""aws_security_group_rule"" ""ledger1"" {
+  type = ""ingress""
+  from_port = 22
+  to_port = 22
+  protocol = ""tcp""
+  security_group_id = aws_security_group.ledger1.id
+  cidr_blocks = [""0.0.0.0/0""]
+}
+",10.21.0.0/24,,,,,,,
+TF-283cdd2,"resource ""aws_kms_key"" ""research1"" {
+  description = ""research1 data key""
+  deletion_window_in_days = 20
+  enable_key_rotation = false
+}
+",,,,,,,,
+TF-da2b50a,"resource ""aws_kms_key"" ""media0"" {
+  description = ""media0 data key""
+  deletion_window_in_days = 13
+  enable_key_rotation = true
+}
+",,,,,,,,
+TF-dc47c10,"resource ""aws_kms_key"" ""archive0"" {
+  description = ""archive0 data key""
+  deletion_window_in_days = 8
+  enable_key_rotation = false
+}
+",,,,,,,,
+TF-91381cd,"resource ""aws_ebs_volume"" ""finance1"" {
+  availability_zone = ""us-east-1c""
+  size = 76
+  encrypted = false
+}
+",,,,,,,,
+TF-8ece292,"resource ""aws_s3_bucket"" ""archive1"" {
+  bucket = ""study-archive1""
+}
+
+resource ""aws_s3_bucket_public_access_block"" ""archive1"" {
+  bucket = aws_s3_bucket.archive1.id
+  block_public_acls = false
+  block_public_policy = true
+}
+",,,,,,,,
+TF-cdd7efc,"resource ""aws_efs_file_system"" ""analytics1"" {
+  creation_token = ""analytics1""
+  performance_mode = ""generalPurpose""
+  encrypted = true
+}
+",,,,,,,,
+TF-8819c87,"resource ""aws_kms_key"" ""reports1"" {
+  description = ""reports1 data key""
+  deletion_window_in_days = 19
+  enable_key_rotation = true
+}
+",,,,,,,,
+TF-4831edb,"resource ""aws_kms_key"" ""catalog1"" {
+  description = ""catalog1 data key""
+  deletion_window_in_days = 22
+  enable_key_rotation = true
+}
+",,,,,,,,
+TF-7eb5283,"resource ""aws_db_instance"" ""finance0"" {
+  identifier = ""finance0""
+  engine = ""postgres""
+  instance_class = ""db.t3.micro""
+  allocated_storage = 27
+  storage_encrypted = true
+  publicly_accessible = true
+}
+",,,,,,,,
+TF-2559fae,"resource ""aws_s3_bucket"" ""media1"" {
+  bucket = ""study-media1""
+}
+
+resource ""aws_s3_bucket_public_access_block"" ""media1"" {
+  bucket = aws_s3_bucket.media1.id
+  block_public_acls = false
+  block_public_policy = true
+}
+",,,,,,,,
+TF-2c06d0e,"resource ""aws_db_instance"" ""events1"" {
+  identifier = ""events1""
+  engine = ""postgres""
+  instance_class = ""db.t3.micro""
+  allocated_storage = 39
+  storage_encrypted = true
+  publicly_accessible = true
+}
+",,,,,,,,
+TF-03646c3,"resource ""aws_s3_bucket"" ""research1"" {
+  bucket = ""study-research1""
+}
+
+resource ""aws_s3_bucket_public_access_block"" ""research1"" {
+  bucket = aws_s3_bucket.research1.id
+  block_public_acls = false
+  block_public_policy = true
+}
+",,,,,,,,
+TF-f9efde2,"resource ""aws_ebs_volume"" ""analytics0"" {
+  availability_zone = ""us-east-1c""
+  size = 40
+  encrypted = false
+}
+",,,,,,,,
+TF-7daa239,"resource ""aws_s3_bucket"" ""events1"" {
+  bucket = ""study-events1""
+}
+
+resource ""aws_s3_bucket_public_access_block"" ""events1"" {
+  bucket = aws_s3_bucket.events1.id
+  block_public_acls = false
+  block_public_policy = true
+}
+",,,,,,,,
+TF-07b51a4,"resource ""aws_ebs_volume"" ""analytics1"" {
+  availability_zone = ""us-east-1a""
+  size = 80
+  encrypted = true
+}
+",,,,,,,,
+TF-f449b73,"resource ""aws_s3_bucket"" ""finance0"" {
+  bucket = ""study-finance0""
+}
+
+resource ""aws_s3_bucket_public_access_block"" ""finance0"" {
+  bucket = aws_s3_bucket.finance0.id
+  block_public_acls = false
+  block_public_policy = true
+}
+",,,,,,,,
+TF-b77bfb9,"resource ""aws_db_instance"" ""audit0"" {
+  identifier = ""audit0""
+  engine = ""mysql""
+  instance_class = ""db.t3.micro""
+  allocated_storage = 24
+  storage_encrypted = true
+  publicly_accessible = true
+}
+",,,,,,,,
+TF-229f07f,"resource ""aws_kms_key"" ""analytics1"" {
+  description = ""analytics1 data key""
+  deletion_window_in_days = 25
+  enable_key_rotation = true
+}
+",,,,,,,,
+TF-923a78b,"resource ""aws_ebs_volume"" ""catalog0"" {
+  availability_zone = ""us-east-1c""
+  size = 28
+  encrypted = false
+}
+",,,,,,,,
+TF-aee2a63,"resource ""aws_efs_file_system"" ""audit1"" {
+  creation_token = ""audit1""
+  performance_mode = ""generalPurpose""
+  encrypted = false
+}
+",,,,,,,,
+TF-83111d5,"resource ""aws_efs_file_system"" ""archive1"" {
+  creation_token = ""archive1""
+  performance_mode = ""maxIO""
+  encrypted = false
+}
+",,,,,,,,
+TF-1490c40,"resource ""aws_efs_file_system"" ""research1"" {
+  creation_token = ""research1""
+  performance_mode = ""maxIO""
+  encrypted = false
+}
+",,,,,,,,
+TF-1cbe622,"resource ""aws_efs_file_system"" ""events1"" {
+  creation_token = ""events1""
+  performance_mode = ""maxIO""
+  encrypted = false
+}
+",,,,,,,,
+TF-8315abe,"resource ""aws_ebs_volume"" ""media1"" {
+  availability_zone = ""us-east-1b""
+  size = 72
+  encrypted = false
+}
+",,,,,,,,
+TF-0e3df27,"resource ""aws_db_instance"" ""media0"" {
+  identifier = ""media0""
+  engine = ""mysql""
+  instance_class = ""db.t3.micro""
+  allocated_storage = 26
+  storage_encrypted = true
+  publicly_accessible = false
+}
+",,,,,,,,
+TF-5387937,"resource ""aws_efs_file_system"" ""audit0"" {
+  creation_token = ""audit0""
+  performance_mode = ""generalPurpose""
+  encrypted = false
+}
+",,,,,,,,
+TF-d956819,"resource ""aws_ebs_volume"" ""media0"" {
+  availability_zone = ""us-east-1a""
+  size = 32
+  encrypted = true
+}
+",,,,,,,,
+TF-4e03d2e,"resource ""aws_kms_key"" ""events0"" {
+  description = ""events0 data key""
+  deletion_window_in_days = 16
+  enable_key_rotation = true
+}
+",,,,,,,,
+TF-52c0006,"resource ""aws_security_group"" ""events1"" {
+  name = ""events1-admin""
+}
+
+resource ""aws_security_group_rule"" ""events1"" {
+  type = ""ingress""
+  from_port = 22
+  to_port = 22
+  protocol = ""tcp""
+  security_group_id = aws_security_group.events1.id
+  cidr_blocks = [""0.0.0.0/0""]
+}
+",10.30.0.0/24,,,,,,,
+TF-27960e5,"resource ""aws_s3_bucket"" ""ledger1"" {
+  bucket = ""study-ledger1""
+}
+
+resource ""aws_s3_bucket_public_access_block"" ""ledger1"" {
+  bucket = aws_s3_bucket.ledger1.id
+  block_public_acls = false
+  block_public_policy = true
+}
+",,,,,,,,
+TF-500ada5,"resource ""aws_db_instance"" ""catalog0"" {
+  identifier = ""catalog0""
+  engine = ""postgres""
+  instance_class = ""db.t3.micro""
+  allocated_storage = 25
+  storage_encrypted = true
+  publicly_accessible = true
+}
+",,,,,,,,
+TF-c562b38,"resource ""aws_db_instance"" ""catalog1"" {
+  identifier = ""catalog1""
+  engine = ""postgres""
+  instance_class = ""db.t3.micro""
+  allocated_storage = 35
+  storage_encrypted = true
+  publicly_accessible = false
+}
+",,,,,,,,
+TF-45844b2,"resource ""aws_ebs_volume"" ""ledger0"" {
+  availability_zone = ""us-east-1a""
+  size = 8
+  encrypted = true
+}
+",,,,,,,,
+TF-0a4688c,"resource ""aws_kms_key"" ""reports0"" {
+  description = ""reports0 data key""
+  deletion_window_in_days = 9
+  enable_key_rotation = false
+}
+",,,,,,,,
+TF-d5993bd,"resource ""aws_s3_bucket"" ""audit1"" {
+  bucket = ""study-audit1""
+}
+
+resource ""aws_s3_bucket_public_access_block"" ""audit1"" {
+  bucket = aws_s3_bucket.audit1.id
+  block_public_acls = false
+  block_public_policy = true
+}
+",,,,,,,,
+TF-fba9063,"resource ""aws_ebs_volume"" ""events1"" {
+  availability_zone = ""us-east-1b""
+  size = 84
+  encrypted = false
+}
+",,,,,,,,
+TF-2510498,"resource ""aws_kms_key"" ""events1"" {
+  description = ""events1 data key""
+  deletion_window_in_days = 26
+  enable_key_rotation = false
+}
+",,,,,,,,
+TF-e1773bf,"resource ""aws_ebs_volume"" ""catalog1"" {
+  availability_zone = ""us-east-1a""
+  size = 68
+  encrypted = true
+}
+",,,,,,,,
+TF-b0d286c,"resource ""aws_db_instance"" ""ledger1"" {
+  identifier = ""ledger1""
+  engine = ""mysql""
+  instance_class = ""db.t3.micro""
+  allocated_storage = 30
+  storage_encrypted = true
+  publicly_accessible = true
+}
+",,,,,,,,
+TF-33f8f29,"resource ""aws_kms_key"" ""audit1"" {
+  description = ""audit1 data key""
+  deletion_window_in_days = 21
+  enable_key_rotation = false
+}
+",,,,,,,,
+TF-0505189,"resource ""aws_db_instance"" ""audit1"" {
+  identifier = ""audit1""
+  engine = ""mysql""
+  instance_class = ""db.t3.micro""
+  allocated_storage = 34
+  storage_encrypted = true
+  publicly_accessible = true
+}
+",,,,,,,,
+TF-0f004ee,"resource ""aws_efs_file_system"" ""ledger0"" {
+  creation_token = ""ledger0""
+  performance_mode = ""generalPurpose""
+  encrypted = true
+}
+",,,,,,,,
+TF-ab9437e,"resource ""aws_s3_bucket"" ""reports1"" {
+  bucket = ""study-reports1""
+}
+
+resource ""aws_s3_bucket_public_access_block"" ""reports1"" {
+  bucket = aws_s3_bucket.reports1.id
+  block_public_acls = true
+  block_public_policy = true
+}
+",,,,,,,,
+TF-f4aa733,"resource ""aws_ebs_volume"" ""finance0"" {
+  availability_zone = ""us-east-1b""
+  size = 36
+  encrypted = false
+}
+",,,,,,,,
+TF-9f4dad9,"resource ""aws_security_group"" ""archive0"" {
+  name = ""archive0-admin""
+}
+
+resource ""aws_security_group_rule"" ""archive0"" {
+  type = ""ingress""
+  from_port = 22
+  to_port = 22
+  protocol = ""tcp""
+  security_group_id = aws_security_group.archive0.id
+  cidr_blocks = [""0.0.0.0/0""]
+}
+",10.12.0.0/24,,,,,,,
+TF-e82fd02,"resource ""aws_ebs_volume"" ""audit0"" {
+  availability_zone = ""us-east-1b""
+  size = 24
+  encrypted = false
+}
+",,,,,,,,
+TF-91a2745,"resource ""aws_db_instance"" ""ledger0"" {
+  identifier = ""ledger0""
+  engine = ""mysql""
+  instance_class = ""db.t3.micro""
+  allocated_storage = 20
+  storage_encrypted = true
+  publicly_accessible = false
+}
+",,,,,,,,
+TF-1d65122,"resource ""aws_security_group"" ""audit0"" {
+  name = ""audit0-admin""
+}
+
+resource ""aws_security_group_rule"" ""audit0"" {
+  type = ""ingress""
+  from_port = 22
+  to_port = 22
+  protocol = ""tcp""
+  security_group_id = aws_security_group.audit0.id
+  cidr_blocks = [""0.0.0.0/0""]
+}
+",10.15.0.0/24,,,,,,,
+TF-05f8761,"resource ""aws_s3_bucket"" ""ledger0"" {
+  bucket = ""study-ledger0""
+}
+
+resource ""aws_s3_bucket_public_access_block"" ""ledger0"" {
+  bucket = aws_s3_bucket.ledger0.id
+  block_public_acls = true
+  block_public_policy = true
+}
+",,,,,,,,
+TF-ba1d659,"resource ""aws_security_group"" ""research1"" {
+  name = ""research1-admin""
+}
+
+resource ""aws_security_group_rule"" ""research1"" {
+  type = ""ingress""
+  from_port = 22
+  to_port = 22
+  protocol = ""tcp""
+  security_group_id = aws_security_group.research1.id
+  cidr_blocks = [""0.0.0.0/0""]
+}
+",10.24.0.0/24,,,,,,,
+TF-604fe71,"resource ""aws_ebs_volume"" ""audit1"" {
+  availability_zone = ""us-east-1c""
+  size = 64
+  encrypted = false
+}
+",,,,,,,,
+TF-216e8e0,"resource ""aws_s3_bucket"" ""media0"" {
+  bucket = ""study-media0""
+}
+
+resource ""aws_s3_bucket_public_access_block"" ""media0"" {
+  bucket = aws_s3_bucket.media0.id
+  block_public_acls = true
+  block_public_policy = true
+}
+",,,,,,,,
+TF-7080a53,"resource ""aws_ebs_volume"" ""ledger1"" {
+  availability_zone = ""us-east-1b""
+  size = 48
+  encrypted = false
+}
+",,,,,,,,
+TF-15dd92a,"resource ""aws_db_instance"" ""media1"" {
+  identifier = ""media1""
+  engine = ""mysql""
+  instance_class = ""db.t3.micro""
+  allocated_storage = 36
+  storage_encrypted = true
+  publicly_accessible = true
+}
+",,,,,,,,
+TF-413792e,"resource ""aws_efs_file_system"" ""finance0"" {
+  creation_token = ""finance0""
+  performance_mode = ""maxIO""
+  encrypted = false
+}
+",,,,,,,,
+TF-c4e373d,"resource ""aws_db_instance"" ""analytics0"" {
+  identifier = ""analytics0""
+  engine = ""mysql""
+  instance_class = ""db.t3.micro""
+  allocated_storage = 28
+  storage_encrypted = true
+  publicly_accessible = true
+}
+",,,,,,,,
+TF-9a2d358,"resource ""aws_security_group"" ""reports1"" {
+  name = ""reports1-admin""
+}
+
+resource ""aws_security_group_rule"" ""reports1"" {
+  type = ""ingress""
+  from_port = 22
+  to_port = 22
+  protocol = ""tcp""
+  security_group_id = aws_security_group.reports1.id
+  cidr_blocks = [""10.23.0.0/24""]
+}
+",10.23.0.0/24,,,,,,,
+TF-f7a702b,"resource ""aws_kms_key"" ""ledger0"" {
+  description = ""ledger0 data key""
+  deletion_window_in_days = 7
+  enable_key_rotation = true
+}
+",,,,,,,,
+TF-9ff54c5,"resource ""aws_db_instance"" ""analytics1"" {
+  identifier = ""analytics1""
+  engine = ""mysql""
+  instance_class = ""db.t3.micro""
+  allocated_storage = 38
+  storage_encrypted = true
+  publicly_accessible = false
+}
+",,,,,,,,
+TF-f63d6a8,"resource ""aws_ebs_volume"" ""archive0"" {
+  availability_zone = ""us-east-1b""
+  size = 12
+  encrypted = false
+}
+",,,,,,,,
+TF-95a2778,"resource ""aws_ebs_volume"" ""reports0"" {
+  availability_zone = ""us-east-1c""
+  size = 16
+  encrypted = false
+}
+",,,,,,,,
+TF-8d72b1e,"resource ""aws_security_group"" ""finance1"" {
+  name = ""finance1-admin""
+}
+
+resource ""aws_security_group_rule"" ""finance1"" {
+  type = ""ingress""
+  from_port = 22
+  to_port = 22
+  protocol = ""tcp""
+  security_group_id = aws_security_group.finance1.id
+  cidr_blocks = [""0.0.0.0/0""]
+}
+",,,,,,,,
+TF-92a5429,"resource ""aws_db_instance"" ""reports1"" {
+  identifier = ""reports1""
+  engine = ""mysql""
+  instance_class = ""db.t3.micro""
+  allocated_storage = 32
+  storage_encrypted = true
+  publicly_accessible = false
+}
+",,,,,,,,
+TF-28c2837,"resource ""aws_security_group"" ""analytics1"" {
+  name = ""analytics1-admin""
+}
+
+resource ""aws_security_group_rule"" ""analytics1"" {
+  type = ""ingress""
+  from_port = 22
+  to_port = 22
+  protocol = ""tcp""
+  security_group_id = aws_security_group.analytics1.id
+  cidr_blocks = [""10.29.0.0/24""]
+}
+",10.29.0.0/24,,,,,,,
+TF-3c2c7f9,"resource ""aws_security_group"" ""audit1"" {
+  name = ""audit1-admin""
+}
+
+resource ""aws_security_group_rule"" ""audit1"" {
+  type = ""ingress""
+  from_port = 22
+  to_port = 22
+  protocol = ""tcp""
+  security_group_id = aws_security_group.audit1.id
+  cidr_blocks = [""0.0.0.0/0""]
+}
+",,,,,,,,
+TF-4cf063f,"resource ""aws_s3_bucket"" ""analytics0"" {
+  bucket = ""study-analytics0""
+}
+
+resource ""aws_s3_bucket_public_access_block"" ""analytics0"" {
+  bucket = aws_s3_bucket.analytics0.id
+  block_public_acls = false
+  block_public_policy = true
+}
+",,,,,,,,
+TF-87d64e6,"resource ""aws_s3_bucket"" ""research0"" {
+  bucket = ""study-research0""
+}
+
+resource ""aws_s3_bucket_public_access_block"" ""research0"" {
+  bucket = aws_s3_bucket.research0.id
+  block_public_acls = true
+  block_public_policy = true
+}
+",,,,,,,,

@@ -1,0 +1,23 @@
+{
+  "category": {
+    "Storage access": 20,
+    "Database access": 20,
+    "EBS encryption": 20,
+    "EFS encryption": 20,
+    "Key rotation": 20,
+    "Admin network": 20
+  },
+  "expected_label": {
+    "False": 42,
+    "True": 78
+  },
+  "expected_decision": {
+    "NO_ACTION_REQUIRED": 42,
+    "ACCEPTED": 72,
+    "NEEDS_CONTEXT": 6
+  },
+  "dataset_partition": {
+    "evaluation": 100,
+    "development": 20
+  }
+}

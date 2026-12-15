@@ -1,0 +1,32 @@
+# Verification report
+
+## Executed tests
+
+Windows Python 3.12.10 passed 324 tests in 11.41 s and again in 11.55 s. The Starlette TestClient transport emitted one deprecation warning. Coverage was 86% across backend and deployment.cloud (621 statements, 87 missed). The cloud module reached 41%. Coverage excludes JavaScript, wrappers, charts and the separate provider audit. Earlier transcripts with 162 cases describe v1.
+
+Run `py -3.12 scripts/fieldgate.py test` on Windows or `python3.12 scripts/fieldgate.py test` on Linux. The underlying command is `python -m pytest -q --cov=backend --cov=deployment.cloud --cov-report=term-missing` in the project environment.
+
+| Path | Verification |
+|---|---|
+| Unit and dataset | 120 reference decisions, case consistency, duplicates, cross-family leakage, label mismatch, corrupt and empty inputs, prohibited fields and invalid network ranges |
+| Preservation | Missing or renamed resources, hidden findings, invalid dependencies, additional policy failures, unapproved substitutions, unrelated edits and missing context |
+| Provider | Malformed replies, empty output, timeout, 404, 429 and 500 responses. Tests isolate faults with controlled substitutes. |
+| API and jobs | Health and state, static analysis, request bounds, duplicate methods, active lock, exports, unknown run and interrupted execution with preserved rows |
+| Evidence | S3 checksum mismatch simulation, actual archived hashes, aggregate recomputation, C/D pairing, all 400 primary versus cloud rows and zero denominators |
+| Extra stress study | 236 invalid variants. 131 validation failures and 105 rejections. No acceptance. These are separate from pytest counts and model trials. |
+
+## Integration and visual checks
+
+The first browser exercise covered desktop and narrow layouts, navigation, filtering, configuration selection, D decisions, JSON and Terraform export, upload and static rescan, experiment progress, history, result exports and cloud telemetry. The revised UI was checked with S3, IAM, missing network approval and the new results. Five current HTTP analyses returned 200 with the expected decision in each case. See live_demo_v3.csv in the delivery evidence. Earlier v1 rejected the database case that v3 repaired.
+
+AWS verification included S3 uploads and read-back, all 400 replay decisions, the loopback API and an additional 100-case evaluation using fresh Qwen3 0.6B inference. verify.py recomputes 6,000 rows across 15 full runs and compares the live archive with the extracted files. replay.py reproduces four local v3 decisions. Separate checks covered 146 labels, 26 supplemental cases and 346 inputs to Terraform validate. See EXPERIMENTS.md for denominators.
+
+The final paper and deck were exported through Word and PowerPoint. All four report pages and eighteen slides were visually checked. The PowerPoint validation covered native charts, font settings, notes, geometry, package integrity and reimport.
+
+## Issues addressed and residual risks
+
+- Conflicting HCL import packages were avoided by retaining bc-python-hcl2. The installer uses uv after the initial dependency resolution failed. Dependency checks passed.
+- The lab rejected pip --user in its active environment. The tested bootstrap uses a local target. The integrated distribution adds PID wrappers. All four shell scripts passed bash syntax checks. The updated combined ZIP and wrappers were not run again in a fresh AWS session.
+- Slow cold inference can delay the first response. Warm the model before presenting. The application deliberately withholds failed edits.
+- Docker was unavailable. Terraform validation ran separately from the application. No provider deployment, runtime or cross-browser compatibility claim is made. Only the Windows install and the Academy Linux execution were tested directly. Abrupt process termination may leave a run marked running. The job lock is process-local.
+- A blinded review worksheet is provided. The second review was automated. Human annotation and personal contributions remain unverified.
