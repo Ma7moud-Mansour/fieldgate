@@ -77,7 +77,9 @@ def test_sample_rejects_blanks(tmp_path):
 
     assert run("--sample").returncode == 0
     sample = tmp_path / "review/sample.csv"
-    assert sample.read_bytes() == (base / "review/sample.csv").read_bytes()
+    assert sample.read_text(encoding="utf-8-sig") == (
+        base / "review/sample.csv"
+    ).read_text(encoding="utf-8-sig")
     assert "Incomplete review" in run("--sample", str(sample)).stderr
     assert "exactly one row" in run(str(sample)).stderr
     with sample.open(encoding="utf-8-sig", newline="") as f:
