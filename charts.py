@@ -204,6 +204,26 @@ with (out / "variability.csv").open("w", newline="") as f:
     for m, x, y in zip("ABCD", a.mean(0), a.std(0, ddof=1)):
         w.writerow([m, x, y, "489 490 491"])
 print("Cost scenario USD", sum(costs))
+more = json.loads(Path("experiments/context/followup.json").read_bytes())
+fresh = [r for r in more if r["split"] == "fresh24"]
+fig, ax = plt.subplots(figsize=(6.6, 3.0), layout="constrained")
+y = np.arange(3)
+for offset, key, color, label in [
+    (-0.18, "correct", "#007768", "Correct decisions"),
+    (0.18, "wrong_proposals", "#B14C35", "Incorrect edits"),
+]:
+    bars = ax.barh(
+        y + offset, [r[key] for r in fresh], height=0.32, color=color, label=label
+    )
+    ax.bar_label(bars, padding=4, weight="bold")
+ax.set_yticks(y, ["Phrase rules", "Model only", "Hybrid"])
+ax.invert_yaxis()
+ax.set_xlim(0, 24)
+ax.set_xticks(range(0, 25, 4))
+ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.10), frameon=False, ncol=2)
+ax.set_title("Local approval decisions on 24 new notes", loc="left")
+save(fig, "notes")
+
 # Data flow diagram, with the two execution boundaries explicitly labeled.
 fig, ax = plt.subplots(figsize=(8.8, 5.65))
 ax.set_xlim(0, 10)

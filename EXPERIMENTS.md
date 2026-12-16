@@ -98,3 +98,43 @@ The original v1 B produced no candidate, so its candidate rates are undefined. F
 The timing series ran sequentially. Other work shared the host during the primary series (D took 186.88 s in the first run). B's verified count differed by one between the two series. These repeated measurements describe one machine and one dataset. The timing chart uses the sample SD across three repeats.
 
 AWS generated 4,190 B and 4,229 C tokens from 16,891 and 22,264 input tokens respectively. Mean inference took 5.413 and 5.591 seconds. D reuses C. Joint time was 1,102.68 seconds or 0.091 modules/s. The Python API consumed 4.13 CPU seconds and ended at 29.48 MiB RSS excluding Ollama. The earlier S3 replay spent 0.179 seconds computing and 1.459 seconds through result storage. Its cost chart models shared S3 operations only.
+
+## Rule repair and written approvals
+
+All numbers below are local. The AWS jobs and their original files remain unchanged. R invokes the same scanner, patcher and preservation gate. Its decision uses the scanner result, the policy target and supplied subnet. It never reads a model response or reference patch. We evaluated R separately after observing the original results. R matched the primary local D run on 100 decisions, including 59 byte-identical corrected texts, 35 untouched controls and six escalations. The sum of the R row durations was 0.544 seconds. The local model has no demonstrated repair advantage on these templates.
+
+### Two different input contracts
+
+R expects structured constraints. The new task supplies a note and three named services. Each PostgreSQL example uses four security groups and one ingress rule. Only the source reference may change. Neither selector receives the key. The offline scorer checks the selected name against the designed grant and parses both graphs. A syntactically valid suggestion can still violate the grant. These proposals never reach the live export path. The live single-target API has its original input limits.
+
+We saved initial inputs, labels, phrase outputs and prompt hashes before querying Ollama. The 48 examples use two variants of 24 patterns. Of these, 24 require a change, 12 already grant the correct access and 12 need clarification. The original model sees the module, a service mapping and the note. It returns A, B, C or ASK with a 32-token output limit, 2,048-token context and temperature zero. Seeds 489, 490 and 491 each scored 22/48. At seed 489 both methods were right on ten, only phrase rules on 20, only the model on 12 and neither on six. Repeating a template does not create independent evidence.
+
+After seeing this failure, we changed both the prompt and output vocabulary. The extractor gets the note and service names alone and chooses a name or UNKNOWN. A hybrid screens uncertainty phrases, uses explicit matches where possible, then falls back to extraction. All extraction outputs were generated up front for the comparison. The variant changes more than one factor. It cannot identify an isolated effect of hiding HCL. A separate 24-note evaluation uses fresh wording by the same author and the same graph, six uncertain grants, six controls and 12 required changes. We fixed its key, instructions and uncertainty checks before the seed 489 run. This is an internal follow-up. The rule author and note author overlap, and the hybrid benefits from added hand-written logic.
+
+| Cases | Selector | Repairs | Controls | Clarifications | Total correct | Incorrect edits |
+|---|---|---:|---:|---:|---:|---:|
+| 48 | Phrase rules | 12 | 6 | 12 | 30 | 0 |
+| 48 | Full input | 10 | 12 | 0 | 22 | 9 |
+| 48 | Note only | 17 | 9 | 0 | 26 | 12 |
+| 48 | Hybrid | 18 | 9 | 12 | 39 | 4 |
+| 24 | Phrase rules | 6 | 4 | 6 | 16 | 0 |
+| 24 | Note only | 7 | 5 | 0 | 12 | 7 |
+| 24 | Hybrid | 9 | 6 | 4 | 19 | 3 |
+
+The hybrid gained 3/24 (12.5 percentage points) over phrase rules. All three incorrect decisions in this set proposed an edit. Phrase rules made fewer correct choices, with zero wrong edits. A decision can be wrong through unnecessary escalation or inappropriate inaction. Require owner review for every suggested grant. Provider validation covered 72 input modules and 164 proposals, including repeated texts across methods, in 11 groups. It checks structure. The 236 items here are separate from the earlier 236 deliberately damaged gate inputs.
+
+### Replication
+
+Activate the project environment at the repository root. `python verify.py` rescans R, checks response hashes, recomputes both comparisons and matches schema input hashes. `experiments/context` holds the original rows, manifests, run metadata and scores. For a new model run with an unused destination and Ollama serving qwen3:4b, use
+
+```bash
+python context_study.py run experiments/repeat
+python compare_repairs.py record experiments/repeat
+python compare_repairs.py score experiments/repeat
+python note_ablation.py run experiments/repeat
+python note_ablation.py score experiments/repeat
+python compare_repairs.py verify experiments/repeat
+python note_ablation.py verify experiments/repeat
+```
+
+The archived inputs already exist. The freeze commands are for creating a new study only and refuse overwrites. To rerun provider checks on the archived proposals in a disposable copy use `python provider_check.py --notes` with the same mirror setup as above. The command replaces `experiments/context/provider.json`. Rerun `python audit_notes.py` to compare hashes. No AWS calls, plan or apply are needed.

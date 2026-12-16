@@ -21,7 +21,21 @@ def main():
         for field in ("configuration", "reference_correction"):
             if r[field]:
                 groups[(field, r["category"])][r["sample_id"]] = r[field]
-    for arg in sys.argv[1:]:
+    notes = sys.argv[1:] == ["--notes"]
+    if notes:
+        from context_study import DATA, OUT, load
+
+        groups.clear()
+        cases = load()[0] + json.loads((DATA / "followup.json").read_bytes())["cases"]
+        for c in cases:
+            groups["inputs", "PostgreSQL"][c["id"]] = c["configuration"]
+        for file in ["scored.jsonl", "note_scored.jsonl"]:
+            for row in map(json.loads, (OUT / file).read_bytes().splitlines()):
+                if row["candidate"]:
+                    split = row.get("split", "original48")
+                    key = f"{file} / {split} / {row['method']} / {row.get('seed', 489)}"
+                    groups[key, "PostgreSQL"][row["id"]] = row["candidate"]
+    for arg in [] if notes else sys.argv[1:]:
         src = Path(arg)
         for r in map(json.loads, src.read_bytes().splitlines()):
             if r["method"] == "D" and r["decision"] == "ACCEPTED":
@@ -98,7 +112,11 @@ def main():
             )
             for i in items:
                 (work / (i + ".tf")).unlink()
-    Path("experiments/provider_checks.json").write_bytes(
+    Path(
+        "experiments/context/provider.json"
+        if notes
+        else "experiments/provider_checks.json"
+    ).write_bytes(
         json.dumps(
             dict(
                 versions=versions,

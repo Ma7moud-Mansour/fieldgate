@@ -51,3 +51,9 @@ If import errors mention HCL, create a clean copy of the source ZIP and rerun in
 ## Optional container
 
 `docker compose up --build` builds the single service. `docker compose down` stops it and preserves the named results volume. The optional recipe expects Ollama to be reachable securely at host.docker.internal from the container. A loopback-only host may prevent that connection. Use the native launcher in that case. Docker was unavailable for verification. The Academy job uses Python directly.
+
+## Running alongside another copy
+
+Use `.venv\Scripts\python.exe -m uvicorn backend.api:app --host 127.0.0.1 --port 8490` in PowerShell or `.venv/bin/python -m uvicorn backend.api:app --host 127.0.0.1 --port 8490` on Linux. Open http://127.0.0.1:8490/#3 to see the additional comparisons.
+
+For optional container replay set `FIELDGATE_REPLAY=1` before Compose starts. The Docker image now includes deployment modules and creates the original v1 response map from archived results at build time. Use a fresh results volume for populated history. The replay smoke test copies the equivalent file layout and runs the actual API with the archived replies. Docker itself was unavailable. The native launcher is the tested demonstration route.

@@ -42,3 +42,13 @@ The processed digest is `6dca4fcffbcf7d6d018a250e49cc3da2f36c88a41ed0bc5c32acd8d
 The generator assigns labels before scanning. Another routine checks literal values against the table above. Both have the same authorship. Checkov did not generate the answer key. Neither model prompt contains an expected label or reference patch. C and D receive a scanner result and the intended rule by design.
 
 Give an independent reviewer only the rule table and a copy of `review/blind.csv` without model outputs. For each module record the resource address, policy ID, violation as true or false, and expected action as ACCEPTED when a valid minimal repair is possible, NO_ACTION_REQUIRED for compliance, or NEEDS_CONTEXT when a required subnet is absent. Record reviewer, date and rationale. Preserve multiline configuration cells. In the source directory, use `.venv\Scripts\python.exe review.py review/completed.csv` or `.venv/bin/python review.py review/completed.csv`. The comparator checks completeness, original inputs and disagreements. It never certifies authorship or updates labels. Resolve differences in a separate adjudication record. If labels change, issue a new version and recompute the study before updating any conclusions.
+
+## Approval-note extension
+
+`data/context/cases.json` contains 48 shuffled synthetic records and `key.json` stores their expected grants. `frozen.json` records prompt hashes and deterministic decisions. `followup.json` contains the 24 new cases, expected sources, prompt hashes and routing flags. Keys reside in the benchmark, never in the model prompts. Both sets are local only. An automated pattern audit in `audit_notes.py` initially misread “second service” and “requests from”. After correcting that parser it matched all 72 label pairs without changing labels or model scores. This check was written after data generation. It is a consistency test and supplies no independent estimate of model accuracy.
+
+The original 120 records and new synthetic material were created for coursework. The owner has made the technical repository visible for evaluation. The original usage labels remain in the immutable experiment files. Public visibility grants no additional license to third-party material.
+
+### Sample review
+
+The optional `review/sample.csv` contains 36 distinct, blinded records stratified by family and outcome. Fill a copy including rationale, reviewer and date. Use `python review.py --sample review/completed_sample.csv` for this sample only. For a complete review use `python review.py review/completed.csv` with all 120 rows. Empty or missing entries fail. No human labels or signatures have been supplied. Keep completed files outside the public repository.

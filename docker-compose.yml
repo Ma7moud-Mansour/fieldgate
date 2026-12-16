@@ -7,6 +7,7 @@ services:
       OLLAMA_URL: http://host.docker.internal:11434
       MODEL: qwen3:4b
       TEMPERATURE: "0"
+      FIELDGATE_REPLAY: "${FIELDGATE_REPLAY:-0}"
     extra_hosts:
       - "host.docker.internal:host-gateway"
     volumes:

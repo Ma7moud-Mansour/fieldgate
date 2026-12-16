@@ -1,0 +1,5 @@
+method,seed,total,correct,repairs,controls,escalations,wrong_proposals,false_asks,errors
+Lexical,0,48,30,12,6,12,0,18,0
+Qwen3 4B,489,48,22,10,12,0,9,0,0
+Qwen3 4B,490,48,22,10,12,0,9,0,0
+Qwen3 4B,491,48,22,10,12,0,9,0,0

@@ -22,8 +22,8 @@ Confirm that qwen3:4b is available. Warm the model using the control case. Open 
 | 1:40–2:15 | Analyzer → TF-216e8e0 → D · Full gate → Run analysis | The S3 setting already passes. NO_ACTION_REQUIRED keeps the module unchanged. |
 | 2:15–3:45 | Analyzer → TF-03b2bfc → D → Run analysis | Compare block_public_acls false with true. Scroll to the fixed v3 explanation and TRUE action. The same bucket ID, retained reference and passing checks support ACCEPTED. Export JSON and the approved .tf. Reopen it using Upload .tf and run A to check it again. |
 | 3:45–4:30 | Analyzer → TF-6ea3c1f → D, subnet empty | NEEDS_CONTEXT requests the approved subnet. There is no Terraform export. Do not guess a value. |
-| 4:30–5:00 | Analyzer → TF-c4e373d → D | Inspect the accepted database correction. Compare with the earlier v1 replay where KEEP was rejected. Optionally inspect IA-accounts_east for the constrained group attachment. |
-| 5:00–6:10 | Experiments and Cloud monitor | Select local afc6ebf866b9 and AWS c62bc4d7cf26 under Run history. Compare 59 versus 43 verified edits, 97% versus 100% detection coverage and six escalations in both. Download comparison.csv. Show the saved cloud receipt and distinguish 0.179 s replay bfffeab7b6f3 from the 1,102.68 s live job. |
+| 4:30–5:00 | Analyzer → TF-03b2bfc → R | Compare the same one-field S3 repair with D. R needs no inference. The primary comparison matched all 59 edits. |
+| 5:00–6:00 | Experiments and Cloud monitor | Contrast 43/59 live AWS with 59/59 local. The 0.179 s replay reused answers. Show the new note table, 19/24 hybrid versus 16/24 phrase rules. Point out the three wrong hybrid edits and explain the review requirement. |
 
 ## Recovery and rehearsal
 

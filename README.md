@@ -28,12 +28,27 @@ A is Checkov, B uses one prompt, C adds policy context and D enforces the gate o
 
 These are exploratory results on repeated templates. The second label review is automated and shares authorship. Model size, prompt and host changed together. Three local abstentions remain outside F1.
 
+## What changes when rules compete directly?
+
+In Analyzer, choose **R · Rule repair** for deterministic repair or **D · Full gate** for contextual inference. The Experiments page displays a separate local comparison beneath the recorded A–D runs. R reproduced all 100 local D outcomes and all 59 accepted edits using the same scanner, approved context and gate, in 0.544 seconds with no inference.
+
+On five-resource PostgreSQL inputs, select the correct source group from a written approval or ask for clarification. These are offline, review-only proposals. No text-based suggestion is authorized for export.
+
+| Local strategy | First 48 notes | New 24 notes | Wrong edits on new 24 |
+|---|---:|---:|---:|
+| Explicit phrase rules | 30 | 16 | 0 |
+| Qwen3 4B with HCL | 22 | — | — |
+| Qwen3 4B reading the note and service names | 26 | 12 | 7 |
+| Hybrid | 39 | 19 | 3 |
+
+Counts represent correct decisions including controls and requests for clarification. The follow-up changes several inputs and is exploratory. All schema checks passed even for incorrect edits. See [the protocol and limitations](EXPERIMENTS.md#rule-repair-and-written-approvals) and [the underlying results](experiments/context). The release passed 449 tests with 86% scoped coverage. Label checks are automated only.
+
 ![Where the checks run](diagrams/architecture.png)
 
 ## Reproduce the study
 
 - [Installation and troubleshooting](INSTALLATION.md) covers model digests, commands and Linux.
-- [Data and annotation](DATASET.md) covers 120 original modules, 26 separate probes and upstream licensing.
+- [Data and annotation](DATASET.md) covers 120 original modules, 26 probes, 72 approval cases and upstream licensing.
 - [Architecture and API](ARCHITECTURE.md) defines inputs, decisions and export rules.
 - [AWS runbook](AWS_DEPLOYMENT.md) separates fresh inference from private S3 replay.
 - [Experiments](EXPERIMENTS.md) lists runs, metrics, raw files and checks. [Testing](TESTING_REPORT.md) describes verification limits.

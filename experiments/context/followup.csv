@@ -1,0 +1,7 @@
+split,method,correct,repairs,controls,escalations,wrong_proposals
+original48,Lexical,30,12,6,12,0
+original48,Note only,26,17,9,0,12
+original48,Hybrid,39,18,9,12,4
+fresh24,Lexical,16,6,4,6,0
+fresh24,Note only,12,7,5,0,7
+fresh24,Hybrid,19,9,6,4,3

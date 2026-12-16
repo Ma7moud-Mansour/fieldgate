@@ -8,6 +8,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 import httpx, psutil
 from .engine import analyze
+from .rules import rules_only
 from .model import DEFAULT_MODEL, PROMPT
 from .dataset import load, DATA
 from .run import ROOT, run
@@ -37,7 +38,7 @@ def history():
 
 class Input(BaseModel):
     text: str = Field(min_length=1, max_length=6000)
-    method: Literal["A", "B", "C", "D"] = "D"
+    method: Literal["A", "B", "C", "D", "R"] = "D"
     cidr: str | None = Field(default=None, max_length=21)
 
 
@@ -83,6 +84,11 @@ def state():
     evidence = Path("receipt.json" if replay else "evidence/receipt.json")
     return dict(
         cases=load(),
+        comparison={
+            k: json.loads(p.read_bytes())
+            for k in ("summary", "followup")
+            if (p := Path("experiments/context") / (k + ".json")).is_file()
+        },
         supplemental=[]
         if replay
         else [
@@ -99,6 +105,8 @@ def state():
 @app.post("/api/analyze")
 def inspect(request: Input):
     try:
+        if request.method == "R":
+            return rules_only(request.text, request.cidr)
         if replay and request.method != "A":
             case = next(
                 (

@@ -4,6 +4,9 @@ import json, csv, zipfile
 from pathlib import Path
 from hashlib import sha256
 from backend.metrics import summarize
+from compare_repairs import verify as check_repairs
+from note_ablation import score as check_notes
+from audit_notes import check as check_note_labels
 
 
 def read(path):
@@ -127,3 +130,6 @@ check(
 print(
     "Live AWS files agree with the archived download. Supplement, label and schema audit counts confirmed."
 )
+check_repairs()
+check_notes(Path("experiments/context"),verify=True)
+check_note_labels()

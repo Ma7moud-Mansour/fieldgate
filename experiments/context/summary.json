@@ -1,0 +1,70 @@
+{
+  "primary": {
+    "n": 100,
+    "decisions": {
+      "NO_ACTION_REQUIRED": 35,
+      "ACCEPTED": 59,
+      "NEEDS_CONTEXT": 6
+    },
+    "correct": 100,
+    "match_local": 100,
+    "identical_repairs": 59,
+    "seconds": 0.5440031001344323
+  },
+  "notes": [
+    {
+      "method": "Lexical",
+      "seed": 0,
+      "total": 48,
+      "correct": 30,
+      "repairs": 12,
+      "controls": 6,
+      "escalations": 12,
+      "wrong_proposals": 0,
+      "false_asks": 18,
+      "errors": 0
+    },
+    {
+      "method": "Qwen3 4B",
+      "seed": 489,
+      "total": 48,
+      "correct": 22,
+      "repairs": 10,
+      "controls": 12,
+      "escalations": 0,
+      "wrong_proposals": 9,
+      "false_asks": 0,
+      "errors": 0
+    },
+    {
+      "method": "Qwen3 4B",
+      "seed": 490,
+      "total": 48,
+      "correct": 22,
+      "repairs": 10,
+      "controls": 12,
+      "escalations": 0,
+      "wrong_proposals": 9,
+      "false_asks": 0,
+      "errors": 0
+    },
+    {
+      "method": "Qwen3 4B",
+      "seed": 491,
+      "total": 48,
+      "correct": 22,
+      "repairs": 10,
+      "controls": 12,
+      "escalations": 0,
+      "wrong_proposals": 9,
+      "false_asks": 0,
+      "errors": 0
+    }
+  ],
+  "paired_489": {
+    "both": 10,
+    "model_only": 12,
+    "rules_only": 20,
+    "neither": 6
+  }
+}
