@@ -20,7 +20,7 @@ The initial CPU extraction omitted required library links. Preserving those link
 
 ## Separate S3 replay deployment
 
-On 15 December 2026 the Academy sandbox ran the data pipeline and a loopback FastAPI deployment in AWS CloudShell, us-east-1. The lab supplied a federated IAM session. CloudShell exposed Amazon Linux, two logical CPUs, 3,820 MiB and Python 3.12.16 in the study environment. There is no user-selected EC2 instance type. The project did not start EC2, provision an inference endpoint, buy a monitoring plan or open an inbound port. The local browser uses a separate server. [CloudShell restrictions](https://docs.aws.amazon.com/cloudshell/latest/userguide/limits.html) explain the private execution model.
+On 15 December 2026 the Academy sandbox ran the data pipeline and a loopback FastAPI deployment in AWS CloudShell, us-east-1. The lab supplied a federated IAM session. CloudShell exposed Amazon Linux, two logical CPUs, 3,820 MiB and Python 3.12.16 in the study environment. There is no user-selected EC2 instance type. That Academy session did not start EC2, provision an inference endpoint, buy a monitoring plan or open an inbound port. The local browser uses a separate server. [CloudShell restrictions](https://docs.aws.amazon.com/cloudshell/latest/userguide/limits.html) explain the private execution model.
 
 The cloud job uploaded synthetic modules and the recorded B and C response metadata, fetched them, regenerated the dataset, checked its digest and repeated parsing, static assessment, candidate construction, validation, gate decisions and aggregation. It wrote and fetched the results and a receipt. The model ran earlier on Windows. Replaying a stored response omits generation latency. CloudShell served the interface on loopback and completed an HTTP demonstration using saved inference.
 
@@ -74,6 +74,8 @@ The bootstrap uses pip --target for uv if missing, then an isolated environment 
 
 Ten S3 objects totaled 1,295,067 bytes. The receipt lists nine prior items because it was written last. For a three-hour illustration at the [S3 Standard rates](https://aws.amazon.com/s3/pricing/) used in the study, the calculation is `10 × 0.005 / 1000 + 10 × 0.0004 / 1000 + 1295067 / 10^9 × 0.023 × 3 / 730` dollars, approximately $0.00005412. It includes ten writes and ten verification reads. Bucket control operations, console browsing, network transfer and local power are outside the calculation. [CloudShell pricing](https://aws.amazon.com/cloudshell/pricing/) lists no separate CloudShell charge. The lab did not expose an invoice or credit balance. No per-method charge can be inferred. Only the Academy environment was used.
 
-## New scoring templates and optional fresh storage
+## Stockholm and optional fresh storage
+
+On 17 December 2026, EC2 and Lambda independently recomputed the metrics for 15 archived runs in Stockholm. Each checked the same 6,000 observations against the reference summaries. The earlier CloudShell experiment in us-east-1 generated the AWS model responses. See [the deployment evidence](STOCKHOLM.md).
 
 The [lab kit](CLOUD_LAB.md) separates optional EC2, Lambda and container scoring from the historic generation runs. The optional FG_DATA_STACK setting adds read-back and persistence to a future live inference run. Leave it unset to reproduce the original path. No evidence of the proposed deployment has been substituted for the original receipts.

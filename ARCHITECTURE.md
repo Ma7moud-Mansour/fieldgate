@@ -42,7 +42,13 @@ Input size is limited to 6,000 characters. Use one supported target with literal
 
 POST /api/analyze accepts R for a deterministic single-case audit. R reuses the gate and returns an action and checks, without a model request. Export of HCL remains restricted to accepted D results. The A–D batch protocol is unchanged. GET /api/state includes the frozen R comparison and follow-up counts when present. The Experiments panel displays these as separate local observations. Written grants are evaluated in offline scripts only. The owner must confirm the intended client before a real change.
 
-## Separate scoring design
+## Stockholm scoring deployment
+
+On 17 December 2026, EC2 and Lambda independently recomputed the metrics for 15 archived runs in Stockholm. Each checked the same 6,000 observations against the reference summaries. The earlier CloudShell experiment in us-east-1 generated the AWS model responses. See [observations and data flow](STOCKHOLM.md).
+
+![Retained Stockholm architecture](diagrams/stockholm.png)
+
+## Optional Academy design
 
 ![Proposed scoring paths, unprovisioned](diagrams/proposed_lab.png)
 

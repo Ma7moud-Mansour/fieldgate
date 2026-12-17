@@ -1,5 +1,9 @@
 # Six-minute demonstration
 
+## Live cloud check
+
+Use the existing Stockholm account. Run `cd ~/fieldgate && python3 -m infra.status` in CloudShell. Show the EC2 result, private storage and alarm. Open the deployed Lambda function and invoke it with {} during the demo. Show the new job receipt and application log, then run the read-only check again. Keep the stacks. This job recomputes saved scores. See [Stockholm](STOCKHOLM.md).
+
 ## Before class
 
 Extract the source archive and run the following in PowerShell. On Linux use python3.12 in place of py -3.12.

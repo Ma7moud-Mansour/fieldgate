@@ -41,7 +41,7 @@ On five-resource PostgreSQL inputs, select the correct source group from a writt
 | Qwen3 4B reading the note and service names | 26 | 12 | 7 |
 | Hybrid | 39 | 19 | 3 |
 
-Counts represent correct decisions including controls and requests for clarification. The follow-up changes several inputs and is exploratory. All schema checks passed even for incorrect edits. See [the protocol and limitations](EXPERIMENTS.md#rule-repair-and-written-approvals) and [the underlying results](experiments/context). The updated release passed 463 tests with 86% scoped coverage. Label checks are automated only.
+Counts represent correct decisions including controls and requests for clarification. The follow-up changes several inputs and is exploratory. All schema checks passed even for incorrect edits. See [the protocol and limitations](EXPERIMENTS.md#rule-repair-and-written-approvals) and [the underlying results](experiments/context). The updated release passed 480 tests. The earlier scoped coverage check measured 86%. Label checks are automated only.
 
 ![Where the checks run](diagrams/architecture.png)
 
@@ -51,7 +51,7 @@ Run `.venv\Scripts\python.exe field_example.py` with the local 4B model. The [GO
 
 ## Reproduce the study
 
-Run `.venv\Scripts\python.exe rerun.py` for the exact model, prompt and seed map. Pass a local ID such as `afc6ebf866b9` to generate a separate repeat. Use `py -3.12 -m infra.bundle` to package the offline scoring lab. [The lab runbook](CLOUD_LAB.md) covers the new optional CloudFormation templates. These deployment paths have only been tested locally. The live AWS evidence remains CloudShell and S3.
+Run `.venv\Scripts\python.exe rerun.py` for the exact model, prompt and seed map. Pass a local ID such as `afc6ebf866b9` to generate a separate repeat. Use `py -3.12 -m infra.bundle` to package the offline scoring lab. [The lab runbook](CLOUD_LAB.md) covers the new optional CloudFormation templates. [Stockholm scoring results](STOCKHOLM.md) cover the EC2 and Lambda jobs, their S3 receipts and CloudWatch monitoring.
 
 - [Installation and troubleshooting](INSTALLATION.md) covers model digests, commands and Linux.
 - [Data and annotation](DATASET.md) covers 120 original modules, 26 probes, 72 approval cases and upstream licensing.

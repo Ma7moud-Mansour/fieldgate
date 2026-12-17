@@ -1,0 +1,24 @@
+digraph AWS {
+ graph [compound=true rankdir=TB bgcolor="white" fontname="Arial" fontsize=19 color="#337497" fontcolor="#0B2642" pad=0.12 nodesep=0.24 ranksep=0.28 labelloc=t label="AWS Stockholm     eu-north-1     |     17 Dec 2026"];
+ node [shape=box style="rounded,filled" fontname="Arial" fontsize=14 color="#74a4c3" fontcolor="#0B2642" fillcolor="#EEF6FA" margin="0.13,0.08"];
+ edge [color="#26617A" fontname="Arial" fontsize=11 fontcolor="#17425b" arrowsize=.65];
+ c[label="CloudShell    /    CloudFormation\nTwo compute stacks and two S3 stacks"];
+ subgraph cluster_vpc {
+ label="EC2 VPC    10.48.0.0/16"; fontsize=15;style=rounded;margin=12;
+ a[label="eu-north-1a\nPublic 10.48.0.0/24\nPrivate 10.48.10.0/24"];
+ b[label="eu-north-1b\nPublic 10.48.1.0/24\nPrivate 10.48.11.0/24"];
+ {rank=same;a;b}
+ w[label="Private EC2 in zone a    /    t3.micro\nIAM profile and 10 GiB encrypted gp3" fillcolor="#D8F3E9"];
+ i[label="Internet gateway\nPublic routes only"];
+ a->w; b->i;a->i;
+ g[label="S3 gateway endpoint"];w->g[dir=both];
+ }
+ s[label="EC2 bucket    /    private, versioned\nInputs, scores and receipts"];
+ l[label="Lambda    /    512 MiB\nDedicated IAM role" fillcolor="#D8F3E9"];
+ t[label="Lambda bucket    /    private, versioned\nInputs, scores and receipts"];
+ m[label="CloudWatch\nLogs, dashboard and error alarm"];
+ c->a[style=dashed,lhead=cluster_vpc];c->l[style=dashed];
+ l->m;l->t[dir=both];g->s[dir=both];
+
+ {rank=same;t;s}
+}
