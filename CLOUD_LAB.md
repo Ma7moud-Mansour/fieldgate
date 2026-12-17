@@ -1,6 +1,6 @@
 # Fieldgate scoring lab
 
-On 17 December 2026, EC2 and Lambda independently recomputed the metrics for 15 archived runs in Stockholm. Each checked the same 6,000 observations against the reference summaries. The earlier CloudShell experiment in us-east-1 generated the AWS model responses. See [the deployment record](STOCKHOLM.md). The diagram below is the separate optional Academy design.
+On 17 December 2026, EC2, Lambda and Fargate independently recomputed the metrics for 15 archived runs in Stockholm. Each checked the same 6,000 observations against the reference summaries. The earlier CloudShell experiment in us-east-1 generated the AWS model responses. See [the deployment record](STOCKHOLM.md). The diagram below is the separate optional Academy design.
 
 ![Proposed regional architecture](diagrams/proposed_lab.png)
 

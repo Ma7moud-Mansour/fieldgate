@@ -51,7 +51,7 @@ Run `.venv\Scripts\python.exe field_example.py` with the local 4B model. The [GO
 
 ## Reproduce the study
 
-Run `.venv\Scripts\python.exe rerun.py` for the exact model, prompt and seed map. Pass a local ID such as `afc6ebf866b9` to generate a separate repeat. Use `py -3.12 -m infra.bundle` to package the offline scoring lab. [The lab runbook](CLOUD_LAB.md) covers the new optional CloudFormation templates. [Stockholm scoring results](STOCKHOLM.md) cover the EC2 and Lambda jobs, their S3 receipts and CloudWatch monitoring.
+Run `.venv\Scripts\python.exe rerun.py` for the exact model, prompt and seed map. Pass a local ID such as `afc6ebf866b9` to generate a separate repeat. Use `py -3.12 -m infra.bundle` to package the offline scoring lab. [The lab runbook](CLOUD_LAB.md) covers the new optional CloudFormation templates. [Stockholm scoring results](STOCKHOLM.md) cover the EC2, Lambda and Fargate jobs, their S3 receipts and CloudWatch monitoring.
 
 - [Installation and troubleshooting](INSTALLATION.md) covers model digests, commands and Linux.
 - [Data and annotation](DATASET.md) covers 120 original modules, 26 probes, 72 approval cases and upstream licensing.

@@ -2,23 +2,31 @@ digraph AWS {
  graph [compound=true rankdir=TB bgcolor="white" fontname="Arial" fontsize=19 color="#337497" fontcolor="#0B2642" pad=0.12 nodesep=0.24 ranksep=0.28 labelloc=t label="AWS Stockholm     eu-north-1     |     17 Dec 2026"];
  node [shape=box style="rounded,filled" fontname="Arial" fontsize=14 color="#74a4c3" fontcolor="#0B2642" fillcolor="#EEF6FA" margin="0.13,0.08"];
  edge [color="#26617A" fontname="Arial" fontsize=11 fontcolor="#17425b" arrowsize=.65];
- c[label="CloudShell    /    CloudFormation\nTwo compute stacks and two S3 stacks"];
+ c[label="CloudShell    /    CloudFormation\nThree compute and three storage stacks"];
  subgraph cluster_vpc {
- label="EC2 VPC    10.48.0.0/16"; fontsize=15;style=rounded;margin=12;
- a[label="eu-north-1a\nPublic 10.48.0.0/24\nPrivate 10.48.10.0/24"];
- b[label="eu-north-1b\nPublic 10.48.1.0/24\nPrivate 10.48.11.0/24"];
+ label="EC2 VPC"; fontsize=15;style=rounded;margin=12;
+ a[label="eu-north-1a\nPublic A\nPrivate A"];
+ b[label="eu-north-1b\nPublic B\nPrivate B"];
  {rank=same;a;b}
  w[label="Private EC2 in zone a    /    t3.micro\nIAM profile and 10 GiB encrypted gp3" fillcolor="#D8F3E9"];
  i[label="Internet gateway\nPublic routes only"];
  a->w; b->i;a->i;
  g[label="S3 gateway endpoint"];w->g[dir=both];
  }
- s[label="EC2 bucket    /    private, versioned\nInputs, scores and receipts"];
+ s[label="EC2  /  S3\nVersioned inputs and scores"];
  l[label="Lambda    /    512 MiB\nDedicated IAM role" fillcolor="#D8F3E9"];
- t[label="Lambda bucket    /    private, versioned\nInputs, scores and receipts"];
+ t[label="Lambda  /  S3\nVersioned inputs and scores"];
  m[label="CloudWatch\nLogs, dashboard and error alarm"];
  c->a[style=dashed,lhead=cluster_vpc];c->l[style=dashed];
  l->m;l->t[dir=both];g->s[dir=both];
 
- {rank=same;t;s}
+
+ e[label="Docker build\nECR image  /  score"];
+ subgraph cluster_task {
+ label="ECS task VPC"; fontsize=15;style=rounded;margin=10;
+ f[label="Fargate in public subnet A\n0.25 vCPU and 512 MiB\nScoped task role" fillcolor="#D8F3E9"];
+ }
+ r[label="Fargate  /  S3\nVersioned inputs and scores"];
+ c->e[style=dashed];e->f[lhead=cluster_task];f->r[dir=both];
+ {rank=same;t;s;r}
 }

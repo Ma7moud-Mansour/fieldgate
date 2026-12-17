@@ -76,6 +76,6 @@ Ten S3 objects totaled 1,295,067 bytes. The receipt lists nine prior items becau
 
 ## Stockholm and optional fresh storage
 
-On 17 December 2026, EC2 and Lambda independently recomputed the metrics for 15 archived runs in Stockholm. Each checked the same 6,000 observations against the reference summaries. The earlier CloudShell experiment in us-east-1 generated the AWS model responses. See [the deployment evidence](STOCKHOLM.md).
+On 17 December 2026, EC2, Lambda and Fargate independently recomputed the metrics for 15 archived runs in Stockholm. Each checked the same 6,000 observations against the reference summaries. The earlier CloudShell experiment in us-east-1 generated the AWS model responses. See [the deployment evidence](STOCKHOLM.md).
 
 The [lab kit](CLOUD_LAB.md) separates optional EC2, Lambda and container scoring from the historic generation runs. The optional FG_DATA_STACK setting adds read-back and persistence to a future live inference run. Leave it unset to reproduce the original path. No evidence of the proposed deployment has been substituted for the original receipts.

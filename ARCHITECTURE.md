@@ -44,7 +44,7 @@ POST /api/analyze accepts R for a deterministic single-case audit. R reuses the 
 
 ## Stockholm scoring deployment
 
-On 17 December 2026, EC2 and Lambda independently recomputed the metrics for 15 archived runs in Stockholm. Each checked the same 6,000 observations against the reference summaries. The earlier CloudShell experiment in us-east-1 generated the AWS model responses. See [observations and data flow](STOCKHOLM.md).
+On 17 December 2026, EC2, Lambda and Fargate independently recomputed the metrics for 15 archived runs in Stockholm. Each checked the same 6,000 observations against the reference summaries. The earlier CloudShell experiment in us-east-1 generated the AWS model responses. See [observations and data flow](STOCKHOLM.md).
 
 ![Retained Stockholm architecture](diagrams/stockholm.png)
 
