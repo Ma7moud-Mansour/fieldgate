@@ -13,7 +13,6 @@ Resources:
     Properties:
       LogGroupName:
         Fn::Sub: /aws/lambda/${AWS::StackName}-score
-      RetentionInDays: 1
   JobRole:
     Type: AWS::IAM::Role
     Properties:

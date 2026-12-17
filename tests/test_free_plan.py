@@ -60,6 +60,7 @@ def test_owner(monkeypatch, tmp_path, wrong):
                 "Stacks": [
                     {
                         "StackId": "stack",
+                        "StackStatus": "CREATE_COMPLETE",
                         "StackName": name,
                         "Tags": [
                             {"Key": "Project", "Value": "Fieldgate"},
@@ -74,16 +75,24 @@ def test_owner(monkeypatch, tmp_path, wrong):
                     }
                 ]
             }
-        if action == "list-object-versions":
-            return {"Versions": [{"Key": "raw/data", "VersionId": "v"}]}
         return {}
 
     monkeypatch.setattr(fp, "aws", api)
     if wrong:
         with pytest.raises(RuntimeError):
-            fp.remove(name, token, tmp_path)
+            fp.record(name, token, tmp_path)
         assert actions == ["describe-stacks"]
     else:
-        fp.remove(name, token, tmp_path)
-        assert actions[-3:] == ["delete-objects", "delete-stack", "describe-stacks"]
-        assert (tmp_path / (name + "-removed.txt")).exists()
+        fp.record(name, token, tmp_path)
+        assert actions == ["describe-stacks", "describe-stack-events"]
+        assert (tmp_path / (name + "-events.json")).exists()
+
+
+def test_preserve_demo():
+    from pathlib import Path
+
+    assert "delete-stack" not in Path(fp.__file__).read_text()
+    assert "Expiration" not in Path("infra/storage.yaml").read_text()
+    for template in ("lambda", "compute"):
+        assert "RetentionInDays" not in Path("infra/" + template + ".yaml").read_text()
+    assert "deploy --disable-rollback" in Path("infra/lab.sh").read_text()

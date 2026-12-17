@@ -412,8 +412,7 @@ Resources:
     Condition: Task
   TaskLog:
     Type: AWS::Logs::LogGroup
-    Properties:
-      RetentionInDays: 1
+    Properties: {}
     Condition: Task
   TaskRole:
     Type: AWS::IAM::Role

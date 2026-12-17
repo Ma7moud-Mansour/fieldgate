@@ -26,7 +26,7 @@ if [[ $mode == reviewers ]]; then
   [[ ${TEAM_IAM:-} == approved && ${FG_DATA_STACK:-} =~ ^fg-[0-9a-f]{10}-data$ ]] || exit 2
   [[ $(aws cloudformation describe-stacks --stack-name "$FG_DATA_STACK" --query "Stacks[0].Tags[?Key=='Project'].Value | [0]" --output text) == Fieldgate ]] || exit 2
   bucket=$(aws cloudformation describe-stacks --stack-name "$FG_DATA_STACK" --query "Stacks[0].Outputs[?OutputKey=='Bucket'].OutputValue | [0]" --output text)
-  aws cloudformation deploy --stack-name "$FG_DATA_STACK-reviewers" --template-file infra/reviewers.yaml --capabilities CAPABILITY_IAM --parameter-overrides Bucket="$bucket"
+  aws cloudformation deploy --disable-rollback --stack-name "$FG_DATA_STACK-reviewers" --template-file infra/reviewers.yaml --capabilities CAPABILITY_IAM --parameter-overrides Bucket="$bucket"
   exit 0
 fi
 "${FG_PYTHON:-python3}" -m infra.prepare
@@ -43,7 +43,7 @@ e=.local/$name
 mkdir -p "$e"
 printf 'Evidence: %s\nStacks: %s and %s\n' "$e" "$vault" "$name"
 out(){ aws cloudformation describe-stacks --stack-name "$1" --query "Stacks[0].Outputs[?OutputKey=='$2'].OutputValue | [0]" --output text; }
-stack(){ aws cloudformation deploy --no-fail-on-empty-changeset --stack-name "$1" --template-file "infra/$2.yaml" --capabilities CAPABILITY_IAM --tags Project=Fieldgate Session="${FG_TAG:-manual}" --parameter-overrides "${@:3}"; }
+stack(){ aws cloudformation deploy --disable-rollback --no-fail-on-empty-changeset --stack-name "$1" --template-file "infra/$2.yaml" --capabilities CAPABILITY_IAM --tags Project=Fieldgate Session="${FG_TAG:-manual}" --parameter-overrides "${@:3}"; }
 containers=off
 if [[ $mode == task ]]; then containers=on; fi
 stack "$vault" storage Containers="$containers"
@@ -117,4 +117,4 @@ if [[ $mode != reviewers ]]; then
   aws s3 cp "s3://$bucket/results/" "$e/results/" --recursive --only-show-errors
   "${FG_PYTHON:-python3}" -m infra.validate "$e/results" "$mode"
 fi
-echo "Save private evidence now. Remove both stacks and bucket versions when done as described in CLOUD_LAB.md."
+echo "Retaining both stacks for the discussion. Check usage and do not repeat this deployment."

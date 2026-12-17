@@ -1,4 +1,4 @@
-"""Short Free Plan trials in Stockholm. Run from a fresh checkout or unpacked kit."""
+"""Retained Free Plan deployments in Stockholm. Run from a fresh checkout or unpacked kit."""
 
 import ipaddress
 import json
@@ -9,7 +9,6 @@ import secrets
 import shutil
 import subprocess
 import sys
-import time
 import urllib.request
 import zipfile
 from datetime import datetime, timezone
@@ -70,69 +69,17 @@ def inspect(name, tag):
     return stack
 
 
-def remove(name, tag, dest):
+def record(name, tag, dest):
     stack = inspect(name, tag)
     if not stack:
+        print("No stack visible", name)
         return
-    sid = stack["StackId"]
     (dest / (name + ".json")).write_text(json.dumps(stack, indent=2))
-    events = aws("cloudformation", "describe-stack-events", "--stack-name", sid)
+    events = aws(
+        "cloudformation", "describe-stack-events", "--stack-name", stack["StackId"]
+    )
     (dest / (name + "-events.json")).write_text(json.dumps(events, indent=2))
-    if name.endswith("-data"):
-        out = {i["OutputKey"]: i["OutputValue"] for i in stack.get("Outputs", [])}
-        if "Bucket" in out:
-            bucket = out["Bucket"]
-            if not bucket.startswith(name + "-bucket-"):
-                raise RuntimeError("Unexpected bucket")
-            versions = aws("s3api", "list-object-versions", "--bucket", bucket)
-            items = [
-                {"Key": v["Key"], "VersionId": v["VersionId"]}
-                for k in ["Versions", "DeleteMarkers"]
-                for v in versions.get(k, [])
-            ]
-            if (
-                any(
-                    not x["Key"].startswith(
-                        ("code/", "raw/", "processed/", "results/", "logs/")
-                    )
-                    for x in items
-                )
-                or len(items) > 200
-            ):
-                raise RuntimeError("Unexpected contents. Inspect dedicated bucket.")
-            if items:
-                reply = aws(
-                    "s3api",
-                    "delete-objects",
-                    "--bucket",
-                    bucket,
-                    "--delete",
-                    json.dumps({"Objects": items}),
-                )
-                if reply.get("Errors"):
-                    raise RuntimeError("Bucket cleanup incomplete")
-        if "ImageRepo" in out:
-            repo = out["ImageRepo"].split("/", 1)[1]
-            if not repo.startswith(name + "-registry-"):
-                raise RuntimeError("Unexpected registry")
-            aws(
-                "ecr",
-                "batch-delete-image",
-                "--repository-name",
-                repo,
-                "--image-ids",
-                "imageTag=score",
-            )
-    aws("cloudformation", "delete-stack", "--stack-name", sid)
-    for _ in range(90):
-        if not inspect(name, tag):
-            (dest / (name + "-removed.txt")).write_text(
-                datetime.now(timezone.utc).isoformat()
-            )
-            print("Verified deletion", name, flush=True)
-            return
-        time.sleep(8)
-    raise RuntimeError("Check CloudFormation deletion status for " + name)
+    print("Retained", name, stack["StackStatus"], flush=True)
 
 
 def trial(mode, account):
@@ -183,8 +130,8 @@ def trial(mode, account):
             try:
                 if aws("sts", "get-caller-identity")["Account"] != account:
                     raise RuntimeError("Account changed")
-                remove(name, tag, dest)
-                remove(name + "-data", tag, dest)
+                record(name, tag, dest)
+                record(name + "-data", tag, dest)
             finally:
                 archive = Path.home() / (name + "-private.zip")
                 with zipfile.ZipFile(archive, "x", zipfile.ZIP_DEFLATED) as z:
