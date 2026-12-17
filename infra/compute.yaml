@@ -473,7 +473,18 @@ Resources:
             - ecr:GetDownloadUrlForLayer
             - ecr:BatchCheckLayerAvailability
             Resource:
-              Fn::Sub: arn:${AWS::Partition}:ecr:${AWS::Region}:${AWS::AccountId}:repository/*
+              Fn::Sub:
+              - arn:${AWS::Partition}:ecr:${AWS::Region}:${AWS::AccountId}:repository/${Repo}
+              - Repo:
+                  Fn::Select:
+                  - 1
+                  - Fn::Split:
+                    - '/'
+                    - Fn::Select:
+                      - 0
+                      - Fn::Split:
+                        - ':'
+                        - Ref: Image
     Condition: Task
   Definition:
     Type: AWS::ECS::TaskDefinition

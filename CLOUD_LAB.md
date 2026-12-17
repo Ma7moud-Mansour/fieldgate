@@ -32,6 +32,12 @@ python3 -m infra.free_plan lambda
 
 Check each result before starting another mode. The optional ha mode allows HTTP only from the current client IPv4 and runs a bounded load test. The task mode requires Docker. Each run creates a new pair of stacks. The runner saves private evidence in the home folder and keeps the stacks after success or failure. The batch instance stops after processing and retains its EBS volume. S3 versions and logs have no automatic expiration in these templates. Review usage regularly. Avoid repeating deployments. Wait until the discussion to run HA because the load balancer and fleet consume credits continuously and Auto Scaling may replace or terminate instances. Keep the evidence archives private. Never use the old auto-cleanup revision for a retained demo.
 
+## Check a retained demo and add scoring services
+
+From the checkout in Stockholm, run `python3 -m infra.status` for a read-only inspection. The account needs permission to describe stacks and EC2 resources and read the experiment objects. A stopped instance is expected. The check compares each result with the corresponding S3 receipt and all 15 reference summaries. No deployment takes place by default.
+
+Use `python3 -m infra.status lambda` to add the Lambda job, dashboard, logs and alarm. Use `python3 -m infra.status task` for the Docker, ECR and Fargate job with a working Docker daemon. Each command checks existing stacks first, skips a completed matching mode and rechecks the Free Plan before deployment. Run one command at a time. A failed or incomplete stack requires inspection. Do not rerun the original batch command. These commands never initiate a load test or provision user identities.
+
 ## Authorized Academy session only
 
 Keep the default offline mode unless the lab administrator confirms that every selected resource and request is included at no personal charge. The scripts cannot check price eligibility or remaining credits. They do not impose a spending limit. Do not proceed with unknown coverage. Verify permission to use CloudFormation, pass scoped roles and create the specified resources. The region is us-east-1. No hosted model key is needed. Do not share credentials, private keys or console output publicly.
