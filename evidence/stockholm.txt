@@ -1,0 +1,20 @@
+Verified AWS Stockholm (eu-north-1) summary from original private archives, 17 December 2026
+Account identifiers, bucket suffixes and physical user suffixes omitted. Private archives remain in gitignored .local/.
+
+Retained CloudFormation stacks (9 CREATE_COMPLETE + 1 historical CREATE_FAILED group attempt):
+- fg-b7ef374e0d + fg-b7ef374e0d-data: EC2 batch (CREATE_COMPLETE)
+- fg-e2b74bed83 + fg-e2b74bed83-data: Lambda + CloudWatch (CREATE_COMPLETE)
+- fg-b6ab16f7f2 + fg-b6ab16f7f2-data: ECS Fargate + ECR (CREATE_COMPLETE)
+- fg-b7ef374e0d-members: 4 individual least-privilege IAM users (CREATE_COMPLETE)
+- fg-6214602bec + fg-6214602bec-data: HA ALB + Auto Scaling Group across 2 AZs (CREATE_COMPLETE)
+- fg-b7ef374e0d-data-reviewers: prior IAM group attempt denied by SCP (CREATE_FAILED, retained untouched)
+
+Verified compute rescoring timings (exact same 15 archived runs / 6,000 observations; 100% match to local summaries):
+- EC2 batch (t3.micro, ami-0f4ee4755de7eb299, eu-north-1a, private IP only, IMDSv2, encrypted 10 GiB gp3, stopped): 61.84 s
+- Lambda (512 MiB, dedicated IAM role, StatusCode 200): 1.86 s | CloudWatch: 2 dashboard widgets, 1 error alarm, 5 log lines
+- ECS Fargate (0.25 vCPU, 512 MiB, ECR digest sha256:a4652fb5... , exitCode 0): 1.01 s
+- HA EC2 workers (3x t3.micro across eu-north-1a/1b behind ALB): 12.69 s, 12.83 s, and 13.53 s (3rd scale-out worker)
+
+Verified B4 IAM users: Member01-Member04 under /fieldgate/, s3:GetObject on EC2 results prefix only, 0 access keys, 0 login profiles.
+Verified B6 Auto Scaling: 1,920/1,920 HTTP 200 OK (0 errors, 7.58-8.85 ms), peak 156.0 req/target/min, AlarmHigh triggered scale-out 2 -> 3 healthy targets, followed by AlarmLow scale-in 3 -> 2.
+Free Plan status checked before B6 deployment: FREE / ACTIVE, USD 140.00 remaining credits.

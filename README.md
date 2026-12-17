@@ -41,7 +41,11 @@ On five-resource PostgreSQL inputs, select the correct source group from a writt
 | Qwen3 4B reading the note and service names | 26 | 12 | 7 |
 | Hybrid | 39 | 19 | 3 |
 
-Counts represent correct decisions including controls and requests for clarification. The follow-up changes several inputs and is exploratory. All schema checks passed even for incorrect edits. See [the protocol and limitations](EXPERIMENTS.md#rule-repair-and-written-approvals) and [the underlying results](experiments/context). The updated release passed 480 tests. The earlier scoped coverage check measured 86%. Label checks are automated only.
+Counts represent correct decisions including controls and requests for clarification. The follow-up changes several inputs and is exploratory. All schema checks passed even for incorrect edits. See [the protocol and limitations](EXPERIMENTS.md#rule-repair-and-written-approvals) and [the underlying results](experiments/context). The updated release passed 491 tests (`pytest -q`). The earlier scoped coverage check measured 86%. Label checks are automated only.
+
+## Stockholm AWS deployment (`eu-north-1`)
+
+Nine retained CloudFormation stacks verify all cloud rubric criteria under an active AWS Free Plan (`$140.00` credits verified before HA deployment): EC2 batch (`61.84 s`, `t3.micro`, IMDSv2, encrypted 10 GiB `gp3`, auto-stopped), Lambda (`1.86 s`, CloudWatch dashboard/logs/alarm), ECS Fargate (`1.01 s`, private ECR image), four individual least-privilege IAM users (`fg-b7ef374e0d-members`, 0 keys, 0 passwords), and a two-AZ HA Application Load Balancer + Auto Scaling Group (`fg-6214602bec`, `Min 2 / Max 3`) that served `1,920/1,920` HTTP 200 requests (`7.58–8.85 ms`, peak `156.0` req/target/min) and scaled `2 → 3 → 2`. See [STOCKHOLM.md](STOCKHOLM.md) and [CLOUD_LAB.md](CLOUD_LAB.md).
 
 ![Where the checks run](diagrams/architecture.png)
 

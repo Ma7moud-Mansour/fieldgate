@@ -1,0 +1,14 @@
+B4 | Individual IAM Users | Redacted verified evidence (eu-north-1)
+Source: CloudFormation stack fg-b7ef374e0d-members and IAM read-only verification, 17 December 2026.
+Stack status: CREATE_COMPLETE (2026-12-17T18:52:14Z).
+Template: infra/fieldgate_b4.py (no IAM Group; avoids the prior SCP deny on iam:CreateGroup).
+
+Verified identities under path /fieldgate/ (physical suffixes and account ID omitted):
+Member01 | CREATE_COMPLETE | inline=ReadExperimentResults (s3:GetObject on EC2 results prefix) | scope_ok=True | keys=0 | login_profile=False | attached=0
+Member02 | CREATE_COMPLETE | inline=ReadExperimentResults (s3:GetObject on EC2 results prefix) | scope_ok=True | keys=0 | login_profile=False | attached=0
+Member03 | CREATE_COMPLETE | inline=ReadExperimentResults (s3:GetObject on EC2 results prefix) | scope_ok=True | keys=0 | login_profile=False | attached=0
+Member04 | CREATE_COMPLETE | inline=ReadExperimentResults (s3:GetObject on EC2 results prefix) | scope_ok=True | keys=0 | login_profile=False | attached=0
+
+Mapped in order to the four team members documented in the private academic report (unconfirmed).
+CloudFormation provisioning confirms identity creation and least-privilege scope; it does not claim console sign-in.
+Prior group attempt fg-b7ef374e0d-data-reviewers remains preserved as CREATE_FAILED (documented in iam-review.txt).

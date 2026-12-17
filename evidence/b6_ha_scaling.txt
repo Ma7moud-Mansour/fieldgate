@@ -1,0 +1,19 @@
+B6 | High Availability Auto Scaling & ALB Load Test | Redacted verified evidence (eu-north-1)
+Source: CloudFormation stacks fg-6214602bec and fg-6214602bec-data, private evidence archive fg-6214602bec-private.zip, and AWS Console captures, 17 December 2026.
+
+Infrastructure deployed and retained:
+- CloudFormation stacks: fg-6214602bec (CREATE_COMPLETE) and fg-6214602bec-data (CREATE_COMPLETE)
+- VPC: 10.48.0.0/16 across eu-north-1a and eu-north-1b (2 public subnets + IGW, 2 private subnets + S3 Gateway Endpoint)
+- Application Load Balancer: internet-facing HTTP:80 restricted to operator /32 -> Target Group HTTP:8080 (/health)
+- Launch Template: Amazon Linux 2023 (ami-0f4ee4755de7eb299), t3.micro, IMDSv2 required, encrypted 10 GiB gp3 EBS, IAM instance profile, no SSH
+- Auto Scaling Group: MinSize=2, DesiredCapacity=2, MaxSize=3 across eu-north-1a and eu-north-1b
+- Scaling Policy: TargetTrackingScaling on ALBRequestCountPerTarget, TargetValue=20 req/target/min, EstimatedInstanceWarmup=120 s
+
+Controlled load test against ALB /verified (6 minutes, 19:43-19:49 UTC):
+- Initial state: Desired=2, InService=2, Healthy=2 across eu-north-1a and eu-north-1b; 2 verified S3 scoring outputs (12.69 s and 12.83 s, 6,000 rows each)
+- Requests sent: 1,920 total | 1,920 HTTP 200 OK | 0 errors | mean latency 7.58-8.85 ms per minute
+- CloudWatch ALBRequestCountPerTarget (1-min Sum): 0.0 -> 122.5 -> 154.0 -> 156.0 -> 156.0 -> 154.0 -> 154.0 (peak 156.0 vs threshold 20.0)
+- CloudWatch AlarmHigh state: ALARM (3 consecutive datapoints > 20.0 at 19:43-19:45 UTC)
+- Scale-out activity (19:48:56Z alarm -> 19:49:06Z launch -> 19:51:11Z complete, Status: Successful): DesiredCapacity 2 -> 3, InService 2 -> 3, Healthy 2 -> 3 across eu-north-1a and eu-north-1b
+- 3rd worker S3 verification: rescored all 15 runs / 6,000 rows in 13.53 s (19:49:32Z) and passed /health
+- Post-load automatic scale-in (20:07:47Z AlarmLow -> 20:07:58Z-20:13:40Z, Status: Successful): DesiredCapacity 3 -> 2; 2 healthy targets retained across eu-north-1a and eu-north-1b for live demonstration.
