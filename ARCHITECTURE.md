@@ -36,8 +36,14 @@ A returns FINDING or NO_ACTION_REQUIRED. B and C can return PROPOSED. Invalid or
 | GET /api/jobs/{rid} | In-memory progress for this process |
 | GET /api/runs/{rid}/{asset} | run.json, rows.jsonl or comparison.csv |
 
-Input size is limited to 6,000 characters. Use one supported target with literal values on their own lines. S3 and SSH examples include their single parent. Comments, directives, dynamic expressions, arbitrary module graphs and unknown attributes are outside scope. This is an educational structural check. It cannot establish runtime reachability, provider acceptance, complete security or organizational compliance. No benchmark configuration should be applied.
+Input size is limited to 6,000 characters. Use one supported target with literal values on their own lines. S3 and SSH examples include their single parent. The parser retains one opaque variable name in parentheses in a KMS description for the GOV.UK control. It never evaluates the variable. Comments, directives, computed target values, arbitrary module graphs and unknown attributes remain outside scope. This is an educational structural check. It cannot establish runtime reachability, provider acceptance, complete security or organizational compliance. No benchmark configuration should be applied.
 
 ## Rule baseline and note study
 
 POST /api/analyze accepts R for a deterministic single-case audit. R reuses the gate and returns an action and checks, without a model request. Export of HCL remains restricted to accepted D results. The A–D batch protocol is unchanged. GET /api/state includes the frozen R comparison and follow-up counts when present. The Experiments panel displays these as separate local observations. Written grants are evaluated in offline scripts only. The owner must confirm the intended client before a real change.
+
+## Separate scoring design
+
+![Proposed scoring paths, unprovisioned](diagrams/proposed_lab.png)
+
+See [the configuration and validation limits](CLOUD_LAB.md). The new job reads 15 sets of observations, verifies input hashes and recomputes scores. It generates no new inferences. The implemented and observed CloudShell path remains the first diagram.

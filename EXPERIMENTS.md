@@ -121,7 +121,7 @@ After seeing this failure, we changed both the prompt and output vocabulary. The
 | 24 | Note only | 7 | 5 | 0 | 12 | 7 |
 | 24 | Hybrid | 9 | 6 | 4 | 19 | 3 |
 
-The hybrid gained 3/24 (12.5 percentage points) over phrase rules. All three incorrect decisions in this set proposed an edit. Phrase rules made fewer correct choices, with zero wrong edits. A decision can be wrong through unnecessary escalation or inappropriate inaction. Require owner review for every suggested grant. Provider validation covered 72 input modules and 164 proposals, including repeated texts across methods, in 11 groups. It checks structure. The 236 items here are separate from the earlier 236 deliberately damaged gate inputs.
+The hybrid gained 3/24 (12.5 percentage points) over phrase rules. Five decisions were wrong. Three proposed incorrect edits and two kept the configuration unchanged. Phrase rules made fewer correct choices, with zero wrong edits. A decision can be wrong through unnecessary escalation or inappropriate inaction. Require owner review for every suggested grant. Provider validation covered 72 input modules and 164 proposals, including repeated texts across methods, in 11 groups. It checks structure. The 236 items here are separate from the earlier 236 deliberately damaged gate inputs.
 
 ### Replication
 
@@ -138,3 +138,19 @@ python note_ablation.py verify experiments/repeat
 ```
 
 The archived inputs already exist. The freeze commands are for creating a new study only and refuse overwrites. To rerun provider checks on the archived proposals in a disposable copy use `python provider_check.py --notes` with the same mirror setup as above. The command replaces `experiments/context/provider.json`. Rerun `python audit_notes.py` to compare hashes. No AWS calls, plan or apply are needed.
+
+## Mapping the 15 original runs to commands
+
+Use Python from the installed virtual environment. `python rerun.py` reads the model and prompt from each frozen run. A local reproduction command takes one ID. Each row below lists IDs in seed order starting at 489. Run the command once per ID to reproduce the group. New scores are saved under `.local/repeats`, preserving the original data. Download the indicated Ollama tag if missing. Record digests because tags can change.
+
+| Model and prompt | IDs in order | Example command for the first run |
+|---|---|---|
+| qwen3:0.6b v1 | 370510ed5cc1, 88b9f996a6c9, d684f24a2d89 | `python rerun.py 370510ed5cc1` |
+| qwen3:0.6b v2 | c65539f027d7, 1562dd234200, ed4804860ca6 | `python rerun.py c65539f027d7` |
+| qwen3:4b v2 | 249a385b0f08 | `python rerun.py 249a385b0f08` |
+| qwen3:4b v3 | afc6ebf866b9, ea26870018b4, 0f6879d6cd45 | `python rerun.py afc6ebf866b9` |
+| qwen3:4b v3 timing repeats | d4e85a6c9559, 263487f7ed1c, ec9c35162ee7 | `python rerun.py d4e85a6c9559` |
+| AWS v1 recorded replay | bfffeab7b6f3 | `ACADEMY_SANDBOX=yes bash deployment/cloud.sh` in the prepared replay directory |
+| AWS live 0.6B v2 | c62bc4d7cf26 | `ACADEMY_SANDBOX=yes bash deployment/live.sh` in the prepared live directory |
+
+Follow [AWS prerequisites and shutdown](AWS_DEPLOYMENT.md) for those last two jobs. Local verification uses archived outputs. A fresh generation can vary. The GOV.UK pair and the 6,000-row recomputation are separate checks and add no observations to the comparison.

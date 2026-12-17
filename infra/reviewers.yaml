@@ -1,0 +1,53 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Optional team identities. No credentials, console passwords or access keys created.
+Parameters:
+  Bucket:
+    Type: String
+    AllowedPattern: '[a-z0-9.-]{3,63}'
+Resources:
+  Readers:
+    Type: AWS::IAM::Group
+    Properties:
+      Policies:
+      - PolicyName: Fieldgate
+        PolicyDocument:
+          Version: '2012-10-17'
+          Statement:
+          - Effect: Allow
+            Action: s3:GetObject
+            Resource:
+            - Fn::Sub: arn:${AWS::Partition}:s3:::${Bucket}/results/*
+            - Fn::Sub: arn:${AWS::Partition}:s3:::${Bucket}/logs/*
+  Reader1:
+    Type: AWS::IAM::User
+    Properties:
+      Groups:
+      - Ref: Readers
+  Reader2:
+    Type: AWS::IAM::User
+    Properties:
+      Groups:
+      - Ref: Readers
+  Reader3:
+    Type: AWS::IAM::User
+    Properties:
+      Groups:
+      - Ref: Readers
+  Reader4:
+    Type: AWS::IAM::User
+    Properties:
+      Groups:
+      - Ref: Readers
+Outputs:
+  Reader1:
+    Value:
+      Ref: Reader1
+  Reader2:
+    Value:
+      Ref: Reader2
+  Reader3:
+    Value:
+      Ref: Reader3
+  Reader4:
+    Value:
+      Ref: Reader4

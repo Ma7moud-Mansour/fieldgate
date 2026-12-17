@@ -1,0 +1,107 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Invoke once to validate the dataset and compute method scores
+Parameters:
+  Bucket:
+    Type: String
+    AllowedPattern: '[a-z0-9.-]{3,63}'
+  InputHash:
+    Type: String
+    AllowedPattern: '[a-f0-9]{64}'
+Resources:
+  Log:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName:
+        Fn::Sub: /aws/lambda/${AWS::StackName}-score
+      RetentionInDays: 1
+  JobRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Principal:
+            Service: lambda.amazonaws.com
+          Action: sts:AssumeRole
+      Policies:
+      - PolicyName: Fieldgate
+        PolicyDocument:
+          Version: '2012-10-17'
+          Statement:
+          - Effect: Allow
+            Action: s3:GetObject
+            Resource:
+            - Fn::Sub: arn:${AWS::Partition}:s3:::${Bucket}/raw/*
+            - Fn::Sub: arn:${AWS::Partition}:s3:::${Bucket}/processed/*
+            - Fn::Sub: arn:${AWS::Partition}:s3:::${Bucket}/results/lambda/*
+          - Effect: Allow
+            Action: s3:PutObject
+            Resource:
+            - Fn::Sub: arn:${AWS::Partition}:s3:::${Bucket}/results/lambda/*
+            - Fn::Sub: arn:${AWS::Partition}:s3:::${Bucket}/logs/lambda/*
+          - Effect: Allow
+            Action:
+            - logs:CreateLogStream
+            - logs:PutLogEvents
+            Resource:
+              Fn::GetAtt:
+              - Log
+              - Arn
+  Score:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName:
+        Fn::Sub: ${AWS::StackName}-score
+      Runtime: python3.12
+      MemorySize: 512
+      Timeout: 90
+      Handler: infra.worker.handler
+      Role:
+        Fn::GetAtt:
+        - JobRole
+        - Arn
+      Code:
+        S3Bucket:
+          Ref: Bucket
+        S3Key: code/worker.zip
+      Environment:
+        Variables:
+          BUCKET:
+            Ref: Bucket
+          INPUT_SHA:
+            Ref: InputHash
+  Failed:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      MetricName: Errors
+      Namespace: AWS/Lambda
+      Dimensions:
+      - Name: FunctionName
+        Value:
+          Ref: Score
+      Statistic: Sum
+      Period: 60
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+  Dashboard:
+    Type: AWS::CloudWatch::Dashboard
+    Properties:
+      DashboardName:
+        Fn::Sub: ${AWS::StackName}-scores
+      DashboardBody:
+        Fn::Sub: '{"widgets": [{"type": "metric", "x": 0, "y": 0, "width": 12, "height": 6, "properties": {"region":
+          "${AWS::Region}", "metrics": [["AWS/Lambda", "Invocations", "FunctionName", "${Score}"], ["AWS/Lambda", "Errors",
+          "FunctionName", "${Score}"]], "title": "Scoring calls and errors", "period": 60, "stat": "Sum"}}, {"type":
+          "metric", "x": 12, "y": 0, "width": 12, "height": 6, "properties": {"region": "${AWS::Region}", "metrics":
+          [["AWS/Lambda", "Duration", "FunctionName", "${Score}"]], "title": "Scoring time (ms)", "period": 60, "stat":
+          "Sum"}}]}'
+Outputs:
+  Function:
+    Value:
+      Ref: Score
+  LogGroup:
+    Value:
+      Ref: Log

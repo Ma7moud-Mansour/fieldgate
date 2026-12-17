@@ -1,0 +1,71 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Fieldgate versioned private data with optional image repository
+Parameters:
+  Containers:
+    Type: String
+    Default: 'off'
+    AllowedValues:
+    - 'on'
+    - 'off'
+Conditions:
+  Images:
+    Fn::Equals:
+    - Ref: Containers
+    - 'on'
+Resources:
+  Bucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      VersioningConfiguration:
+        Status: Enabled
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+        - ServerSideEncryptionByDefault:
+            SSEAlgorithm: AES256
+      LifecycleConfiguration:
+        Rules:
+        - Id: ShortLab
+          Status: Enabled
+          ExpirationInDays: 2
+          NoncurrentVersionExpiration:
+            NoncurrentDays: 1
+  TLS:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket:
+        Ref: Bucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Effect: Deny
+          Principal: '*'
+          Action: s3:*
+          Resource:
+          - Fn::GetAtt:
+            - Bucket
+            - Arn
+          - Fn::Sub: ${Bucket.Arn}/*
+          Condition:
+            Bool:
+              aws:SecureTransport: 'false'
+  Registry:
+    Type: AWS::ECR::Repository
+    Properties:
+      ImageTagMutability: IMMUTABLE
+      EmptyOnDelete: false
+    Condition: Images
+Outputs:
+  Bucket:
+    Value:
+      Ref: Bucket
+  ImageRepo:
+    Value:
+      Fn::GetAtt:
+      - Registry
+      - RepositoryUri
+    Condition: Images

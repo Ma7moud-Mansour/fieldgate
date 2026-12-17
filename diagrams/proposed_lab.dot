@@ -1,0 +1,34 @@
+digraph Lab {
+ graph [rankdir=TB bgcolor="white" fontname="Arial" fontsize=21 color="#739db7" fontcolor="#112F4B" pad=0.30 nodesep=0.38 ranksep=0.52 labelloc=t label="Fieldgate scoring infrastructure in us-east-1\nProposed configuration only. No deployment evidence."];
+ node [shape=box style="rounded,filled" fontname="Arial" fontsize=13 color="#9abbcd" fontcolor="#113755" fillcolor="#F1F7FC" margin="0.15,0.10"];
+ edge [color="#3a718c" fontname="Arial" fontsize=11 fontcolor="#143d59" arrowsize=.75];
+ op [label="Approved operator /32\nRead aggregate scores only"];
+ subgraph cluster_vpc {
+   labeljust=l; label="VPC 10.48.0.0/16";fontsize=16;style=rounded;margin=16;
+   igw [label="Internet gateway"];
+   alb [label="HA mode only    Application Load Balancer\nPublic A  10.48.0.0/24     Public B  10.48.1.0/24" fillcolor="#d9f3eb"];
+   subgraph cluster_fleet {
+     label="";fontsize=13;style=dashed;
+     a [label="Zone A    10.48.10.0/24\nPrivate EC2, batch or HA\nProfile and 10 GiB gp3" ];
+     b [label="Zone B    10.48.11.0/24\nPrivate EC2, HA only\nProfile and 10 GiB gp3"];
+   }
+   pe [label="S3 gateway endpoint\nPrivate routes, no NAT"];
+   igw -> alb [label="HTTP 80 from operator"];
+   alb -> a [label="TCP 8080"];
+   alb -> b [label="TCP 8080"];
+   a -> pe [label="HTTPS"];
+   b -> pe [label="HTTPS"];
+ }
+ op -> igw;
+ s3 [label="Private S3 Standard    Versioning and AES-256\nRead raw, processed and code     Write results and logs" fillcolor="#d9f3eb"];
+ pe -> s3 [dir=both];
+ l [label="Lambda alternative\nDedicated scoring role"];
+ cw [label="CloudWatch\nLogs, dashboard and error alarm"];
+ task [label="Fargate alternative\nPublic A, HTTPS out, no ingress"];
+ ecr [label="ECR image"];
+ s3 -> l [dir=both];
+ l -> cw;
+ s3 -> task [dir=both];
+ ecr -> task;
+ task -> cw [label="logs"];
+}

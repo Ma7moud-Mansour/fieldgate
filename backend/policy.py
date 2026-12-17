@@ -56,11 +56,21 @@ def approved(value):
     return str(net)
 
 
+# Permit one opaque variable in KMS display text only. Never evaluate it.
+DISPLAY = re.compile(r"[\w .-]{1,75}\(\$\{var\.[A-Za-z_]\w{0,39}\}\)")
+
+
 def parse(text):
     if (
         not text.strip()
         or len(text) > 6000
-        or re.search(r"(?i)checkov|skip_check|tfsec|trivy|#|//|/\*|<<|[;$`]", text)
+        or re.search(r"(?i)checkov|skip_check|tfsec|trivy|#|//|/\*|<<|[;`]", text)
+        or "$"
+        in re.sub(
+            r'(?m)^[ \t]*description[ \t]*=[ \t]*"' + DISPLAY.pattern + r'"[ \t]*\r?$',
+            "",
+            text,
+        )
     ):
         raise ValueError(
             "Use a plain educational resource module without comments or directives."
@@ -122,6 +132,8 @@ def parse(text):
             ):
                 if type(x) != int or x <= 0:
                     raise ValueError("Positive integer required")
+            elif k == "description" and isinstance(x, str) and DISPLAY.fullmatch(x):
+                continue
             elif not isinstance(x, str) or not (
                 REF.fullmatch(x) or re.fullmatch(r"[\w .-]{1,100}", x)
             ):

@@ -73,3 +73,7 @@ The bootstrap uses pip --target for uv if missing, then an isolated environment 
 ## Resource and cost record
 
 Ten S3 objects totaled 1,295,067 bytes. The receipt lists nine prior items because it was written last. For a three-hour illustration at the [S3 Standard rates](https://aws.amazon.com/s3/pricing/) used in the study, the calculation is `10 × 0.005 / 1000 + 10 × 0.0004 / 1000 + 1295067 / 10^9 × 0.023 × 3 / 730` dollars, approximately $0.00005412. It includes ten writes and ten verification reads. Bucket control operations, console browsing, network transfer and local power are outside the calculation. [CloudShell pricing](https://aws.amazon.com/cloudshell/pricing/) lists no separate CloudShell charge. The lab did not expose an invoice or credit balance. No per-method charge can be inferred. Only the Academy environment was used.
+
+## New scoring templates and optional fresh storage
+
+The [lab kit](CLOUD_LAB.md) separates optional EC2, Lambda and container scoring from the historic generation runs. The optional FG_DATA_STACK setting adds read-back and persistence to a future live inference run. Leave it unset to reproduce the original path. No evidence of the proposed deployment has been substituted for the original receipts.

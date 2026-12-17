@@ -52,3 +52,7 @@ The original 120 records and new synthetic material were created for coursework.
 ### Sample review
 
 The optional `review/sample.csv` contains 36 distinct, blinded records stratified by family and outcome. Fill a copy including rationale, reviewer and date. Use `python review.py --sample review/completed_sample.csv` for this sample only. For a complete review use `python review.py review/completed.csv` with all 120 rows. Empty or missing entries fail. No human labels or signatures have been supplied. Keep completed files outside the public repository.
+
+## External KMS control
+
+The [Government Digital Service Terraform source](https://github.com/alphagov/govuk-infrastructure/blob/f51379d42db081f995bb86dbd3b31c743de975e9/terraform/tools/cluster-init/modules/eks/kms.tf) is stored intact as data/field/kms.tf.txt with the [upstream MIT notice](data/field/LICENCE). The Git blob ID is 05bf9aeb4eb5302c746cdb2a1780c3a3edc6e814. The original already enables rotation. We deliberately changed one boolean in memory. Local D preserved the original and restored the altered copy byte for byte. We never accessed a production account. One file cannot establish generalization. This pair is separate from both the 146 cases and the approval study.

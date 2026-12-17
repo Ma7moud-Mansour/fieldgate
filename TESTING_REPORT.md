@@ -2,7 +2,7 @@
 
 ## Executed tests
 
-Windows Python 3.12.10 passed 449 tests in 25.48 s. The Starlette TestClient transport emitted one deprecation warning. Coverage was 86% across backend and deployment.cloud (642 statements, 90 missed). The cloud module reached 41%. Coverage excludes JavaScript, wrappers, charts and the separate provider audit. The 162-test and 324-test transcripts describe earlier versions. Additional tests exercise the rule policy, sample rejection, replay assets, API, graph and archived note results.
+Windows Python 3.12.10 passed 463 tests in 24.24 s. The Starlette TestClient transport emitted one deprecation warning. Coverage was 86% across backend and deployment.cloud (645 statements, 90 missed). The cloud module reached 41%. Coverage excludes JavaScript, wrappers, charts and the separate provider audit. The 162-test and 324-test transcripts describe earlier versions. Additional tests exercise the rule policy, sample rejection, replay assets, API, graph and archived note results.
 
 Run `py -3.12 scripts/fieldgate.py test` on Windows or `python3.12 scripts/fieldgate.py test` on Linux. The underlying command is `python -m pytest -q --cov=backend --cov=deployment.cloud --cov-report=term-missing` in the project environment.
 
@@ -30,3 +30,7 @@ The final paper and deck were exported through Word and PowerPoint. All five rep
 - Slow cold inference can delay the first response. Warm the model before presenting. The application deliberately withholds failed edits.
 - Docker was unavailable. The replay file layout passed a separate smoke test, including an actual stored response through TestClient. Terraform validation ran separately from the application. No provider deployment, runtime or cross-browser compatibility claim is made. Only the Windows install and the Academy Linux execution were tested directly. Abrupt process termination may leave a run marked running. The job lock is process-local.
 - A blinded review worksheet is provided. The second review was automated. Human annotation and personal contributions remain unverified.
+
+## Lab preparation checks
+
+The latest suite adds the external KMS control, the synthetic mutation, rejected interpolation inputs, altered input hashes and a simulated CLI transport for EC2. The denominator for the coverage number excludes the new infrastructure scripts. Four CloudFormation templates passed cfn-lint 1.63.0 for us-east-1. Moto 5.2.7 exercised the S3 round trip and two scoring handler paths. These tests concern local code only. A one-case fresh repeat with afc6ebf866b9 settings also completed. See the [lab instructions](CLOUD_LAB.md) for the remaining AWS, image and scaling tests.

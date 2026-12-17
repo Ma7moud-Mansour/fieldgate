@@ -31,3 +31,9 @@ Confirm that qwen3:4b is available. Warm the model using the control case. Open 
 - If Ollama is unavailable, run A live and use `.venv\Scripts\python.exe replay.py` on Windows or `.venv/bin/python replay.py` on Linux. This runs the gate locally on four stored responses. The screenshots document the original interface results.
 - If a live response differs, explain its audit and switch to the named run. The study never guarantees a model action. Use the PDF deck if PowerPoint is missing.
 - Before presenting, check health, rehearse all four IDs, verify the export directory, confirm cloud evidence is available offline, and ensure each speaker can explain the denominators. Keep files local and never apply the exported module.
+
+## Updated checks for the four speakers
+
+Before starting, confirm all four members are present. Reserve the first minute for the actual AWS console, including the current region and a running job. Show a result with its job ID and matching output in S3 if a new scoring job is authorized. Explain that the scoring job uses archived rows. A live inference demonstration requires the model process. If the lab is unavailable, explicitly identify the fallback as a recording or local run.
+
+For a public input, paste data/field/kms.tf.txt into Analyzer and use D. The key already rotates. Change only the boolean to false in a disposable copy, check the diff and verify that the original description remains intact. For slide 17, 19 of 24 decisions were correct. Three edits were wrong and two actions were missed.

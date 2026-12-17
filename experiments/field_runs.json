@@ -1,0 +1,74 @@
+[
+  {
+    "source": "https://github.com/alphagov/govuk-infrastructure/blob/f51379d42db081f995bb86dbd3b31c743de975e9/terraform/tools/cluster-init/modules/eks/kms.tf",
+    "blob": "05bf9aeb4eb5302c746cdb2a1780c3a3edc6e814",
+    "case": "upstream",
+    "scanner": "NO_ACTION_REQUIRED",
+    "decision": "NO_ACTION_REQUIRED",
+    "restored": null,
+    "reason": "All scoped checks passed. No edit is needed.",
+    "usage": {
+      "provider": "Ollama",
+      "model": "qwen3:4b",
+      "prompt_version": "bounded-v3",
+      "params": {
+        "seed": 489,
+        "temperature": 0.0,
+        "num_predict": 140,
+        "num_ctx": 2048
+      },
+      "input_bytes": 566,
+      "prompt_sha256": "94be9abfd18adddfa4ef08d7015d9e3eed1a2315177b6fd6edfe5cae3b7bc158",
+      "input_tokens": 139,
+      "output_tokens": 11,
+      "estimated_api_usd": 0,
+      "errors": [],
+      "explanation_source": "decision glossary",
+      "raw": "{\n  \"decision\": \"PASS_KEEP\"\n}",
+      "output_bytes": 29,
+      "answer": {
+        "classification": "compliant",
+        "action": "KEEP",
+        "explanation": "The model selects no change for this setting."
+      },
+      "latency": 6.343963599996641
+    },
+    "candidate": null
+  },
+  {
+    "source": "https://github.com/alphagov/govuk-infrastructure/blob/f51379d42db081f995bb86dbd3b31c743de975e9/terraform/tools/cluster-init/modules/eks/kms.tf",
+    "blob": "05bf9aeb4eb5302c746cdb2a1780c3a3edc6e814",
+    "case": "artificial mutation",
+    "scanner": "FINDING",
+    "decision": "ACCEPTED",
+    "restored": true,
+    "reason": "Only enable_key_rotation changed. The target passed and declared properties were retained.",
+    "usage": {
+      "provider": "Ollama",
+      "model": "qwen3:4b",
+      "prompt_version": "bounded-v3",
+      "params": {
+        "seed": 489,
+        "temperature": 0.0,
+        "num_predict": 140,
+        "num_ctx": 2048
+      },
+      "input_bytes": 568,
+      "prompt_sha256": "738b3db428685dddaf8617d11abd564eeadb566924703236acaa147d112b864b",
+      "input_tokens": 138,
+      "output_tokens": 12,
+      "estimated_api_usd": 0,
+      "errors": [],
+      "explanation_source": "decision glossary",
+      "raw": "{\n  \"decision\": \"FAIL_SET_TRUE\"\n}",
+      "output_bytes": 33,
+      "answer": {
+        "classification": "violation",
+        "action": "TRUE",
+        "explanation": "The model flags the current value and requests true."
+      },
+      "latency": 0.6836392999975942
+    },
+    "candidate": "resource \"aws_kms_key\" \"cluster\" {\n  description             = \"EKS Secret Encryption Key (${var.environment_name})\"\n  deletion_window_in_days = 7\n  enable_key_rotation     = true\n}\n\n"
+  }
+]

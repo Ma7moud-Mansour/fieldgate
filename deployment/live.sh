@@ -11,7 +11,7 @@ echo "Live inference workspace $base"
 command -v uv >/dev/null || python3 -m pip install -q --target "$base/tools" uv
 uv venv --python 3.12 "$base/env"
 source "$base/env/bin/activate"
-uv pip install -q $(grep -E '^(checkov|bc-python-hcl2|pydantic|httpx|psutil|fastapi|uvicorn)==' requirements.txt) zstandard
+uv pip install -q $(grep -E '^(checkov|bc-python-hcl2|pydantic|httpx|psutil|fastapi|uvicorn|boto3)==' requirements.txt) zstandard
 echo "Loading Ollama for Linux CPU"
 curl -fsSL --retry 2 https://ollama.com/download/ollama-linux-amd64.tar.zst | python deployment/cpu.py "$base"
 ollama serve > ollama.log 2>&1 &
@@ -25,6 +25,7 @@ echo
 ollama pull "$MODEL" > pull.log 2>&1 || { tail -c 300 pull.log; exit 1; }
 ollama list
 python -m backend.dataset
+python -m deployment.sync
 python -m uvicorn backend.api:app --port 8080 --host 127.0.0.1 > web.log 2>&1 &
 web=$!
 trap 'kill "$web" "$server" 2>/dev/null || true' EXIT

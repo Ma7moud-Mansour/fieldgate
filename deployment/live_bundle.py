@@ -14,6 +14,7 @@ with ZipFile("fieldgate-live.zip", "w", ZIP_DEFLATED) as z:
                 "__init__.py",
                 "cpu.py",
                 "live.py",
+                "sync.py",
                 "live.sh",
                 "pilot.py",
                 "pilot.sh",

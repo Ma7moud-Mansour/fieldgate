@@ -69,6 +69,10 @@ def main():
             raise RuntimeError(str(r))
         time.sleep(2)
     folder = Path("experiments/results") / rid
+    if os.getenv("FG_DATA_STACK"):
+        from deployment.sync import sync
+
+        sync(folder)
     meta = json.loads((folder / "run.json").read_bytes())
     print(
         "Run",

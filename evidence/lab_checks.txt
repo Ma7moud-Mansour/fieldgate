@@ -1,0 +1,11 @@
+LOCAL VERIFICATION ONLY. No AWS resources provisioned.
+cfn-lint 1.63.0 us-east-1 passed compute, storage, lambda and reviewers templates.
+Bash parsed eight shell scripts. EC2 command transport was mocked in pytest.
+Moto 5.2.7 in-memory S3 simulation transcript follows.
+{"job": "d3cfe99686b7468fb9f4c6cfb7ff8d99", "utc": "2026-12-17T11:46:25.855063+00:00", "engine": "offline", "manifest": "416faaef023e09d5c370074e66a8cef4e437d5822a3e74c2abab0bf2a484db43", "runs": 15, "rows": 6000, "elapsed_s": 0.453, "operation": "rescore archived observations", "key": "results/offline/d3cfe99686b7468fb9f4c6cfb7ff8d99.json", "sha256": "fef6b6336d54dc8fb3e1e694bd65dd809bf7bff126f93d28c114d7e16b428415"}
+processed/live/cases.json 6dca4fcffbcf7d6d018a250e49cc3da2f36c88a41ed0bc5c32acd8deca2f5141
+{"job": "2ed08d25ae7d485d8544b5348b4d9730", "utc": "2026-12-17T11:46:26.841125+00:00", "engine": "lambda", "manifest": "416faaef023e09d5c370074e66a8cef4e437d5822a3e74c2abab0bf2a484db43", "runs": 15, "rows": 6000, "elapsed_s": 0.468, "operation": "rescore archived observations", "key": "results/lambda/2ed08d25ae7d485d8544b5348b4d9730.json", "sha256": "faf90b980588251fa6e61b88026806828875fd0cd048209a5f80d4b72581a9ce"}
+SIMULATED lambda handler: all 15 aggregates match
+{"job": "695b753f2cb04a298af69826bc1f884e", "utc": "2026-12-17T11:46:27.302642+00:00", "engine": "fargate", "manifest": "416faaef023e09d5c370074e66a8cef4e437d5822a3e74c2abab0bf2a484db43", "runs": 15, "rows": 6000, "elapsed_s": 0.437, "operation": "rescore archived observations", "key": "results/fargate/695b753f2cb04a298af69826bc1f884e.json", "sha256": "7d90b8b0ba92c59f861bca9a834a1cfc1a894fab04f6e4932d0536a252c6bd98"}
+SIMULATED fargate handler: all 15 aggregates match
+No AWS deployment. Moto used in memory.

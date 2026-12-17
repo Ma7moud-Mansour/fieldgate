@@ -1,0 +1,577 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Private EC2 scoring with optional two-AZ ALB or a separate Fargate task
+Parameters:
+  Bucket:
+    Type: String
+    AllowedPattern: '[a-z0-9.-]{3,63}'
+  InputHash:
+    Type: String
+    AllowedPattern: '[a-f0-9]{64}'
+  WorkerHash:
+    Type: String
+    AllowedPattern: '[a-f0-9]{64}'
+  Mode:
+    Type: String
+    Default: batch
+    AllowedValues:
+    - batch
+    - ha
+    - task
+  Operator:
+    Type: String
+    Default: 192.0.2.1/32
+    AllowedPattern: ^([0-9]{1,3}\.){3}[0-9]{1,3}/32$
+  Key:
+    Type: String
+    Default: ''
+  Image:
+    Type: String
+    Default: ''
+  Ami:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64
+Conditions:
+  HA:
+    Fn::Equals:
+    - Ref: Mode
+    - ha
+  Batch:
+    Fn::Equals:
+    - Ref: Mode
+    - batch
+  Task:
+    Fn::Equals:
+    - Ref: Mode
+    - task
+  Instances:
+    Fn::Not:
+    - Fn::Equals:
+      - Ref: Mode
+      - task
+  HasKey:
+    Fn::Not:
+    - Fn::Equals:
+      - Ref: Key
+      - ''
+Resources:
+  Vpc:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: 10.48.0.0/16
+      EnableDnsSupport: true
+      EnableDnsHostnames: true
+  Gateway:
+    Type: AWS::EC2::InternetGateway
+  Attach:
+    Type: AWS::EC2::VPCGatewayAttachment
+    Properties:
+      InternetGatewayId:
+        Ref: Gateway
+      VpcId:
+        Ref: Vpc
+  Public:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId:
+        Ref: Vpc
+  PublicA:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId:
+        Ref: Vpc
+      AvailabilityZone:
+        Fn::Select:
+        - 0
+        - Fn::GetAZs: ''
+      CidrBlock: 10.48.0.0/24
+      MapPublicIpOnLaunch: false
+  PublicARoute:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      RouteTableId:
+        Ref: Public
+      SubnetId:
+        Ref: PublicA
+  PublicB:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId:
+        Ref: Vpc
+      AvailabilityZone:
+        Fn::Select:
+        - 1
+        - Fn::GetAZs: ''
+      CidrBlock: 10.48.1.0/24
+      MapPublicIpOnLaunch: false
+  PublicBRoute:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      RouteTableId:
+        Ref: Public
+      SubnetId:
+        Ref: PublicB
+  Private:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId:
+        Ref: Vpc
+  PrivateA:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId:
+        Ref: Vpc
+      AvailabilityZone:
+        Fn::Select:
+        - 0
+        - Fn::GetAZs: ''
+      CidrBlock: 10.48.10.0/24
+      MapPublicIpOnLaunch: false
+  PrivateARoute:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      RouteTableId:
+        Ref: Private
+      SubnetId:
+        Ref: PrivateA
+  PrivateB:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId:
+        Ref: Vpc
+      AvailabilityZone:
+        Fn::Select:
+        - 1
+        - Fn::GetAZs: ''
+      CidrBlock: 10.48.11.0/24
+      MapPublicIpOnLaunch: false
+  PrivateBRoute:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      RouteTableId:
+        Ref: Private
+      SubnetId:
+        Ref: PrivateB
+  InternetRoute:
+    Type: AWS::EC2::Route
+    Properties:
+      GatewayId:
+        Ref: Gateway
+      RouteTableId:
+        Ref: Public
+      DestinationCidrBlock: 0.0.0.0/0
+    DependsOn: Attach
+  StoragePath:
+    Type: AWS::EC2::VPCEndpoint
+    Properties:
+      VpcId:
+        Ref: Vpc
+      VpcEndpointType: Gateway
+      RouteTableIds:
+      - Ref: Private
+      ServiceName:
+        Fn::Sub: com.amazonaws.${AWS::Region}.s3
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Principal: '*'
+          Effect: Allow
+          Action:
+          - s3:GetObject
+          - s3:PutObject
+          Resource:
+            Fn::Sub: arn:${AWS::Partition}:s3:::${Bucket}/*
+  WorkerSG:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: HTTPS egress. No SSH.
+      VpcId:
+        Ref: Vpc
+      SecurityGroupEgress:
+      - IpProtocol: tcp
+        FromPort: 443
+        ToPort: 443
+        CidrIp: 0.0.0.0/0
+  EdgeSG:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Read aggregate scores from one operator
+      VpcId:
+        Ref: Vpc
+      SecurityGroupIngress:
+      - IpProtocol: tcp
+        FromPort: 80
+        ToPort: 80
+        CidrIp:
+          Ref: Operator
+      SecurityGroupEgress:
+      - IpProtocol: tcp
+        FromPort: 8080
+        ToPort: 8080
+        DestinationSecurityGroupId:
+          Ref: WorkerSG
+    Condition: HA
+  WebIn:
+    Type: AWS::EC2::SecurityGroupIngress
+    Properties:
+      GroupId:
+        Ref: WorkerSG
+      IpProtocol: tcp
+      FromPort: 8080
+      ToPort: 8080
+      SourceSecurityGroupId:
+        Ref: EdgeSG
+    Condition: HA
+  Machine:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Principal:
+            Service: ec2.amazonaws.com
+          Action: sts:AssumeRole
+      Policies:
+      - PolicyName: Fieldgate
+        PolicyDocument:
+          Version: '2012-10-17'
+          Statement:
+          - Effect: Allow
+            Action: s3:GetObject
+            Resource:
+            - Fn::Sub: arn:${AWS::Partition}:s3:::${Bucket}/raw/*
+            - Fn::Sub: arn:${AWS::Partition}:s3:::${Bucket}/processed/*
+            - Fn::Sub: arn:${AWS::Partition}:s3:::${Bucket}/results/ec2/*
+            - Fn::Sub: arn:${AWS::Partition}:s3:::${Bucket}/code/*
+          - Effect: Allow
+            Action: s3:PutObject
+            Resource:
+            - Fn::Sub: arn:${AWS::Partition}:s3:::${Bucket}/results/ec2/*
+            - Fn::Sub: arn:${AWS::Partition}:s3:::${Bucket}/logs/ec2/*
+    Condition: Instances
+  Profile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      Roles:
+      - Ref: Machine
+    Condition: Instances
+  Launch:
+    Type: AWS::EC2::LaunchTemplate
+    Properties:
+      LaunchTemplateData:
+        ImageId:
+          Ref: Ami
+        InstanceType: t3.micro
+        CreditSpecification:
+          CpuCredits: standard
+        MetadataOptions:
+          HttpTokens: required
+        IamInstanceProfile:
+          Name:
+            Ref: Profile
+        SecurityGroupIds:
+        - Ref: WorkerSG
+        KeyName:
+          Fn::If:
+          - HasKey
+          - Ref: Key
+          - Ref: AWS::NoValue
+        BlockDeviceMappings:
+        - DeviceName: /dev/xvda
+          Ebs:
+            DeleteOnTermination: true
+            VolumeSize: 10
+            VolumeType: gp3
+            Encrypted: true
+        UserData:
+          Fn::Base64:
+            Fn::Sub: '#!/bin/bash
+
+              set -euo pipefail
+
+              export BUCKET=''${Bucket}'' INPUT_SHA=''${InputHash}'' AWS_DEFAULT_REGION=''${AWS::Region}''
+
+              export SERVE=no
+
+              if [[ ''${Mode}'' == ha ]]; then export SERVE=yes; else trap ''shutdown -h now'' EXIT; fi
+
+              cd /opt
+
+              for i in {1..12}; do aws s3 cp s3://$BUCKET/code/worker.zip worker.zip && break; sleep 5; done
+
+              echo ''${WorkerHash}  worker.zip'' | sha256sum -c -
+
+              export PYTHONPATH=/opt/worker.zip
+
+              python3 -u -m infra.instance
+
+              '
+    Condition: Instances
+  Worker:
+    Type: AWS::EC2::Instance
+    Properties:
+      SubnetId:
+        Ref: PrivateA
+      LaunchTemplate:
+        LaunchTemplateId:
+          Ref: Launch
+        Version:
+          Fn::GetAtt:
+          - Launch
+          - LatestVersionNumber
+      InstanceInitiatedShutdownBehavior: stop
+    Condition: Batch
+    DependsOn:
+    - StoragePath
+    - PrivateARoute
+  Balancer:
+    Type: AWS::ElasticLoadBalancingV2::LoadBalancer
+    Properties:
+      Scheme: internet-facing
+      Type: application
+      Subnets:
+      - Ref: PublicA
+      - Ref: PublicB
+      SecurityGroups:
+      - Ref: EdgeSG
+    Condition: HA
+    DependsOn:
+    - InternetRoute
+    - PublicARoute
+    - PublicBRoute
+  Group:
+    Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    Properties:
+      Port: 8080
+      Protocol: HTTP
+      HealthCheckPath: /health
+      VpcId:
+        Ref: Vpc
+      HealthyThresholdCount: 2
+      HealthCheckIntervalSeconds: 15
+    Condition: HA
+  Listener:
+    Type: AWS::ElasticLoadBalancingV2::Listener
+    Properties:
+      LoadBalancerArn:
+        Ref: Balancer
+      Port: 80
+      Protocol: HTTP
+      DefaultActions:
+      - Type: forward
+        TargetGroupArn:
+          Ref: Group
+    Condition: HA
+  Fleet:
+    Type: AWS::AutoScaling::AutoScalingGroup
+    Properties:
+      VPCZoneIdentifier:
+      - Ref: PrivateA
+      - Ref: PrivateB
+      TargetGroupARNs:
+      - Ref: Group
+      LaunchTemplate:
+        LaunchTemplateId:
+          Ref: Launch
+        Version:
+          Fn::GetAtt:
+          - Launch
+          - LatestVersionNumber
+      HealthCheckType: ELB
+      HealthCheckGracePeriod: 240
+      MinSize: '2'
+      MaxSize: '3'
+      DesiredCapacity: '2'
+      MetricsCollection:
+      - Granularity: 1Minute
+        Metrics:
+        - GroupInServiceInstances
+    Condition: HA
+    DependsOn:
+    - Listener
+    - StoragePath
+    - PrivateARoute
+    - PrivateBRoute
+    - WebIn
+  Scale:
+    Type: AWS::AutoScaling::ScalingPolicy
+    Properties:
+      AutoScalingGroupName:
+        Ref: Fleet
+      PolicyType: TargetTrackingScaling
+      EstimatedInstanceWarmup: 120
+      TargetTrackingConfiguration:
+        TargetValue: 20
+        PredefinedMetricSpecification:
+          PredefinedMetricType: ALBRequestCountPerTarget
+          ResourceLabel:
+            Fn::Sub: ${Balancer.LoadBalancerFullName}/${Group.TargetGroupFullName}
+    Condition: HA
+  Cluster:
+    Type: AWS::ECS::Cluster
+    Condition: Task
+  TaskLog:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      RetentionInDays: 1
+    Condition: Task
+  TaskRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Principal:
+            Service: ecs-tasks.amazonaws.com
+          Action: sts:AssumeRole
+      Policies:
+      - PolicyName: Fieldgate
+        PolicyDocument:
+          Version: '2012-10-17'
+          Statement:
+          - Effect: Allow
+            Action: s3:GetObject
+            Resource:
+            - Fn::Sub: arn:${AWS::Partition}:s3:::${Bucket}/raw/*
+            - Fn::Sub: arn:${AWS::Partition}:s3:::${Bucket}/processed/*
+            - Fn::Sub: arn:${AWS::Partition}:s3:::${Bucket}/results/fargate/*
+          - Effect: Allow
+            Action: s3:PutObject
+            Resource:
+            - Fn::Sub: arn:${AWS::Partition}:s3:::${Bucket}/results/fargate/*
+            - Fn::Sub: arn:${AWS::Partition}:s3:::${Bucket}/logs/fargate/*
+    Condition: Task
+  Execution:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Principal:
+            Service: ecs-tasks.amazonaws.com
+          Action: sts:AssumeRole
+      Policies:
+      - PolicyName: Fieldgate
+        PolicyDocument:
+          Version: '2012-10-17'
+          Statement:
+          - Effect: Allow
+            Action:
+            - logs:CreateLogStream
+            - logs:PutLogEvents
+            Resource:
+              Fn::GetAtt:
+              - TaskLog
+              - Arn
+          - Effect: Allow
+            Action: ecr:GetAuthorizationToken
+            Resource: '*'
+          - Effect: Allow
+            Action:
+            - ecr:BatchGetImage
+            - ecr:GetDownloadUrlForLayer
+            - ecr:BatchCheckLayerAvailability
+            Resource:
+              Fn::Sub: arn:${AWS::Partition}:ecr:${AWS::Region}:${AWS::AccountId}:repository/*
+    Condition: Task
+  Definition:
+    Type: AWS::ECS::TaskDefinition
+    Properties:
+      Cpu: '256'
+      Memory: '512'
+      NetworkMode: awsvpc
+      RequiresCompatibilities:
+      - FARGATE
+      TaskRoleArn:
+        Fn::GetAtt:
+        - TaskRole
+        - Arn
+      ExecutionRoleArn:
+        Fn::GetAtt:
+        - Execution
+        - Arn
+      ContainerDefinitions:
+      - Name: score
+        Image:
+          Ref: Image
+        Essential: true
+        Environment:
+        - Name: BUCKET
+          Value:
+            Ref: Bucket
+        - Name: INPUT_SHA
+          Value:
+            Ref: InputHash
+        LogConfiguration:
+          LogDriver: awslogs
+          Options:
+            awslogs-region:
+              Ref: AWS::Region
+            awslogs-group:
+              Ref: TaskLog
+            awslogs-stream-prefix: scores
+    Condition: Task
+Outputs:
+  Instance:
+    Value:
+      Ref: Worker
+    Condition: Batch
+  Endpoint:
+    Value:
+      Fn::Sub: http://${Balancer.DNSName}/verified
+    Condition: HA
+  FleetName:
+    Value:
+      Ref: Fleet
+    Condition: HA
+  Cluster:
+    Value:
+      Ref: Cluster
+    Condition: Task
+  Definition:
+    Value:
+      Ref: Definition
+    Condition: Task
+  PublicA:
+    Value:
+      Ref: PublicA
+    Condition: Task
+  WorkerSG:
+    Value:
+      Ref: WorkerSG
+    Condition: Task
+  TaskLog:
+    Value:
+      Ref: TaskLog
+    Condition: Task
+  ImageId:
+    Value:
+      Ref: Ami
+    Condition: Instances
+Rules:
+  Image:
+    RuleCondition:
+      Fn::Equals:
+      - Ref: Mode
+      - task
+    Assertions:
+    - Assert:
+        Fn::Not:
+        - Fn::Equals:
+          - Ref: Image
+          - ''
+      AssertDescription: Provide Image
+  Operator:
+    RuleCondition:
+      Fn::Equals:
+      - Ref: Mode
+      - ha
+    Assertions:
+    - Assert:
+        Fn::Not:
+        - Fn::Equals:
+          - Ref: Operator
+          - ''
+      AssertDescription: Provide Operator
