@@ -20,6 +20,18 @@ py -3.12 -m infra.bundle
 
 In a separate disposable Python environment, install `cfn-lint==1.63.0` and `moto[s3]==5.2.7`. Run `cfn-lint -r us-east-1 -t infra/*.yaml` and `python -m infra.mock_lab`. These checks never provision resources. The EC2 test substitutes local files for the AWS CLI. Moto exercises the handlers in memory. No image build, account permission or live scaling proof follows from those tests.
 
+## Temporary personal Free Plan trial in Stockholm
+
+Use AWS CLI v2 with a temporary login, Python 3.12 and Bash. Select the intended profile and verify the active account privately before starting. Use a dedicated shell. In CloudShell use its existing identity. The Free Plan runner calls the [AWS plan API](https://docs.aws.amazon.com/cli/latest/reference/freetier/get-account-plan-state.html) before each mode. It requires FREE, ACTIVE, matching identity, two hours remaining and at least USD 5 in credits. These conservative thresholds do not impose a cost cap. Credit reports may lag. Never upgrade the plan to bypass a service restriction.
+
+```bash
+python3 -m infra.free_plan check
+python3 -m infra.free_plan batch
+python3 -m infra.free_plan lambda
+```
+
+Check each result before starting another mode. The optional ha mode allows HTTP only from the current client IPv4 and runs a bounded load test. The task mode requires Docker. Each creates a separate temporary stack pair in eu-north-1. On exit the script attempts to remove only stacks tagged for this unique session, including versions in the newly created study bucket and the study image. Private evidence archives are written to the user home folder. Keep them out of Git. Confirm both removal receipts. If interrupted or cleanup fails, inspect the printed stack names and follow the cleanup section immediately. Do not repeat a failed deployment before checking for remaining resources. This runner creates no personal IAM users.
+
 ## Authorized Academy session only
 
 Keep the default offline mode unless the lab administrator confirms that every selected resource and request is included at no personal charge. The scripts cannot check price eligibility or remaining credits. They do not impose a spending limit. Do not proceed with unknown coverage. Verify permission to use CloudFormation, pass scoped roles and create the specified resources. The region is us-east-1. No hosted model key is needed. Do not share credentials, private keys or console output publicly.

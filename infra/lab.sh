@@ -3,9 +3,15 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 mode=${1:-check}
-export AWS_DEFAULT_REGION=us-east-1 AWS_REGION=us-east-1 AWS_PAGER=""
+region=${FG_REGION:-us-east-1}
+[[ $region == us-east-1 || $region == eu-north-1 ]] || exit 2
+export AWS_DEFAULT_REGION=$region AWS_REGION=$region AWS_PAGER=""
+# Git Bash retains the CR from the Windows CLI in command substitutions.
+if [[ ${OSTYPE:-} == msys* ]]; then
+  aws() { command aws "$@" | tr -d '\r'; }
+fi
 if [[ $mode == check ]]; then
-  python3 -m infra.prepare
+  "${FG_PYTHON:-python3}" -m infra.prepare
   echo 'Offline check passed. No AWS call.'
   exit 0
 fi
@@ -13,7 +19,7 @@ case "$mode" in batch|lambda|ha|task|reviewers) ;; *) echo "Unknown mode" >&2; e
 [[ ${INCLUDED_LAB:-} == confirmed ]] || { echo "Confirm covered services and IAM permissions with the lab first." >&2; exit 2; }
 [[ ${LAB_ACCOUNT:-} =~ ^[0-9]{12}$ ]] && [[ $(aws sts get-caller-identity --query Account --output text) == "$LAB_ACCOUNT" ]] || exit 2
 if [[ $mode == ha ]]; then
-  python3 -c 'import ipaddress,os; n=ipaddress.ip_network(os.environ["OPERATOR"]); assert n.version==4 and n.prefixlen==32 and n.network_address.is_global'
+  "${FG_PYTHON:-python3}" -c 'import ipaddress,os; n=ipaddress.ip_network(os.environ["OPERATOR"]); assert n.version==4 and n.prefixlen==32 and n.network_address.is_global'
 fi
 if [[ $mode == task ]]; then docker version >/dev/null; fi
 if [[ $mode == reviewers ]]; then
@@ -23,17 +29,21 @@ if [[ $mode == reviewers ]]; then
   aws cloudformation deploy --stack-name "$FG_DATA_STACK-reviewers" --template-file infra/reviewers.yaml --capabilities CAPABILITY_IAM --parameter-overrides Bucket="$bucket"
   exit 0
 fi
-python3 -m infra.prepare
+"${FG_PYTHON:-python3}" -m infra.prepare
 work=.local/fieldgate
 input=$(cat "$work/input.sha")
 worker=$(cat "$work/worker.sha")
-name=fg-$(python3 -c 'import secrets;print(secrets.token_hex(5))')
+name=fg-$("${FG_PYTHON:-python3}" -c 'import secrets;print(secrets.token_hex(5))')
 vault=$name-data
+if [[ -n ${FG_RUN_FILE:-} ]]; then
+  [[ ${FG_TAG:-} =~ ^[a-f0-9]{32}$ ]] || exit 2
+  (set -C; printf '%s\n' "$name" > "$FG_RUN_FILE")
+fi
 e=.local/$name
 mkdir -p "$e"
 printf 'Evidence: %s\nStacks: %s and %s\n' "$e" "$vault" "$name"
 out(){ aws cloudformation describe-stacks --stack-name "$1" --query "Stacks[0].Outputs[?OutputKey=='$2'].OutputValue | [0]" --output text; }
-stack(){ aws cloudformation deploy --no-fail-on-empty-changeset --stack-name "$1" --template-file "infra/$2.yaml" --capabilities CAPABILITY_IAM --tags Project=Fieldgate --parameter-overrides "${@:3}"; }
+stack(){ aws cloudformation deploy --no-fail-on-empty-changeset --stack-name "$1" --template-file "infra/$2.yaml" --capabilities CAPABILITY_IAM --tags Project=Fieldgate Session="${FG_TAG:-manual}" --parameter-overrides "${@:3}"; }
 containers=off
 if [[ $mode == task ]]; then containers=on; fi
 stack "$vault" storage Containers="$containers"
@@ -50,8 +60,12 @@ case $mode in
   stack "$name" lambda "${args[@]}"
   fn=$(out "$name" Function)
   aws lambda invoke --function-name "$fn" --log-type Tail "$e/receipt.json" > "$e/invoke.json"
-  python3 -c 'import json,sys;assert json.load(open(sys.argv[1]))["rows"]==6000' "$e/receipt.json"
-  aws logs tail "$(out "$name" LogGroup)" --since 10m > "$e/application.log"
+  "${FG_PYTHON:-python3}" -c 'import json,sys;assert json.load(open(sys.argv[1]))["rows"]==6000' "$e/receipt.json"
+  for i in {1..12}; do
+    aws logs tail "$(out "$name" LogGroup)" --since 10m > "$e/application.log"
+    if grep -q '"rows"' "$e/application.log"; then break; fi
+    sleep 5
+  done
   aws cloudwatch get-dashboard --dashboard-name "$name-scores" > "$e/dashboard.json"
   aws cloudwatch describe-alarms --alarm-name-prefix "$name-" > "$e/alarms.json"
   ;;
@@ -84,7 +98,7 @@ case $mode in
     arn=$(aws ecs run-task --launch-type FARGATE --cluster "$cluster" --task-definition "$(out "$name" Definition)" --network-configuration "$net" --query 'tasks[0].taskArn' --output text)
     aws ecs wait tasks-stopped --cluster "$cluster" --tasks "$arn"
     aws ecs describe-tasks --cluster "$cluster" --tasks "$arn" > "$e/task.json"
-    python3 -c 'import sys,json;assert json.load(open(sys.argv[1]))["tasks"][0]["containers"][0]["exitCode"]==0' "$e/task.json"
+    "${FG_PYTHON:-python3}" -c 'import sys,json;assert json.load(open(sys.argv[1]))["tasks"][0]["containers"][0]["exitCode"]==0' "$e/task.json"
   else
     echo "Read-only scores from the approved /32 only: $(out "$name" Endpoint)"
     echo "To exercise this fleet from that address run: bash infra/load.sh $name"
@@ -93,8 +107,14 @@ case $mode in
 esac
 aws cloudformation describe-stack-resources --stack-name "$name" > "$e/resources.json"
 aws s3 ls "s3://$bucket/" --recursive > "$e/objects.txt"
+if [[ $mode == ha ]]; then
+  for i in {1..40}; do
+    if curl --fail --silent --max-time 4 "$(out "$name" Endpoint)" > "$e/score.json"; then break; fi
+    sleep 6
+  done
+fi
 if [[ $mode != reviewers ]]; then
   aws s3 cp "s3://$bucket/results/" "$e/results/" --recursive --only-show-errors
-  python3 -m infra.validate "$e/results" "$mode"
+  "${FG_PYTHON:-python3}" -m infra.validate "$e/results" "$mode"
 fi
 echo "Save private evidence now. Remove both stacks and bucket versions when done as described in CLOUD_LAB.md."
