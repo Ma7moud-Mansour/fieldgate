@@ -38,6 +38,14 @@ From the checkout in Stockholm, run `python3 -m infra.status` for a read-only in
 
 Use `python3 -m infra.status lambda` to add the Lambda job, dashboard, logs and alarm. Use `python3 -m infra.status task` for the Docker, ECR and Fargate job with a working Docker daemon. Each command checks existing stacks first, skips a completed matching mode and rechecks the Free Plan before deployment. Run one command at a time. A failed or incomplete stack requires inspection. Do not rerun the original batch command. These commands never initiate a load test or provision user identities.
 
+## Individual project readers
+
+The Stockholm group attempt stopped at an explicit denial of iam:CreateGroup. The group-based reviewers mode below is for a separately authorized Academy environment. Leave that failed Stockholm stack intact. The [AWS account guide](https://docs.aws.amazon.com/accounts/latest/reference/sign-up-for-aws.html) describes programmatic IAM users in project accounts. Console access uses a separate identity mechanism.
+
+In CloudShell set EC2_STACK to the retained EC2 stack name. Use `python3 -m infra.fieldgate_b4 "$EC2_STACK" --create` once in the authorized project. Omit --create to verify without provisioning. This command checks the existing resources and Free Plan before requesting a new stack. It provisions four individual users under /fieldgate/ with s3:GetObject limited to the EC2 results prefix. It does not create a group, issue credentials, change organization policies, update existing stacks or initiate deletion. Map Member01 through Member04 in order to the four team members in the private report. Keep physical identifiers private.
+
+Check for four CREATE_COMPLETE users and four policy and key checks. CloudFormation success alone does not establish that anyone signed in. Use the saved verification file under .local for the rubric. If a permission is denied, retain the failure status and inspect it with the authorized account administrator.
+
 ## Authorized Academy session only
 
 Keep the default offline mode unless the lab administrator confirms that every selected resource and request is included at no personal charge. The scripts cannot check price eligibility or remaining credits. They do not impose a spending limit. Do not proceed with unknown coverage. Verify permission to use CloudFormation, pass scoped roles and create the specified resources. The region is us-east-1. No hosted model key is needed. Do not share credentials, private keys or console output publicly.
